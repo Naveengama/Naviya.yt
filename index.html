@@ -1,181 +1,131 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naviya YT</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Roboto, Arial, sans-serif;
-        }
-
-        body {
-            background-color: #0f0f0f;
-            color: #f1f1f1;
-            padding-bottom: 70px;
-        }
-
-        /* Header Style */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 16px;
-            background: #0f0f0f;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 20px;
-            font-weight: bold;
-            color: #f00; /* Red YouTube theme */
-        }
-
-        .search-bar {
-            flex: 1;
-            margin: 0 40px;
-            max-width: 500px;
-        }
-
-        .search-bar input {
-            width: 100%;
-            padding: 8px 16px;
-            border-radius: 20px;
-            border: 1px solid #333;
-            background-color: #121212;
-            color: #fff;
-            outline: none;
-        }
-
-        .profile-icon {
-            width: 32px;
-            height: 32px;
-            background-color: #607d8b;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
-
-        /* Categories Strip */
-        .categories {
-            display: flex;
-            gap: 10px;
-            padding: 12px 16px;
-            overflow-x: auto;
-            border-bottom: 1px solid #333;
-            background: #0f0f0f;
-        }
-
-        .categories span {
-            background-color: #272727;
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 14px;
-            color: #f1f1f1;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        .categories span.active {
-            background-color: #fff;
-            color: #0f0f0f;
-        }
-
-        /* Video Grid Layout */
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-            padding: 16px;
-        }
-
-        .video-card {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .video-thumbnail {
-            width: 100%;
-            height: 200px;
-            border-radius: 12px;
-            overflow: hidden;
-            background-color: #000;
-        }
-
-        .video-thumbnail iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .video-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .video-title {
-            font-size: 16px;
-            font-weight: 500;
-            color: #f1f1f1;
-        }
-
-        .video-meta {
-            font-size: 13px;
-            color: #aaa;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naviya YT</title>
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding-bottom: 70px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      background: #0f0f0f;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .search-icon {
+      font-size: 20px;
+      cursor: pointer;
+    }
+    #video-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 10px;
+    }
+    .video-card {
+      background: #1e1e1e;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .video-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .video-info {
+      padding: 10px;
+    }
+    .video-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0 0 5px 0;
+    }
+    .video-meta {
+      font-size: 12px;
+      color: #a0a0a0;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #121212;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      border-top: 1px solid #333;
+    }
+    .nav-item {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">Naviya YT</div>
-        <div class="search-bar">
-            <input type="text" placeholder="Search">
-        </div>
-        <div class="profile-icon">N</div>
-    </header>
+  <header>
+    <div class="logo">Naviya YT</div>
+    <div class="search-icon">🔍</div>
+  </header>
 
-    <div class="categories">
-        <span class="active">All</span>
-        <span>Music</span>
-        <span>Mixes</span>
-        <span>Gaming</span>
-        <span>Urban fantasy</span>
-        <span>Science fiction</span>
-    </div>
+  <div id="video-feed"></div>
 
-    <div class="video-grid">
-        <div class="video-card">
-            <div class="video-thumbnail">
-                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
-            </div>
-            <div class="video-info">
-                <span class="video-title">වීඩියෝ මාතෘකාව 1</span>
-                <span class="video-meta">නාලිකාවේ නම • නැරඹුම් වාර 10K</span>
-            </div>
-        </div>
+  <div class="bottom-nav">
+    <div class="nav-item">🏠<br>Home</div>
+    <div class="nav-item">⚡<br>Shorts</div>
+    <div class="nav-item">➕<br>Create</div>
+    <div class="nav-item">📺<br>Subs</div>
+    <div class="nav-item">👤<br>You</div>
+  </div>
 
-        <div class="video-card">
-            <div class="video-thumbnail">
-                <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" allowfullscreen></iframe>
-            </div>
-            <div class="video-info">
-                <span class="video-title">වීඩියෝ මාතෘකාව 2</span>
-                <span class="video-meta">නාලිකාවේ නම • නැරඹුම් වාර 25K</span>
-            </div>
+  <script>
+    const videos = [
+      {
+        title: "Rick Astley - Never Gonna Give You Up",
+        channel: "Rick Astley",
+        views: "1.4B views",
+        desc: "Official music video for Never Gonna Give You Up.",
+        thumb: "https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg"
+      },
+      {
+        title: "PSY - GANGNAM STYLE(강남스타일) M/V",
+        channel: "officialpsy",
+        views: "5B views",
+        desc: "PSY Gangnam Style official music video.",
+        thumb: "https://img.youtube.com/vi/9bZkp7q19f0/hqdefault.jpg"
+      }
+    ];
+
+    const feed = document.getElementById('video-feed');
+
+    videos.forEach(vid => {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
+        <img src="${vid.thumb}" alt="${vid.title}">
+        <div class="video-info">
+          <div class="video-title">${vid.title}</div>
+          <div class="video-meta">${vid.channel} • ${vid.views}</div>
+          <div class="video-meta" style="margin-top:5px; font-size:11px;">${vid.desc}</div>
         </div>
-    </div>
+      `;
+      feed.appendChild(card);
+    });
+  </script>
 
 </body>
 </html>
