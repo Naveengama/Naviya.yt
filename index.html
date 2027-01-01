@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naviya YT</title>
+</head>
+<body>
+    <header>
+        <div class="logo">Naviya YT</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+        </div>
+    </header>
+
+    <main class="video-feed">
+        <div class="video-card">
+            <h3>වීඩියෝ මාතෘකාව 1</h3>
+            <p>නාලිකාවේ නම • නැරඹුම් වාර 10K</p>
+
+        </div>
+        <div class="video-card">
+            <h3>වීඩියෝ මාතෘකාව 2</h3>
+            <p>නාලිකාවේ නම • නැරඹුම් වාර 25K</p>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <div>Home</div>
+        <div>Shorts</div>
+        <div>Subscriptions</div>
+        <div>You</div>
+    </nav>
+</body>
+</html>
+<style>
+body {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+.video-feed {
+    display: grid;
+    gap: 15px;
+    padding: 10px;
+}
+</style>
+
