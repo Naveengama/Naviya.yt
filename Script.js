@@ -128,7 +128,7 @@ async function loadHomeVideos(query, reset = false) {
     container.innerHTML = "";
   }
 
-  if (!API_KEY || API_KEY === "YOUR_YOUTUBE_API_KEY") {
+  if (!API_KEY || API_KEY === "AIzaSyDMuFPu_ecXwx1-dnshIJgFmkSnfLIcmJc") {
     container.innerHTML = "<div class='msg'>Add your YouTube Data API key inside script.js.</div>";
     return;
   }
