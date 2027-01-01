@@ -1,736 +1,608 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Naviya YT</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background-color: #0f0f0f;
-      color: #ffffff;
-      padding-bottom: 65px;
-      overflow-x: hidden;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background-color: #0f0f0f;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #ff0000;
-    }
-
-    .logo-icon {
-      background: #ff0000;
-      color: #ffffff;
-      font-size: 11px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .icon-btn {
-      background: none;
-      border: none;
-      color: #ffffff;
-      font-size: 19px;
-      cursor: pointer;
-    }
-
-    #search-bar {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 60;
-      background: #0f0f0f;
-      padding: 8px 12px;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid #272727;
-    }
-
-    #search-bar.active {
-      display: flex;
-    }
-
-    #search-input {
-      flex: 1;
-      background: #222222;
-      border: none;
-      color: #ffffff;
-      padding: 9px 14px;
-      border-radius: 20px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .chips-bar {
-      display: flex;
-      gap: 8px;
-      padding: 6px 14px 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .chips-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      background: #272727;
-      color: #ffffff;
-      border: none;
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: #ffffff;
-      color: #0f0f0f;
-    }
-
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    .feed {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .video-card {
-      cursor: pointer;
-    }
-
-    .thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #1a1a1a;
-    }
-
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .video-meta {
-      display: flex;
-      gap: 12px;
-      padding: 10px 12px 0;
-    }
-
-    .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #333333;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-
-    .meta-text {
-      flex: 1;
-    }
-
-    .video-title {
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.35;
-      color: #f1f1f1;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .video-sub {
-      font-size: 12px;
-      color: #aaaaaa;
-      margin-top: 3px;
-    }
-
-    #view-shorts.active {
-      position: fixed;
-      inset: 0 0 56px 0;
-      z-index: 25;
-      background: #000000;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      scrollbar-width: none;
-    }
-
-    #view-shorts::-webkit-scrollbar {
-      display: none;
-    }
-
-    .short-slide {
-      position: relative;
-      width: 100%;
-      height: calc(100vh - 56px);
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      background: #000000;
-      overflow: hidden;
-    }
-
-    .short-slide iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .short-overlay {
-      position: absolute;
-      bottom: 20px;
-      left: 14px;
-      right: 72px;
-      pointer-events: none;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-      z-index: 3;
-    }
-
-    .short-actions {
-      position: absolute;
-      right: 12px;
-      bottom: 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      font-size: 22px;
-      z-index: 3;
-    }
-
-    .short-action-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 11px;
-      gap: 3px;
-    }
-
-    .profile-wrap {
-      padding: 12px 14px;
-    }
-
-    .profile-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .profile-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: #ff0000;
-      color: #ffffff;
-      font-size: 28px;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .profile-name {
-      font-size: 22px;
-      font-weight: 700;
-      color: #ff0000;
-    }
-
-    .profile-handle {
-      font-size: 13px;
-      color: #aaaaaa;
-      margin-top: 2px;
-    }
-
-    .profile-btns {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .pill-btn {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 20px;
-      border: none;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .pill-light {
-      background: #f1f1f1;
-      color: #0f0f0f;
-    }
-
-    .pill-dark {
-      background: #272727;
-      color: #ffffff;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 14px 0 10px;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .history-row {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-    }
-
-    .history-card {
-      min-width: 150px;
-      max-width: 150px;
-      cursor: pointer;
-    }
-
-    .history-card img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #222;
-    }
-
-    .history-card .h-title {
-      font-size: 12px;
-      margin-top: 5px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .playlist-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid #1e1e1e;
-    }
-
-    .playlist-thumb {
-      width: 90px;
-      aspect-ratio: 16 / 9;
-      background: #272727;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-
-    #player-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: #0f0f0f;
-      flex-direction: column;
-      overflow-y: auto;
-    }
-
-    #player-modal.active {
-      display: flex;
-    }
-
-    .player-box {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000000;
-      z-index: 2;
-      overflow: hidden;
-    }
-
-    .player-box iframe {
-      width: 112%;
-      height: 112%;
-      margin-left: -6%;
-      margin-top: -6%;
-      border: none;
-    }
-
-    .player-details {
-      padding: 12px 14px;
-    }
-
-    .p-title {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .p-channel-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 12px;
-    }
-
-    .p-sub-btn {
-      background: #f1f1f1;
-      color: #0f0f0f;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .comments-box {
-      background: #1f1f1f;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 14px;
-      font-size: 13px;
-      color: #d1d1d1;
-    }
-
-    .player-bar-btns {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .related-section {
-      padding: 4px 14px 28px;
-    }
-
-    .related-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #ffffff;
-    }
-
-    .related-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .related-card {
-      display: flex;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .related-thumb {
-      width: 145px;
-      aspect-ratio: 16 / 9;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #1a1a1a;
-      flex-shrink: 0;
-    }
-
-    .related-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .related-meta {
-      flex: 1;
-    }
-
-    .related-video-title {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.35;
-      color: #f1f1f1;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .related-channel {
-      font-size: 12px;
-      color: #aaaaaa;
-      margin-top: 4px;
-    }
-
-    #mini-player {
-      display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 56px;
-      z-index: 40;
-      background: #1a1a1a;
-      border-top: 2px solid #ff0000;
-      padding: 8px 12px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    #mini-player.active {
-      display: flex;
-    }
-
-    #mini-title {
-      flex: 1;
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 56px;
-      z-index: 45;
-      background: #0f0f0f;
-      border-top: 1px solid #222222;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: #aaaaaa;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      gap: 3px;
-      cursor: pointer;
-    }
-
-    .nav-btn .ico {
-      font-size: 19px;
-    }
-
-    .nav-btn.active {
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .nav-plus {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #272727;
-      color: #ffffff;
-      font-size: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto;
-    }
-
-    .msg {
-      padding: 20px;
-      text-align: center;
-      color: #aaaaaa;
-      font-size: 14px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Naviya YT</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: #0f0f0f;
+    color: #f1f1f1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+    padding-bottom: 65px;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: #0f0f0f;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid #222;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 19px; letter-spacing: -0.5px; }
+  .brand-logo {
+    background: #ff0000; color: #fff; border-radius: 6px;
+    padding: 2px 7px; font-size: 13px; font-weight: 900;
+  }
+  .top-actions { display: flex; align-items: center; gap: 16px; }
+  .icon-btn { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
+
+  /* Search Bar Overlay */
+  .search-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: #0f0f0f; padding: 10px 12px;
+    display: none; align-items: center; gap: 10px;
+    border-bottom: 1px solid #272727;
+  }
+  .search-bar.active { display: flex; }
+  .search-bar input {
+    flex: 1; background: #222; border: none; border-radius: 20px;
+    padding: 9px 15px; color: #fff; font-size: 15px; outline: none;
+  }
+
+  /* Chips */
+  .chips {
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px;
+    scrollbar-width: none; background: #0f0f0f;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    background: #272727; color: #f1f1f1; border: none;
+    padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    white-space: nowrap; cursor: pointer;
+  }
+  .chip.active { background: #f1f1f1; color: #0f0f0f; }
+
+  /* Views */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Home Video Feed */
+  .video-card { margin-bottom: 18px; cursor: pointer; }
+  .thumb-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #1a1a1a; }
+  .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-meta { display: flex; gap: 12px; padding: 10px 12px 0; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%; background: #333;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; flex-shrink: 0; color: #fff;
+  }
+  .meta-text { flex: 1; overflow: hidden; }
+  .video-title {
+    font-size: 15px; font-weight: 500; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .video-sub { font-size: 12px; color: #aaa; margin-top: 4px; }
+
+  /* TikTok-style Vertical Shorts Feed */
+  #view-shorts {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 56px;
+    background: #000; overflow-y: scroll; scroll-snap-type: y mandatory;
+    z-index: 90;
+  }
+  .short-item {
+    position: relative; width: 100%; height: calc(100vh - 56px);
+    scroll-snap-align: start; scroll-snap-stop: always;
+    background: #000; display: flex; align-items: center; justify-content: center;
+  }
+  .short-item iframe {
+    width: 100%; height: 100%; border: none;
+  }
+  .short-overlay {
+    position: absolute; bottom: 18px; left: 12px; right: 70px;
+    pointer-events: none; text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+  }
+  .short-channel { font-weight: 700; font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .sub-pill {
+    background: #fff; color: #000; padding: 4px 10px; border-radius: 14px;
+    font-size: 12px; font-weight: 600;
+  }
+  .short-title { font-size: 13px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .short-actions {
+    position: absolute; right: 10px; bottom: 24px;
+    display: flex; flex-direction: column; gap: 18px; align-items: center;
+  }
+  .short-act-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 12px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+  }
+  .short-act-btn span.ico { font-size: 24px; }
+
+  /* You / Profile Tab */
+  .profile-header { display: flex; align-items: center; gap: 14px; padding: 18px 14px; }
+  .profile-pic {
+    width: 68px; height: 68px; border-radius: 50%; background: #cc0000;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700;
+  }
+  .profile-name { font-size: 22px; font-weight: 700; }
+  .profile-handle { font-size: 13px; color: #aaa; margin-top: 2px; }
+  .profile-btns { display: flex; gap: 10px; padding: 0 14px 14px; }
+  .p-btn {
+    flex: 1; background: #272727; color: #fff; border: none;
+    padding: 9px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 14px 8px; font-size: 17px; font-weight: 700;
+  }
+  .history-row {
+    display: flex; gap: 10px; overflow-x: auto; padding: 0 14px 16px;
+    scrollbar-width: none;
+  }
+  .history-row::-webkit-scrollbar { display: none; }
+  .history-card { width: 145px; flex-shrink: 0; cursor: pointer; }
+  .history-card img { width: 100%; aspect-ratio: 16/9; border-radius: 8px; object-fit: cover; }
+  .h-title {
+    font-size: 12px; margin-top: 5px; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .playlist-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .pl-thumb {
+    width: 64px; height: 42px; background: #272727; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+
+  /* Full Video Player Modal */
+  #player-modal {
+    position: fixed; inset: 0; z-index: 300; background: #0f0f0f;
+    display: none; flex-direction: column; overflow-y: auto;
+  }
+  #player-modal.active { display: flex; }
+  .player-top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; background: #000;
+  }
+  #player-frame-wrap { width: 100%; aspect-ratio: 16/9; background: #000; position: sticky; top: 0; z-index: 10; }
+  #player-frame-wrap iframe { width: 100%; height: 100%; border: none; }
+  .player-info { padding: 12px 14px; }
+  .player-title { font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .player-channel-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 12px; padding-bottom: 12px; border-bottom: 1px solid #222;
+  }
+  .player-actions { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+  .act-pill {
+    background: #272727; color: #fff; border: none; padding: 8px 14px;
+    border-radius: 18px; font-size: 13px; white-space: nowrap;
+  }
+
+  /* Mini Player */
+  #mini-player {
+    position: fixed; bottom: 56px; left: 0; right: 0; z-index: 250;
+    background: #212121; display: none; align-items: center;
+    padding: 8px 12px; gap: 10px; border-top: 1px solid #333;
+  }
+  #mini-player.active { display: flex; }
+  .mini-meta { flex: 1; overflow: hidden; cursor: pointer; }
+  .mini-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-channel { font-size: 11px; color: #aaa; }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 56px; z-index: 150;
+    background: #0f0f0f; border-top: 1px solid #222;
+    display: flex; align-items: center; justify-content: space-around;
+  }
+  .nav-btn {
+    background: none; border: none; color: #aaa;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 10px; cursor: pointer; flex: 1;
+  }
+  .nav-btn .ico { font-size: 20px; }
+  .nav-btn.active { color: #fff; font-weight: 600; }
+
+  .msg { text-align: center; padding: 30px 16px; color: #aaa; font-size: 14px; }
+  .load-more-btn {
+    display: block; margin: 10px auto 20px; padding: 10px 24px;
+    background: #272727; color: #fff; border: none; border-radius: 20px; font-size: 14px;
+  }
+</style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">
-      <span class="logo-icon">&#9654;</span>
-      <span>Naviya YT</span>
-    </div>
-    <div class="header-actions">
-      <button class="icon-btn" onclick="openSearch()">&#128269;</button>
-      <button class="icon-btn" onclick="switchTab('you')">&#128100;</button>
-    </div>
-  </header>
-
-  <div id="search-bar">
-    <button class="icon-btn" onclick="closeSearch()">&#8592;</button>
-    <input id="search-input" type="text" placeholder="Search Naviya YT..." onkeydown="if(event.key==='Enter') runSearch()" />
-    <button class="icon-btn" onclick="runSearch()">Go</button>
+<!-- Top Header -->
+<header class="topbar" id="main-header">
+  <div class="brand">
+    <span class="brand-logo">▶</span>
+    <span>Naviya YT</span>
   </div>
+  <div class="top-actions">
+    <button class="icon-btn" onclick="openSearch()">🔍</button>
+  </div>
+</header>
 
-  <section id="view-home" class="view active">
-    <div class="chips-bar" id="chips-bar">
-      <button class="chip active" onclick="selectChip(this, 'trending')">All</button>
-      <button class="chip" onclick="selectChip(this, 'music mixes')">Mixes</button>
-      <button class="chip" onclick="selectChip(this, 'songs music')">Music</button>
-      <button class="chip" onclick="selectChip(this, 'urban fantasy story')">Urban fantasy</button>
-      <button class="chip" onclick="selectChip(this, 'sinhala dubbing')">Dubbing</button>
-      <button class="chip" onclick="selectChip(this, 'science fiction movie')">Science fiction</button>
-    </div>
-    <div id="home-feed" class="feed"></div>
-  </section>
+<!-- Search Overlay -->
+<div class="search-bar" id="search-bar">
+  <button class="icon-btn" onclick="closeSearch()">←</button>
+  <input type="text" id="search-input" placeholder="Search Naviya YT..." onkeypress="if(event.key==='Enter') runSearch()">
+  <button class="icon-btn" onclick="runSearch()">🔍</button>
+</div>
 
-  <section id="view-shorts" class="view"></section>
+<!-- HOME VIEW -->
+<main id="view-home" class="view active">
+  <div class="chips">
+    <button class="chip active" onclick="selectChip(this, 'trending sri lanka')">All</button>
+    <button class="chip" onclick="selectChip(this, 'sinhala songs mix')">Mixes</button>
+    <button class="chip" onclick="selectChip(this, 'new songs music')">Music</button>
+    <button class="chip" onclick="selectChip(this, 'free fire gameplay')">Gaming</button>
+    <button class="chip" onclick="selectChip(this, 'action movies full')">Movies</button>
+    <button class="chip" onclick="selectChip(this, 'sci fi fantasy')">Science fiction</button>
+  </div>
+  <div id="home-feed"></div>
+  <button class="load-more-btn" id="home-more-btn" onclick="loadHomeVideos(homeState.query, false)" style="display:none;">Load more</button>
+</main>
 
-  <section id="view-subscriptions" class="view">
-    <div id="subs-feed" class="feed"></div>
-  </section>
+<!-- SHORTS VIEW (TikTok Style) -->
+<section id="view-shorts" class="view"></section>
 
-  <section id="view-you" class="view">
-    <div class="profile-wrap">
-      <div class="profile-top">
-        <div class="profile-avatar">N</div>
-        <div>
-          <div class="profile-name">Naviya songs</div>
-          <div class="profile-handle">@Navi-yt-v5z</div>
-        </div>
-      </div>
-      <div class="profile-btns">
-        <button class="pill-btn pill-light" onclick="switchTab('home')">View channel</button>
-        <button class="pill-btn pill-dark" onclick="clearHistory()">Clear history</button>
-      </div>
+<!-- SUBSCRIPTIONS VIEW -->
+<section id="view-subs" class="view">
+  <div class="msg">
+    <p style="font-size:18px; color:#fff; margin-bottom:8px;">Subscriptions</p>
+    <p>Latest videos from trending creators.</p>
+  </div>
+  <div id="subs-feed"></div>
+</section>
 
-      <div class="section-head">
-        <span>History</span>
-        <span style="font-size:13px; color:#aaa;">&gt;</span>
-      </div>
-      <div id="history-row" class="history-row"></div>
-
-      <div class="section-head" style="margin-top:20px;">
-        <span>Playlists</span>
-      </div>
-      <div class="playlist-item">
-        <div class="playlist-thumb">&#128077;</div>
-        <div>
-          <div style="font-size:14px; font-weight:600;">Liked videos</div>
-          <div style="font-size:12px; color:#aaa;">Private</div>
-        </div>
-      </div>
-      <div class="playlist-item">
-        <div class="playlist-thumb">&#127916;</div>
-        <div>
-          <div style="font-size:14px; font-weight:600;">Your videos</div>
-          <div style="font-size:12px; color:#aaa;">Naviya YT</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div id="player-modal">
-    <div class="player-box" id="player-frame-wrap"></div>
-    <div class="player-details">
-      <div id="modal-title" class="p-title"></div>
-      <div class="p-channel-row">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <div class="avatar" id="modal-avatar">C</div>
-          <div>
-            <div id="modal-channel" style="font-size:14px; font-weight:600;"></div>
-            <div style="font-size:12px; color:#aaa;">Naviya YT Player</div>
-          </div>
-        </div>
-        <button class="p-sub-btn">Subscribe</button>
-      </div>
-      <div class="player-bar-btns">
-        <button class="pill-btn pill-dark" onclick="minimizePlayer()">Background Play</button>
-        <button class="pill-btn pill-dark" onclick="stopPlayer()">Close</button>
-      </div>
-      <div class="comments-box">
-        <strong>Comments</strong>
-        <p style="margin-top:6px;">Playing via Naviya YT Player.</p>
-      </div>
-    </div>
-    <div class="related-section">
-      <div class="related-title">Up next</div>
-      <div id="related-videos" class="related-list"></div>
+<!-- YOU VIEW -->
+<section id="view-you" class="view">
+  <div class="profile-header">
+    <div class="profile-pic">N</div>
+    <div>
+      <div class="profile-name">Naviya songs</div>
+      <div class="profile-handle">@Navi-yt-v5z</div>
     </div>
   </div>
-
-  <div id="mini-player">
-    <span id="mini-title">Playing...</span>
-    <button class="pill-dark" style="border:none; padding:6px 12px; border-radius:6px; color:#fff;" onclick="restorePlayer()">Open</button>
-    <button class="pill-dark" style="border:none; padding:6px 12px; border-radius:6px; color:#ff4444;" onclick="stopPlayer()">X</button>
+  <div class="profile-btns">
+    <button class="p-btn" onclick="switchTab('home')">View videos</button>
+    <button class="p-btn" onclick="clearHistory()">Clear history</button>
   </div>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-      <span class="ico">&#8962;</span>
-      <span>Home</span>
-    </button>
-    <button class="nav-btn" data-tab="shorts" onclick="switchTab('shorts')">
-      <span class="ico">&#9889;</span>
-      <span>Shorts</span>
-    </button>
-    <button class="nav-btn" onclick="openSearch()">
-      <span class="nav-plus">+</span>
-    </button>
-    <button class="nav-btn" data-tab="subscriptions" onclick="switchTab('subscriptions')">
-      <span class="ico">&#128250;</span>
-      <span>Subscriptions</span>
-    </button>
-    <button class="nav-btn" data-tab="you" onclick="switchTab('you')">
-      <span class="ico">&#128100;</span>
-      <span>You</span>
-    </button>
-  </nav>
+  <div class="section-head">
+    <span>History</span>
+    <span style="font-size:12px; color:#aaa;">Recent</span>
+  </div>
+  <div class="history-row" id="history-row"></div>
 
-  <script src="script.js"></script>
+  <div class="section-head"><span>Playlists</span></div>
+  <div class="playlist-item" onclick="switchTab('home'); loadHomeVideos('sinhala songs playlist', true);">
+    <div class="pl-thumb">👍</div>
+    <div>
+      <div style="font-size:15px; font-weight:500;">Liked videos</div>
+      <div style="font-size:12px; color:#aaa;">Private</div>
+    </div>
+  </div>
+  <div class="playlist-item" onclick="switchTab('home'); loadHomeVideos('english songs chill', true);">
+    <div class="pl-thumb">🎵</div>
+    <div>
+      <div style="font-size:15px; font-weight:500;">English manoparaval</div>
+      <div style="font-size:12px; color:#aaa;">Playlist</div>
+    </div>
+  </div>
+  <div class="playlist-item" onclick="switchTab('home'); loadHomeVideos('sinhala funny videos', true);">
+    <div class="pl-thumb">🔥</div>
+    <div>
+      <div style="font-size:15px; font-weight:500;">Athal</div>
+      <div style="font-size:12px; color:#aaa;">Playlist</div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL VIDEO PLAYER MODAL -->
+<div id="player-modal">
+  <div class="player-top-bar">
+    <button class="icon-btn" onclick="minimizePlayer()">⌄</button>
+    <span style="font-size:13px; color:#aaa;">Naviya YT Player</span>
+    <button class="icon-btn" onclick="stopPlayer()">✕</button>
+  </div>
+  <div id="player-frame-wrap"></div>
+  <div class="player-info">
+    <div class="player-title" id="modal-title"></div>
+    <div class="player-channel-row">
+      <div style="font-size:14px; font-weight:600;" id="modal-channel"></div>
+      <span class="sub-pill">Subscribe</span>
+    </div>
+    <div class="player-actions">
+      <button class="act-pill">👍 Like</button>
+      <button class="act-pill" onclick="minimizePlayer()">🎧 Minimize</button>
+      <button class="act-pill" onclick="playNextVideo()">⏭ Next</button>
+      <button class="act-pill" onclick="shareCurrent()">↗ Share</button>
+    </div>
+  </div>
+  <div id="related-feed"></div>
+</div>
+
+<!-- MINI PLAYER -->
+<div id="mini-player">
+  <div class="mini-meta" onclick="restorePlayer()">
+    <div class="mini-title" id="mini-title"></div>
+    <div class="mini-channel" id="mini-channel"></div>
+  </div>
+  <button class="icon-btn" onclick="playNextVideo()">⏭</button>
+  <button class="icon-btn" onclick="stopPlayer()">✕</button>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+    <span class="ico">🏠</span><span>Home</span>
+  </button>
+  <button class="nav-btn" data-tab="shorts" onclick="switchTab('shorts')">
+    <span class="ico">⚡</span><span>Shorts</span>
+  </button>
+  <button class="nav-btn" data-tab="subs" onclick="switchTab('subs')">
+    <span class="ico">📺</span><span>Subscriptions</span>
+  </button>
+  <button class="nav-btn" data-tab="you" onclick="switchTab('you')">
+    <span class="ico">👤</span><span>You</span>
+  </button>
+</nav>
+
+<script>
+const API_KEY = "AIzaSyDMuFPu_ecXwx1-dnshIJgFmkSnfLIcmJc";
+
+let currentVideo = null;
+let loadedVideos = [];
+let watchHistory = JSON.parse(localStorage.getItem("naviya_yt_history") || "[]");
+let homeState = { query: "trending sri lanka", nextPageToken: "", loading: false };
+let shortsLoaded = false;
+
+function switchTab(tab) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  
+  const target = document.getElementById('view-' + tab);
+  if (target) target.classList.add('active');
+  
+  const btn = document.querySelector('.nav-btn[data-tab="' + tab + '"]');
+  if (btn) btn.classList.add('active');
+
+  // Shorts වලදී Header එක හංගලා full TikTok view එක දෙන්න
+  document.getElementById('main-header').style.display = (tab === 'shorts') ? 'none' : 'flex';
+
+  if (tab === 'shorts' && !shortsLoaded) {
+    loadShortsVideos();
+  }
+  if (tab === 'subs' && document.getElementById('subs-feed').innerHTML === '') {
+    loadSubsVideos();
+  }
+  if (tab === 'you') {
+    renderHistory();
+  }
+}
+
+function openSearch() {
+  document.getElementById("search-bar").classList.add("active");
+  document.getElementById("search-input").focus();
+}
+function closeSearch() {
+  document.getElementById("search-bar").classList.remove("active");
+}
+function runSearch() {
+  const q = document.getElementById("search-input").value.trim();
+  if (!q) return;
+  closeSearch();
+  switchTab("home");
+  loadHomeVideos(q, true);
+}
+function selectChip(el, query) {
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  loadHomeVideos(query, true);
+}
+
+function escapeHtml(s) {
+  return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function addToHistory(video) {
+  watchHistory = [video, ...watchHistory.filter(v => v.id !== video.id)].slice(0, 20);
+  localStorage.setItem("naviya_yt_history", JSON.stringify(watchHistory));
+  renderHistory();
+}
+function clearHistory() {
+  watchHistory = [];
+  localStorage.removeItem("naviya_yt_history");
+  renderHistory();
+}
+function renderHistory() {
+  const row = document.getElementById("history-row");
+  if (!row) return;
+  if (watchHistory.length === 0) {
+    row.innerHTML = `<p style="color:#888; font-size:13px;">No history yet.</p>`;
+    return;
+  }
+  row.innerHTML = watchHistory.map(v => `
+    <div class="history-card" onclick="openVideo('${v.id}', '${escapeHtml(v.title)}', '${escapeHtml(v.channel)}', '${v.thumbnail}')">
+      <img src="${v.thumbnail}" alt="">
+      <div class="h-title">${escapeHtml(v.title)}</div>
+    </div>
+  `).join("");
+}
+
+function openVideo(id, title, channel, thumbnail) {
+  currentVideo = { id, title, channel, thumbnail };
+  addToHistory(currentVideo);
+
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-channel").textContent = channel;
+  document.getElementById("player-frame-wrap").innerHTML =
+    `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&enablejsapi=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+
+  document.getElementById("player-modal").classList.add("active");
+  document.getElementById("mini-player").classList.remove("active");
+  document.getElementById("player-modal").scrollTop = 0;
+
+  // Notification Controls (Media Session API)
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: title,
+      artist: channel,
+      album: "Naviya YT",
+      artwork: [{ src: thumbnail, sizes: "480x360", type: "image/jpeg" }]
+    });
+    navigator.mediaSession.setActionHandler('nexttrack', () => playNextVideo());
+    navigator.mediaSession.setActionHandler('previoustrack', () => playPrevVideo());
+    navigator.mediaSession.setActionHandler('stop', () => stopPlayer());
+  }
+
+  loadRelatedVideos(title);
+}
+
+function playNextVideo() {
+  if (!loadedVideos.length) return;
+  const idx = loadedVideos.findIndex(v => currentVideo && v.id === currentVideo.id);
+  const next = loadedVideos[(idx + 1) % loadedVideos.length];
+  if (next) openVideo(next.id, next.title, next.channel, next.thumbnail);
+}
+
+function playPrevVideo() {
+  if (!loadedVideos.length) return;
+  const idx = loadedVideos.findIndex(v => currentVideo && v.id === currentVideo.id);
+  const prev = loadedVideos[(idx - 1 + loadedVideos.length) % loadedVideos.length];
+  if (prev) openVideo(prev.id, prev.title, prev.channel, prev.thumbnail);
+}
+
+function shareCurrent() {
+  if (!currentVideo) return;
+  const url = `https://youtu.be/${currentVideo.id}`;
+  if (navigator.share) navigator.share({ title: currentVideo.title, url });
+  else prompt("Copy video link:", url);
+}
+
+function minimizePlayer() {
+  if (!currentVideo) return;
+  document.getElementById("mini-title").textContent = currentVideo.title;
+  document.getElementById("mini-channel").textContent = currentVideo.channel;
+  document.getElementById("player-modal").classList.remove("active");
+  document.getElementById("mini-player").classList.add("active");
+}
+function restorePlayer() {
+  if (!currentVideo) return;
+  document.getElementById("player-modal").classList.add("active");
+  document.getElementById("mini-player").classList.remove("active");
+}
+function stopPlayer() {
+  currentVideo = null;
+  document.getElementById("player-frame-wrap").innerHTML = "";
+  document.getElementById("player-modal").classList.remove("active");
+  document.getElementById("mini-player").classList.remove("active");
+}
+
+function renderVideoCards(items, container) {
+  const html = items.map(v => `
+    <div class="video-card" onclick="openVideo('${v.id}', '${escapeHtml(v.title)}', '${escapeHtml(v.channel)}', '${v.thumbnail}')">
+      <div class="thumb-wrap"><img src="${v.thumbnail}" loading="lazy" alt=""></div>
+      <div class="video-meta">
+        <div class="avatar">${escapeHtml((v.channel || 'N').charAt(0).toUpperCase())}</div>
+        <div class="meta-text">
+          <div class="video-title">${escapeHtml(v.title)}</div>
+          <div class="video-sub">${escapeHtml(v.channel)}</div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  container.insertAdjacentHTML("beforeend", html);
+}
+
+async function fetchYT(query, extra = "") {
+  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&q=${encodeURIComponent(query)}&key=${API_KEY}${extra}`;
+  const res = await fetch(url);
+  return await res.json();
+}
+
+async function loadHomeVideos(query, reset = false) {
+  const container = document.getElementById("home-feed");
+  if (homeState.loading) return;
+  if (reset) {
+    homeState.query = query;
+    homeState.nextPageToken = "";
+    container.innerHTML = "";
+    loadedVideos = [];
+  }
+  homeState.loading = true;
+  try {
+    const token = homeState.nextPageToken ? `&pageToken=${homeState.nextPageToken}` : "";
+    const data = await fetchYT(homeState.query, token);
+    homeState.nextPageToken = data.nextPageToken || "";
+    const items = (data.items || []).filter(i => i.id && i.id.videoId).map(i => ({
+      id: i.id.videoId,
+      title: i.snippet.title,
+      channel: i.snippet.channelTitle,
+      thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
+    }));
+    loadedVideos = [...loadedVideos, ...items];
+    renderVideoCards(items, container);
+    document.getElementById("home-more-btn").style.display = homeState.nextPageToken ? "block" : "none";
+  } catch (e) {
+    container.innerHTML = `<div class="msg">Failed to load videos. Check internet or API key.</div>`;
+  } finally {
+    homeState.loading = false;
+  }
+}
+
+async function loadShortsVideos() {
+  const container = document.getElementById("view-shorts");
+  container.innerHTML = `<div class="msg" style="padding-top:40vh;">Loading Shorts...</div>`;
+  try {
+    const data = await fetchYT("sri lanka gaming funny shorts #shorts", "&videoDuration=short");
+    const items = (data.items || []).filter(i => i.id && i.id.videoId).map(i => ({
+      id: i.id.videoId,
+      title: i.snippet.title,
+      channel: i.snippet.channelTitle
+    }));
+    container.innerHTML = items.map(v => `
+      <div class="short-item">
+        <iframe src="https://www.youtube.com/embed/${v.id}?rel=0&playsinline=1&loop=1&playlist=${v.id}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <div class="short-overlay">
+          <div class="short-channel">@${escapeHtml(v.channel)} <span class="sub-pill">Subscribe</span></div>
+          <div class="short-title">${escapeHtml(v.title)}</div>
+        </div>
+        <div class="short-actions">
+          <div class="short-act-btn"><span class="ico">🤍</span><span>Like</span></div>
+          <div class="short-act-btn"><span class="ico">💬</span><span>Comment</span></div>
+          <div class="short-act-btn"><span class="ico">↗</span><span>Share</span></div>
+        </div>
+      </div>
+    `).join("");
+    shortsLoaded = true;
+  } catch (e) {
+    container.innerHTML = `<div class="msg">Failed to load Shorts.</div>`;
+  }
+}
+
+async function loadSubsVideos() {
+  const container = document.getElementById("subs-feed");
+  const data = await fetchYT("sinhala songs latest 2026");
+  const items = (data.items || []).filter(i => i.id && i.id.videoId).map(i => ({
+    id: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle,
+    thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
+  }));
+  renderVideoCards(items, container);
+}
+
+async function loadRelatedVideos(title) {
+  const container = document.getElementById("related-feed");
+  container.innerHTML = "";
+  const data = await fetchYT(title.split(" ").slice(0, 3).join(" "));
+  const items = (data.items || []).filter(i => i.id && i.id.videoId).map(i => ({
+    id: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle,
+    thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
+  }));
+  renderVideoCards(items, container);
+}
+
+// Start
+loadHomeVideos(homeState.query, true);
+</script>
 </body>
 </html>
