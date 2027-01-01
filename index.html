@@ -1,219 +1,91 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Naviya YT</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Roboto, Arial, sans-serif; }
-        body { background-color: #0f0f0f; color: white; padding-bottom: 60px; overflow-x: hidden; }
-        
-        /* Views */
-        .tab-view { display: none; }
-        .tab-view.active { display: block; }
-
-        /* Home View Header */
-        #home-view .header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 20px; background-color: #0f0f0f; position: sticky; top: 0; z-index: 1000;
-        }
-        .logo { font-size: 24px; font-weight: bold; color: #ff0000; cursor: pointer; }
-        .search-bar { flex-grow: 1; margin: 0 20px; }
-        .search-bar input {
-            width: 100%; padding: 8px 12px; border-radius: 20px; border: 1px solid #333;
-            background-color: #121212; color: white; outline: none;
-        }
-
-        /* Category Chips Bar */
-        .category-bar {
-            display: flex; overflow-x: auto; padding: 10px 20px; gap: 10px;
-            background-color: #0f0f0f; border-bottom: 1px solid #333;
-        }
-        .category-bar::-webkit-scrollbar { display: none; } /* Hide scrollbar */
-        .category-chip { padding: 6px 16px; background-color: #272727; border: none; border-radius: 16px; color: white; cursor: pointer; white-space: nowrap; font-size: 14px; }
-        .category-chip.active { background-color: white; color: black; font-weight: bold; }
-
-        /* Home Video Feed */
-        #home-feed { display: flex; flex-direction: column; gap: 15px; padding: 15px; }
-        .video-card { cursor: pointer; }
-        .video-video { width: 100%; max-height: 220px; object-fit: cover; background: #000; border-radius: 8px; width: 100%; }
-        .video-info { padding: 12px 0; display: flex; gap: 12px; }
-        .avatar { width: 36px; height: 36px; border-radius: 50%; background: #333; flex-shrink: 0; }
-        .video-title { font-size: 16px; margin-bottom: 4px; line-height: 1.4; }
-        .video-meta { font-size: 12px; color: #aaa; }
-
-        /* Shorts Feed - Full Screen Single Snap */
-        #shorts-view { height: calc(100vh - 60px); overflow-y: scroll; scroll-snap-type: y mandatory; background: #000; }
-        .short-slide { height: 100%; width: 100%; scroll-snap-align: start; position: relative; display: flex; align-items: center; justify-content: center; }
-        .short-slide video { width: 100%; height: 100%; object-fit: cover; }
-
-        /* User Account View */
-        #you-view { padding: 40px 20px; text-align: center; }
-        .profile-pic { width: 150px; height: 150px; border-radius: 50%; margin-bottom: 15px; border: 2px solid #333; object-fit: cover; }
-        #you-view h2 { font-size: 22px; margin-bottom: 10px; }
-        #profile-upload { display: none; }
-        .upload-btn { display: inline-block; padding: 10px 20px; background-color: #272727; border-radius: 20px; cursor: pointer; margin-top: 10px; font-size: 14px; }
-
-        /* Bottom Nav */
-        .bottom-nav {
-            position: fixed; bottom: 0; left: 0; width: 100%; display: flex; justify-content: space-around;
-            background: #0f0f0f; padding: 12px 0; border-top: 1px solid #333; z-index: 1000;
-        }
-        .nav-item { color: #aaa; text-decoration: none; font-size: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .nav-item.active { color: white; font-weight: bold; }
-
-        /* Video Detail View Modal */
-        #detail-view { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f0f0f; z-index: 2000; overflow-y: auto; padding-bottom: 50px; }
-        #detail-view.active { display: block; }
-        .back-btn { padding: 15px 20px; cursor: pointer; position: sticky; top: 0; background: #0f0f0f; z-index: 10; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: bold; border-bottom: 1px solid #333; }
-        #detail-player { width: 100%; max-height: 500px; object-fit: cover; background: #000; margin-bottom: 20px; }
-        .detail-content { padding: 0 20px; }
-        .detail-title { font-size: 20px; margin-bottom: 10px; }
+        /* CSS styles for grid, player, shorts, and profile */
+        body { font-family: sans-serif; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { display: flex; justify-content: space-between; padding: 15px; border-bottom: 1px solid #ddd; }
+        .tabs { display: flex; margin-bottom: 20px; }
+        .tab-btn { padding: 10px 20px; cursor: pointer; }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; padding: 20px; }
+        .video-card { border: 1px solid #ccc; padding: 10px; }
+        .video-player { display: none; padding: 20px; }
+        .shorts-container { display: none; height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; }
+        .short-slide { height: 100vh; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; background: #000; color: #fff; }
+        .you-container { display: none; padding: 20px; }
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; display: flex; justify-content: space-around; background: #333; padding: 10px; color: #fff; }
     </style>
 </head>
 <body>
 
-    <!-- Home Tab (Header + Categories + Feed) -->
-    <div id="home-view" class="tab-view active">
-        <header class="header">
-            <div class="logo" onclick="location.reload()">Naviya YT</div>
-            <div class="search-bar">
-                <input type="text" id="search-input" placeholder="Search...">
-            </div>
-        </header>
+<header>
+    <div style="font-size: 24px; font-weight: bold;">Naviya YT</div>
+</header>
 
-        <div class="category-bar">
-            <button class="category-chip active" onclick="filterCategory('All', this)">All</button>
-            <button class="category-chip" onclick="filterCategory('Mixes', this)">Mixes</button>
-            <button class="category-chip" onclick="filterCategory('Gaming', this)">Gaming</button>
-            <button class="category-chip" onclick="filterCategory('Music', this)">Music</button>
-        </div>
+<div class="tabs">
+    <div class="tab-btn" onclick="switchTab('home')">Home</div>
+    <div class="tab-btn" onclick="switchTab('shorts')">Shorts</div>
+    <div class="tab-btn" onclick="switchTab('subscriptions')">Subscriptions</div>
+    <div class="tab-btn" onclick="switchTab('you')">You</div>
+</div>
 
-        <div id="home-feed">
-            <div class="video-card" onclick="openDetail('Big Buck Bunny', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', 'Gaming')">
-                <video class="video-video" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" muted loop onmouseover="this.play()" onmouseout="this.pause();"></video>
-                <div class="video-info">
-                    <div class="avatar"></div>
-                    <div>
-                        <h3 class="video-title">Big Buck Bunny</h3>
-                        <p class="video-meta">Gaming • 1.2M views</p>
-                    </div>
-                </div>
-            </div>
+<!-- Home View -->
+<div id="home-view" class="video-grid">
+    <!-- Video cards dynamically inserted here -->
+</div>
 
-            <div class="video-card" onclick="openDetail('Sample Video', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', 'Music')">
-                <video class="video-video" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" muted loop onmouseover="this.play()" onmouseout="this.pause();"></video>
-                <div class="video-info">
-                    <div class="avatar"></div>
-                    <div>
-                        <h3 class="video-title">Sample Video</h3>
-                        <p class="video-meta">Music • 500K views</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Add more video-cards here -->
-        </div>
+<!-- Video Player View -->
+<div id="player-view" class="video-player">
+    <button onclick="switchTab('home')">Back to Home</button>
+    <div id="player-content">
+        <!-- Video player elements (title, channel, subscribe, like, comment) inserted here -->
     </div>
+</div>
 
-    <!-- Shorts Tab (Full Screen) -->
-    <div id="shorts-view" class="tab-view">
-        <div class="short-slide">
-            <video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4" controls autoplay loop playsinline></video>
-        </div>
-        <div class="short-slide">
-            <video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" controls autoplay loop playsinline></video>
-        </div>
+<!-- Shorts View -->
+<div id="shorts-view" class="shorts-container">
+    <div class="short-slide">Short 1</div>
+    <div class="short-slide">Short 2</div>
+    <div class="short-slide">Short 3</div>
+</div>
+
+<!-- You View -->
+<div id="you-view" class="you-container">
+    <h2>User Profile</h2>
+    <div id="history-section">
+        <h3>History</h3>
+        <!-- History items inserted here -->
     </div>
+</div>
 
-    <!-- You Tab (Account) -->
-    <div id="you-view" class="tab-view">
-        <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-pic" id="profile-img">
-        <h2>User Account</h2>
-        <label for="profile-upload" class="upload-btn">Change Photo</label>
-        <input type="file" id="profile-upload" accept="image/*">
-    </div>
+<script>
+    const apiKey = 'AIzaSyDMuFPu_ecXwx1-dnshIJgFmkSnfLIcmJc'; // API Key placeholder
 
-    <!-- Video Detail View Modal -->
-    <div id="detail-view">
-        <div class="back-btn" onclick="closeDetail()"><span>←</span> Back</div>
-        <video id="detail-player" controls autoplay playsinline></video>
-        <div class="detail-content">
-            <h2 id="detail-title" class="detail-title"></h2>
-        </div>
-    </div>
+    // Tab switching logic
+    function switchTab(tabName) {
+        document.getElementById('home-view').style.display = tabName === 'home' ? 'grid' : 'none';
+        document.getElementById('player-view').style.display = tabName === 'player' ? 'block' : 'none';
+        document.getElementById('shorts-view').style.display = tabName === 'shorts' ? 'block' : 'none';
+        document.getElementById('you-view').style.display = tabName === 'you' ? 'block' : 'none';
+    }
 
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-        <a class="nav-item active" onclick="switchTab('home-view', this)">Home</a>
-        <a class="nav-item" onclick="switchTab('shorts-view', this)">Shorts</a>
-        <a class="nav-item" onclick="switchTab('you-view', this)">You</a>
-    </nav>
+    // Function to load home videos
+    function loadHomeVideos() {
+        // Fetch logic from YouTube API using apiKey
+        console.log('Loading home videos with API Key:', apiKey);
+    }
 
-    <script>
-        function switchTab(tabId, element) {
-            document.querySelectorAll('.tab-view').forEach(view => view.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+    // Function to open video player
+    function openVideoPlayer(videoId) {
+        switchTab('player');
+        // Fetch video details and comments
+    }
 
-            document.getElementById(tabId).classList.add('active');
-            element.classList.add('active');
-        }
+    // Initialize app
+    loadHomeVideos();
+</script>
 
-        function openDetail(title, videoUrl, category) {
-            document.getElementById('detail-title').innerText = title;
-            document.getElementById('detail-player').src = videoUrl;
-            document.getElementById('detail-view').classList.add('active');
-            document.getElementById('detail-player').play();
-            // Pause all previews on home
-            document.querySelectorAll('.video-video').forEach(v => v.pause());
-        }
-
-        function closeDetail() {
-            document.getElementById('detail-view').classList.remove('active');
-            const player = document.getElementById('detail-player');
-            player.pause();
-            player.src = '';
-        }
-
-        document.getElementById('profile-upload').addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    document.getElementById('profile-img').src = event.target.result;
-                }
-                reader.readAsDataURL(file);
-            }
-        });
-
-        document.getElementById('search-input').addEventListener('input', function(event) {
-            const searchQuery = event.target.value.toLowerCase();
-            const videoCards = document.querySelectorAll('.video-card');
-
-            videoCards.forEach(card => {
-                const title = card.querySelector('.video-title').innerText.toLowerCase();
-                if (title.includes(searchQuery)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
-
-        function filterCategory(category, btn) {
-            document.querySelectorAll('.category-chip').forEach(button => button.classList.remove('active'));
-            btn.classList.add('active');
-
-            const videoCards = document.querySelectorAll('.video-card');
-            videoCards.forEach(card => {
-                const cardCategory = card.onclick.toString();
-                if (category === 'All' || cardCategory.includes(category)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-    </script>
 </body>
 </html>
