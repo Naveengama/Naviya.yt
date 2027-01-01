@@ -12,7 +12,7 @@
     color: #f1f1f1;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow-x: hidden;
-    padding-bottom: 60px;
+    padding-bottom: 50px;
   }
 
   .topbar {
@@ -67,7 +67,7 @@
   .view { display: none; }
   .view.active { display: block; }
 
-  #home-feed, #subs-feed, #related-feed {
+  #home-feed, #related-feed {
     padding: 0 10px;
   }
   .video-card { margin-bottom: 14px; cursor: pointer; }
@@ -109,12 +109,12 @@
   .video-sub { font-size: 11.5px; color: #aaa; margin-top: 3px; }
 
   #view-shorts {
-    position: fixed; top: 0; left: 0; right: 0; bottom: 56px;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 46px;
     background: #000; overflow-y: scroll; scroll-snap-type: y mandatory;
     z-index: 90;
   }
   .short-item {
-    position: relative; width: 100%; height: calc(100vh - 56px);
+    position: relative; width: 100%; height: calc(100dvh - 46px);
     scroll-snap-align: start; scroll-snap-stop: always;
     background: #000; display: flex; align-items: center; justify-content: center;
     overflow: hidden;
@@ -130,35 +130,35 @@
     width: 100%; height: 100%; object-fit: cover; opacity: 0.72;
   }
   .short-bottom-grad {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
-    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 100%);
+    position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%);
     pointer-events: none; z-index: 4;
   }
   .short-overlay {
-    position: absolute; bottom: 16px; left: 12px; right: 68px;
+    position: absolute; bottom: 24px; left: 12px; right: 64px;
     pointer-events: none; text-shadow: 0 1px 4px rgba(0,0,0,0.95); z-index: 6;
   }
   .short-channel {
-    font-weight: 700; font-size: 14px; margin-bottom: 6px;
+    font-weight: 700; font-size: 13.5px; margin-bottom: 5px;
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   }
   .sub-pill {
-    background: #fff; color: #000; padding: 3px 10px; border-radius: 14px;
-    font-size: 11px; font-weight: 600;
+    background: #fff; color: #000; padding: 2px 9px; border-radius: 12px;
+    font-size: 10.5px; font-weight: 600;
   }
   .short-title {
-    font-size: 13px; line-height: 1.32; color: #f8f8f8;
+    font-size: 12.5px; line-height: 1.3; color: #f8f8f8;
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
   .short-actions {
-    position: absolute; right: 10px; bottom: 20px;
-    display: flex; flex-direction: column; gap: 16px; align-items: center; z-index: 6;
+    position: absolute; right: 8px; bottom: 26px;
+    display: flex; flex-direction: column; gap: 14px; align-items: center; z-index: 6;
   }
   .short-act-btn {
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    font-size: 11px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.95);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 10px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.95);
   }
-  .short-act-btn span.ico { font-size: 22px; }
+  .short-act-btn span.ico { font-size: 20px; }
 
   .profile-header { display: flex; align-items: center; gap: 14px; padding: 16px 14px; }
   .profile-pic {
@@ -221,9 +221,9 @@
   }
 
   #mini-player {
-    position: fixed; bottom: 56px; left: 0; right: 0; z-index: 250;
+    position: fixed; bottom: 46px; left: 0; right: 0; z-index: 250;
     background: #212121; display: none; align-items: center;
-    padding: 7px 12px; gap: 12px; border-top: 1px solid #333;
+    padding: 6px 12px; gap: 12px; border-top: 1px solid #333;
   }
   #mini-player.active { display: flex; }
   .mini-meta { flex: 1; overflow: hidden; cursor: pointer; }
@@ -231,16 +231,21 @@
   .mini-channel { font-size: 11px; color: #aaa; }
 
   nav.bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 56px; z-index: 150;
+    position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 150;
     background: #0f0f0f; border-top: 1px solid #222;
     display: flex; align-items: center; justify-content: space-around;
   }
   .nav-btn {
     background: none; border: none; color: #aaa;
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    font-size: 10px; cursor: pointer; flex: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 9px; cursor: pointer; flex: 1;
   }
-  .nav-btn .ico { font-size: 19px; }
+  .nav-btn .ico { font-size: 16px; display: flex; align-items: center; justify-content: center; height: 18px; }
+  .nav-btn .ico .tri-icon {
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 7px solid currentColor;
+  }
   .nav-btn.active { color: #fff; font-weight: 600; }
 
   .msg { text-align: center; padding: 26px 16px; color: #aaa; font-size: 13px; }
@@ -278,14 +283,6 @@
 </main>
 
 <section id="view-shorts" class="view"></section>
-
-<section id="view-subs" class="view">
-  <div class="msg">
-    <p style="font-size:17px; color:#fff; margin-bottom:6px;">Subscriptions</p>
-    <p>Latest videos from trending creators.</p>
-  </div>
-  <div id="subs-feed"></div>
-</section>
 
 <section id="view-you" class="view">
   <div class="profile-header">
@@ -378,9 +375,6 @@
   <button class="nav-btn" data-tab="shorts" onclick="switchTab('shorts')">
     <span class="ico"><span class="tri-icon"></span></span><span>Shorts</span>
   </button>
-  <button class="nav-btn" data-tab="subs" onclick="switchTab('subs')">
-    <span class="ico">📺</span><span>Subscriptions</span>
-  </button>
   <button class="nav-btn" data-tab="you" onclick="switchTab('you')">
     <span class="ico">👤</span><span>You</span>
   </button>
@@ -419,9 +413,6 @@ function switchTab(tab) {
 
   if (tab === 'shorts' && !shortsLoaded) {
     loadShortsVideos();
-  }
-  if (tab === 'subs' && document.getElementById('subs-feed').innerHTML === '') {
-    loadSubsVideos();
   }
   if (tab === 'you') {
     renderHistory();
@@ -712,16 +703,6 @@ async function loadShortsVideos() {
   } catch (e) {
     container.innerHTML = `<div class="msg">Failed to load Shorts.</div>`;
   }
-}
-
-async function loadSubsVideos() {
-  const container = document.getElementById("subs-feed");
-  const data = await fetchYT("sinhala songs latest", "&videoDuration=medium");
-  const items = (data.items || []).filter(i => i.id && i.id.videoId).map(i => ({
-    id: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle,
-    thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
-  }));
-  renderVideoCards(items, container);
 }
 
 async function loadRelatedVideos(title) {
