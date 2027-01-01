@@ -1,4 +1,4 @@
-
+එහෙනම් මෙන්න වීඩියෝ එම්බෙඩ් කරපු සම්පූර්ණ කෝඩ් එක. මේක කොපි කරලා GitHub එකේ පරණ එක වෙනුවට අලුතින්ම පේස්ට් කරන්න.
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,7 +34,7 @@
         .logo {
             font-size: 20px;
             font-weight: bold;
-            color: #f00;
+            color: #f00; /* Red YouTube theme */
         }
 
         .search-bar {
@@ -104,15 +104,18 @@
             gap: 8px;
         }
 
-        .thumbnail {
+        .video-thumbnail {
             width: 100%;
-            height: 160px;
-            background-color: #272727;
+            height: 200px;
             border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #888;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .video-thumbnail iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
         }
 
         .video-info {
@@ -154,7 +157,9 @@
 
     <div class="video-grid">
         <div class="video-card">
-            <div class="thumbnail">Thumbnail</div>
+            <div class="video-thumbnail">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+            </div>
             <div class="video-info">
                 <span class="video-title">වීඩියෝ මාතෘකාව 1</span>
                 <span class="video-meta">නාලිකාවේ නම • නැරඹුම් වාර 10K</span>
@@ -162,7 +167,9 @@
         </div>
 
         <div class="video-card">
-            <div class="thumbnail">Thumbnail</div>
+            <div class="video-thumbnail">
+                <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" allowfullscreen></iframe>
+            </div>
             <div class="video-info">
                 <span class="video-title">වීඩියෝ මාතෘකාව 2</span>
                 <span class="video-meta">නාලිකාවේ නම • නැරඹුම් වාර 25K</span>
