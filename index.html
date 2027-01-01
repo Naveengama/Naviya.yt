@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0f0f0f">
 <title>Naviya YT</title>
-<link rel="manifest" href=".manifest.json"> 
+<link rel="manifest" href=".manifest.json">
  <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
@@ -109,7 +109,6 @@
   }
   .video-sub { font-size: 11.5px; color: #aaa; margin-top: 3px; }
 
-  /* Full-view Shorts Feed with hidden scroll indicator & infinite scroll */
   #view-shorts {
     position: fixed; top: 0; left: 0; right: 0; bottom: 46px;
     background: #000; overflow-y: scroll; scroll-snap-type: y mandatory;
@@ -168,7 +167,6 @@
   .short-act-btn span.ico { font-size: 22px; }
   .short-act-btn.liked span.ico { color: #ff0000; }
 
-  /* Comment Drawer for Shorts */
   #shorts-comment-modal {
     position: fixed; left: 0; right: 0; bottom: 46px; height: 55dvh;
     background: #181818; border-top-left-radius: 14px; border-top-right-radius: 14px;
@@ -287,11 +285,12 @@
 <body>
 
 <header class="topbar" id="main-header">
-  <div class="brand">
+  <div class="brand" onclick="refreshPersonalizedHome()" style="cursor:pointer;">
     <span class="brand-logo-red"><span class="brand-tri"></span></span>
     <span class="brand-name-red">Naviya YT</span>
   </div>
   <div class="top-actions">
+    <button class="icon-btn" onclick="refreshPersonalizedHome()" title="Refresh feed">↻</button>
     <button class="icon-btn" onclick="openSearch()">🔍</button>
   </div>
 </header>
@@ -304,7 +303,7 @@
 
 <main id="view-home" class="view active">
   <div class="chips">
-    <button class="chip active" onclick="selectChip(this, 'trending sri lanka')">All</button>
+    <button class="chip active" onclick="selectChip(this, 'AUTO_FOR_YOU')">For You</button>
     <button class="chip" onclick="selectChip(this, 'sinhala songs mix')">Mixes</button>
     <button class="chip" onclick="selectChip(this, 'new songs music')">Music</button>
     <button class="chip" onclick="selectChip(this, 'free fire gameplay')">Gaming</button>
@@ -338,7 +337,7 @@
     </div>
   </div>
   <div class="profile-btns">
-    <button class="p-btn" onclick="switchTab('home')">View videos</button>
+    <button class="p-btn" onclick="switchTab('home'); refreshPersonalizedHome();">View videos</button>
     <button class="p-btn" onclick="clearHistory()">Clear history</button>
   </div>
 
@@ -433,7 +432,17 @@ let isPlaying = false;
 let loadedVideos = [];
 let currentTab = 'home';
 let watchHistory = JSON.parse(localStorage.getItem("naviya_yt_history") || "[]");
-let homeState = { query: "trending sri lanka", nextPageToken: "", loading: false };
+let seenVideoIds = new Set(JSON.parse(localStorage.getItem("naviya_yt_seen_ids") || "[]"));
+let userInterests = JSON.parse(localStorage.getItem("naviya_yt_interests") || "{}");
+
+let homeState = {
+  mode: "AUTO_FOR_YOU",
+  query: "trending sri lanka",
+  nextPageToken: "",
+  loading: false,
+  refreshSalt: 0
+};
+
 let shortsState = {
   queries: ["sri lanka gaming funny shorts #shorts", "sinhala shorts viral", "free fire shorts sri lanka", "funny shorts trending"],
   qIndex: 0,
@@ -441,10 +450,64 @@ let shortsState = {
   loading: false,
   loaded: false
 };
+
 let shortsObserver = null;
 let activeShortCommentsId = null;
 let shortCommentsMap = JSON.parse(localStorage.getItem("naviya_shorts_comments") || "{}");
 let shortLikesSet = new Set(JSON.parse(localStorage.getItem("naviya_shorts_likes") || "[]"));
+
+function saveInterests() {
+  localStorage.setItem("naviya_yt_interests", JSON.stringify(userInterests));
+}
+
+function saveSeenIds() {
+  const arr = [...seenVideoIds].slice(-300);
+  seenVideoIds = new Set(arr);
+  localStorage.setItem("naviya_yt_seen_ids", JSON.stringify(arr));
+}
+
+function recordUserInterest(text, weight = 1) {
+  if (!text) return;
+  const clean = text.toLowerCase().replace(/[^a-z0-9\u0D80-\u0DFF\s]/gi, " ");
+  const stopWords = new Set(["the", "and", "for", "with", "from", "this", "that", "video", "videos", "official", "full", "new", "yt", "shorts"]);
+  const tokens = clean.split(/\s+/).filter(w => w.length >= 3 && !stopWords.has(w));
+  tokens.slice(0, 8).forEach(word => {
+    userInterests[word] = Math.min(50, (userInterests[word] || 0) + weight);
+  });
+  saveInterests();
+}
+
+function buildPersonalizedQuery(salt = 0) {
+  const topWords = Object.entries(userInterests)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([w]) => w);
+
+  const recentTitles = watchHistory
+    .slice(0, 3)
+    .map(v => (v.title || "").split(/\s+/).slice(0, 2).join(" "))
+    .filter(Boolean);
+
+  const pool = [
+    ...(topWords.length ? [topWords.join(" ") + " sinhala"] : []),
+    ...(recentTitles.length ? [recentTitles[salt % recentTitles.length]] : []),
+    "sinhala trending songs gaming",
+    "sri lanka funny comedy entertainment",
+    "new sinhala music tech videos"
+  ];
+
+  return pool[salt % pool.length];
+}
+
+function refreshPersonalizedHome() {
+  homeState.refreshSalt += 1;
+  switchTab("home");
+  if (homeState.mode === "AUTO_FOR_YOU") {
+    loadHomeVideos(buildPersonalizedQuery(homeState.refreshSalt), true, "AUTO_FOR_YOU");
+  } else {
+    loadHomeVideos(homeState.query, true, homeState.mode);
+  }
+}
 
 function switchTab(tab) {
   currentTab = tab;
@@ -484,14 +547,21 @@ function closeSearch() {
 function runSearch() {
   const q = document.getElementById("search-input").value.trim();
   if (!q) return;
+  recordUserInterest(q, 3);
   closeSearch();
   switchTab("home");
-  loadHomeVideos(q, true);
+  loadHomeVideos(q, true, "CUSTOM");
 }
 function selectChip(el, query) {
   document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
   el.classList.add("active");
-  loadHomeVideos(query, true);
+  if (query === "AUTO_FOR_YOU") {
+    homeState.refreshSalt += 1;
+    loadHomeVideos(buildPersonalizedQuery(homeState.refreshSalt), true, "AUTO_FOR_YOU");
+  } else {
+    recordUserInterest(query, 2);
+    loadHomeVideos(query, true, "CHIP");
+  }
 }
 
 function escapeHtml(s) {
@@ -499,13 +569,20 @@ function escapeHtml(s) {
 }
 
 function addToHistory(video) {
+  seenVideoIds.add(video.id);
+  saveSeenIds();
+  recordUserInterest(`${video.title} ${video.channel}`, 2);
   watchHistory = [video, ...watchHistory.filter(v => v.id !== video.id)].slice(0, 20);
   localStorage.setItem("naviya_yt_history", JSON.stringify(watchHistory));
   renderHistory();
 }
 function clearHistory() {
   watchHistory = [];
+  seenVideoIds.clear();
+  userInterests = {};
   localStorage.removeItem("naviya_yt_history");
+  localStorage.removeItem("naviya_yt_seen_ids");
+  localStorage.removeItem("naviya_yt_interests");
   renderHistory();
 }
 function renderHistory() {
@@ -640,6 +717,16 @@ function stopPlayer() {
   if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "none";
 }
 
+function scoreVideoForUser(video) {
+  let score = Math.random() * 2;
+  const hay = `${video.title} ${video.channel}`.toLowerCase();
+  Object.entries(userInterests).forEach(([word, weight]) => {
+    if (hay.includes(word)) score += weight * 0.4;
+  });
+  if (seenVideoIds.has(video.id)) score -= 20;
+  return score;
+}
+
 function renderVideoCards(items, container) {
   const html = items.map(v => `
     <div class="video-card" onclick="openVideo('${v.id}', '${escapeHtml(v.title)}', '${escapeHtml(v.channel)}', '${v.thumbnail}')">
@@ -660,18 +747,19 @@ function renderVideoCards(items, container) {
 }
 
 async function fetchYT(query, extra = "") {
-  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&q=${encodeURIComponent(query)}&key=${API_KEY}${extra}`;
+  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=15&q=${encodeURIComponent(query)}&key=${API_KEY}${extra}`;
   const res = await fetch(url);
   return await res.json();
 }
 
-async function loadHomeVideos(query, reset = false) {
+async function loadHomeVideos(query, reset = false, mode = null) {
   const container = document.getElementById("home-feed");
   const loader = document.getElementById("home-loader");
   if (homeState.loading) return;
   if (!reset && !homeState.nextPageToken) return;
 
   if (reset) {
+    if (mode) homeState.mode = mode;
     homeState.query = query;
     homeState.nextPageToken = "";
     container.innerHTML = "";
@@ -684,7 +772,8 @@ async function loadHomeVideos(query, reset = false) {
     const token = homeState.nextPageToken ? `&pageToken=${homeState.nextPageToken}` : "";
     const data = await fetchYT(homeState.query, `&videoDuration=medium${token}`);
     homeState.nextPageToken = data.nextPageToken || "";
-    const items = (data.items || [])
+
+    let items = (data.items || [])
       .filter(i => i.id && i.id.videoId && !/#shorts/i.test(i.snippet.title))
       .map(i => ({
         id: i.id.videoId,
@@ -692,8 +781,21 @@ async function loadHomeVideos(query, reset = false) {
         channel: i.snippet.channelTitle,
         thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
       }));
-    loadedVideos = [...loadedVideos, ...items];
-    renderVideoCards(items, container);
+
+    // Prefer unseen videos on refresh
+    const unseen = items.filter(v => !seenVideoIds.has(v.id));
+    if (unseen.length >= 3) {
+      items = unseen;
+    }
+
+    // Rank by user interest & slightly shuffle for variety on refresh
+    items.sort((a, b) => scoreVideoForUser(b) - scoreVideoForUser(a));
+
+    const existingIds = new Set(loadedVideos.map(v => v.id));
+    const uniqueNewItems = items.filter(v => !existingIds.has(v.id));
+
+    loadedVideos = [...loadedVideos, ...uniqueNewItems];
+    renderVideoCards(uniqueNewItems, container);
   } catch (e) {
     container.innerHTML += `<div class="msg">Failed to load videos. Check internet or API key.</div>`;
   } finally {
@@ -863,14 +965,16 @@ async function loadRelatedVideos(title) {
   const container = document.getElementById("related-feed");
   container.innerHTML = "";
   const data = await fetchYT(title.split(" ").slice(0, 3).join(" "), "&videoDuration=medium");
-  const items = (data.items || []).filter(i => i.id && i.id.videoId).map(i => ({
-    id: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle,
-    thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
-  }));
+  const items = (data.items || [])
+    .filter(i => i.id && i.id.videoId && (!currentVideo || i.id.videoId !== currentVideo.id))
+    .map(i => ({
+      id: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle,
+      thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
+    }));
   renderVideoCards(items, container);
 }
 
-loadHomeVideos(homeState.query, true);
+loadHomeVideos(buildPersonalizedQuery(0), true, "AUTO_FOR_YOU");
 </script>
 </body>
 </html>
