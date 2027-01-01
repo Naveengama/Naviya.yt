@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube Clone</title>
+    <title>Naviya YT</title>
     <style>
         * {
             margin: 0;
@@ -14,17 +14,18 @@
         }
 
         body {
-            background-color: #f9f9f9;
-            color: #0f0f0f;
+            background-color: #0f0f0f;
+            color: #f1f1f1;
             padding-bottom: 70px;
         }
 
+        /* Header Style */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 10px 16px;
-            background: #fff;
+            background: #0f0f0f;
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -33,12 +34,12 @@
         .logo {
             font-size: 20px;
             font-weight: bold;
-            color: #ff0000;
+            color: #f00;
         }
 
         .search-bar {
             flex: 1;
-            margin: 0 20px;
+            margin: 0 40px;
             max-width: 500px;
         }
 
@@ -46,7 +47,9 @@
             width: 100%;
             padding: 8px 16px;
             border-radius: 20px;
-            border: 1px solid #ccc;
+            border: 1px solid #333;
+            background-color: #121212;
+            color: #fff;
             outline: none;
         }
 
@@ -62,86 +65,78 @@
             font-weight: bold;
         }
 
+        /* Categories Strip */
         .categories {
             display: flex;
             gap: 10px;
             padding: 12px 16px;
-            background: #fff;
             overflow-x: auto;
-            border-bottom: 1px solid #e5e5e5;
+            border-bottom: 1px solid #333;
+            background: #0f0f0f;
         }
 
         .categories span {
-            background-color: #f2f2f2;
+            background-color: #272727;
             padding: 6px 14px;
             border-radius: 8px;
             font-size: 14px;
-            cursor: pointer;
+            color: #f1f1f1;
             white-space: nowrap;
+            cursor: pointer;
         }
 
         .categories span.active {
-            background-color: #0f0f0f;
-            color: #fff;
+            background-color: #fff;
+            color: #0f0f0f;
         }
 
-        .video-feed {
+        /* Video Grid Layout */
+        .video-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px 15px;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
             padding: 16px;
         }
 
-        .video-card img {
+        .video-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .thumbnail {
             width: 100%;
+            height: 160px;
+            background-color: #272727;
             border-radius: 12px;
-            aspect-ratio: 16/9;
-            object-fit: cover;
-            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
         }
 
         .video-info {
             display: flex;
-            margin-top: 10px;
-            gap: 12px;
+            flex-direction: column;
+            gap: 4px;
         }
 
-        .channel-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background-color: #ccc;
-            flex-shrink: 0;
-        }
-
-        .video-details h3 {
+        .video-title {
             font-size: 16px;
-            line-height: 1.4;
-            margin-bottom: 4px;
+            font-weight: 500;
+            color: #f1f1f1;
         }
 
-        .video-details p {
-            font-size: 14px;
-            color: #606060;
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            background: #fff;
-            display: flex;
-            justify-content: space-around;
-            padding: 12px 0;
-            border-top: 1px solid #e5e5e5;
-            font-size: 12px;
+        .video-meta {
+            font-size: 13px;
+            color: #aaa;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">YouTube</div>
+        <div class="logo">Naviya YT</div>
         <div class="search-bar">
             <input type="text" placeholder="Search">
         </div>
@@ -154,38 +149,27 @@
         <span>Mixes</span>
         <span>Gaming</span>
         <span>Urban fantasy</span>
+        <span>Science fiction</span>
     </div>
 
-    <main class="video-feed">
+    <div class="video-grid">
         <div class="video-card">
-            <img src="" alt="Thumbnail">
+            <div class="thumbnail">Thumbnail</div>
             <div class="video-info">
-                <div class="channel-avatar"></div>
-                <div class="video-details">
-                    <h3>වීඩියෝ මාතෘකාව 1</h3>
-                    <p>නාලිකාවේ නම • නැරඹුම් වාර 10K</p>
-                </div>
+                <span class="video-title">වීඩියෝ මාතෘකාව 1</span>
+                <span class="video-meta">නාලිකාවේ නම • නැරඹුම් වාර 10K</span>
             </div>
         </div>
 
         <div class="video-card">
-            <img src="" alt="Thumbnail">
+            <div class="thumbnail">Thumbnail</div>
             <div class="video-info">
-                <div class="channel-avatar"></div>
-                <div class="video-details">
-                    <h3>වීඩියෝ මාතෘකාව 2</h3>
-                    <p>නාලිකාවේ නම • නැරඹුම් වාර 25K</p>
-                </div>
+                <span class="video-title">වීඩියෝ මාතෘකාව 2</span>
+                <span class="video-meta">නාලිකාවේ නම • නැරඹුම් වාර 25K</span>
             </div>
         </div>
-    </main>
-
-    <nav class="bottom-nav">
-        <div>Home</div>
-        <div>Shorts</div>
-        <div>Subscriptions</div>
-        <div>You</div>
-    </nav>
+    </div>
 
 </body>
 </html>
+
