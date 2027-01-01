@@ -23,6 +23,7 @@
     border-bottom: 1px solid #222;
   }
   .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: -0.5px; }
+  .brand-name-red { color: #ff0000; }
   .brand-logo-red {
     background: #ff0000;
     width: 30px; height: 21px;
@@ -66,7 +67,6 @@
   .view { display: none; }
   .view.active { display: block; }
 
-  /* Compact Home Feed */
   #home-feed, #subs-feed, #related-feed {
     padding: 0 10px;
   }
@@ -108,7 +108,6 @@
   }
   .video-sub { font-size: 11.5px; color: #aaa; margin-top: 3px; }
 
-  /* Full-view Shorts Feed */
   #view-shorts {
     position: fixed; top: 0; left: 0; right: 0; bottom: 56px;
     background: #000; overflow-y: scroll; scroll-snap-type: y mandatory;
@@ -252,7 +251,7 @@
 <header class="topbar" id="main-header">
   <div class="brand">
     <span class="brand-logo-red"><span class="brand-tri"></span></span>
-    <span>Naviya YT</span>
+    <span class="brand-name-red">Naviya YT</span>
   </div>
   <div class="top-actions">
     <button class="icon-btn" onclick="openSearch()">🔍</button>
