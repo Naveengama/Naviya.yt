@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f0f0f">
 <title>Naviya YT</title>
 <link rel="manifest" href=".manifest.json">
- <style>
+<style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     background: #0f0f0f;
@@ -636,6 +636,48 @@ function togglePlayState() {
   syncPlayUI();
 }
 
+function setupMediaSession(video) {
+  if (!("mediaSession" in navigator) || !video) return;
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: video.title,
+    artist: video.channel,
+    album: "Naviya YT",
+    artwork: [{ src: video.thumbnail, sizes: "480x360", type: "image/jpeg" }]
+  });
+  navigator.mediaSession.setActionHandler('play', () => {
+    sendYTCommand("playVideo");
+    isPlaying = true;
+    syncPlayUI();
+  });
+  navigator.mediaSession.setActionHandler('pause', () => {
+    sendYTCommand("pauseVideo");
+    isPlaying = false;
+    syncPlayUI();
+  });
+  navigator.mediaSession.setActionHandler('nexttrack', () => playNextVideo());
+  navigator.mediaSession.setActionHandler('previoustrack', () => playPrevVideo());
+  navigator.mediaSession.setActionHandler('stop', () => stopPlayer());
+}
+
+window.addEventListener("message", (event) => {
+  if (typeof event.data !== "string") return;
+  try {
+    const data = JSON.parse(event.data);
+    if (data.event === "infoDelivery" && data.info && typeof data.info.playerState === "number") {
+      // 1 = playing, 2 = paused, 0 = ended
+      if (data.info.playerState === 1) {
+        isPlaying = true;
+        syncPlayUI();
+      } else if (data.info.playerState === 2) {
+        isPlaying = false;
+        syncPlayUI();
+      } else if (data.info.playerState === 0) {
+        playNextVideo();
+      }
+    }
+  } catch (_) {}
+});
+
 function openVideo(id, title, channel, thumbnail) {
   currentVideo = { id, title, channel, thumbnail };
   isPlaying = true;
@@ -643,35 +685,17 @@ function openVideo(id, title, channel, thumbnail) {
 
   document.getElementById("modal-title").textContent = title;
   document.getElementById("modal-channel").textContent = channel;
+  const originParam = (window.location.origin && window.location.origin.startsWith("http"))
+    ? `&origin=${encodeURIComponent(window.location.origin)}`
+    : "";
   document.getElementById("player-frame-wrap").innerHTML =
-    `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&enablejsapi=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&enablejsapi=1&rel=0&playsinline=1${originParam}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 
   document.getElementById("player-modal").classList.add("active");
   document.getElementById("mini-player").classList.remove("active");
   document.getElementById("player-modal").scrollTop = 0;
   syncPlayUI();
-
-  if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({
-      title: title,
-      artist: channel,
-      album: "Naviya YT",
-      artwork: [{ src: thumbnail, sizes: "480x360", type: "image/jpeg" }]
-    });
-    navigator.mediaSession.setActionHandler('play', () => {
-      sendYTCommand("playVideo");
-      isPlaying = true;
-      syncPlayUI();
-    });
-    navigator.mediaSession.setActionHandler('pause', () => {
-      sendYTCommand("pauseVideo");
-      isPlaying = false;
-      syncPlayUI();
-    });
-    navigator.mediaSession.setActionHandler('nexttrack', () => playNextVideo());
-    navigator.mediaSession.setActionHandler('previoustrack', () => playPrevVideo());
-    navigator.mediaSession.setActionHandler('stop', () => stopPlayer());
-  }
+  setupMediaSession(currentVideo);
 
   loadRelatedVideos(title);
 }
@@ -716,6 +740,14 @@ function stopPlayer() {
   document.getElementById("mini-player").classList.remove("active");
   if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "none";
 }
+
+// Keep mini-player visible when user switches away / minimizes view
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && currentVideo) {
+    document.getElementById("player-modal").classList.remove("active");
+    document.getElementById("mini-player").classList.add("active");
+  }
+});
 
 function scoreVideoForUser(video) {
   let score = Math.random() * 2;
@@ -779,16 +811,14 @@ async function loadHomeVideos(query, reset = false, mode = null) {
         id: i.id.videoId,
         title: i.snippet.title,
         channel: i.snippet.channelTitle,
-        thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
+        thumbnail: (i.snippet.thumbnails.high && i.snippet.thumbnails.high.url) || i.snippet.thumbnails.medium.url
       }));
 
-    // Prefer unseen videos on refresh
     const unseen = items.filter(v => !seenVideoIds.has(v.id));
     if (unseen.length >= 3) {
       items = unseen;
     }
 
-    // Rank by user interest & slightly shuffle for variety on refresh
     items.sort((a, b) => scoreVideoForUser(b) - scoreVideoForUser(a));
 
     const existingIds = new Set(loadedVideos.map(v => v.id));
@@ -909,7 +939,7 @@ async function loadShortsVideos(reset = false) {
         id: i.id.videoId,
         desc: i.snippet.description || i.snippet.title,
         channel: i.snippet.channelTitle,
-        thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
+        thumbnail: (i.snippet.thumbnails.high && i.snippet.thumbnails.high.url) || i.snippet.thumbnails.medium.url
       }));
 
     if (reset) container.innerHTML = "";
@@ -969,7 +999,7 @@ async function loadRelatedVideos(title) {
     .filter(i => i.id && i.id.videoId && (!currentVideo || i.id.videoId !== currentVideo.id))
     .map(i => ({
       id: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle,
-      thumbnail: i.snippet.thumbnails.high.url || i.snippet.thumbnails.medium.url
+      thumbnail: (i.snippet.thumbnails.high && i.snippet.thumbnails.high.url) || i.snippet.thumbnails.medium.url
     }));
   renderVideoCards(items, container);
 }
