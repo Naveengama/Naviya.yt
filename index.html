@@ -1,18 +1,9 @@
-<tool_code>
-print(expert_guide.save_instructions(instructions='''Instructions for updating HTML/JS to use English text:
- * Profile Name Placeholder:
-   * Change the default text in the profile name element from Sinhala to "User".
- * Button Text:
-   * Update the switch profile button text to "Switch Profile".
- * JavaScript Data:
-   * Change the profiles array objects to use English names ("User 1", "User 2").'''))
-     </tool_code>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video App</title>
+    <title>Naviya YT</title>
     <style>
         * {
             box-sizing: border-box;
@@ -22,289 +13,235 @@ print(expert_guide.save_instructions(instructions='''Instructions for updating H
         }
 
         body {
-            background-color: #0d0d0d;
-            color: #ffffff;
-            overflow: hidden;
-            height: 100vh;
+            background-color: #0f0f0f;
+            color: white;
+            padding-bottom: 60px;
         }
 
-        /* Header */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 15px;
-            background-color: #121212;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 20px;
-            font-weight: bold;
-            color: #ff0000;
-        }
-
-        .header-icons button {
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 18px;
-            margin-left: 15px;
-            cursor: pointer;
-        }
-
-        /* Tab Content */
-        .tab-content {
+        /* Views */
+        .tab-view, .detail-view {
             display: none;
-            height: calc(100vh - 110px);
-            overflow-y: auto;
         }
-
-        .tab-content.active {
+        .tab-view.active, .detail-view.active {
             display: block;
         }
 
         /* Home Feed */
-        .video-card {
-            background-color: #1c1c1c;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            overflow: hidden;
+        #home-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
-
-        .video-thumbnail {
+        .video-card {
+            width: 100%;
+            cursor: pointer;
+        }
+        .video-card video {
             width: 100%;
             height: 200px;
-            background-color: #333;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            color: #888;
+            object-fit: cover;
+            background: #000;
         }
-
         .video-info {
             padding: 10px;
         }
 
-        .video-title {
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
         /* Shorts Feed */
-        .shorts-container {
-            height: calc(100vh - 110px);
+        #shorts-feed {
+            height: calc(100vh - 60px);
             overflow-y: scroll;
             scroll-snap-type: y mandatory;
         }
-
         .short-slide {
-            height: calc(100vh - 110px);
+            height: calc(100vh - 60px);
             scroll-snap-align: start;
-            background-color: #000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
             position: relative;
+            background: #111;
         }
-
-        .short-title {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            font-size: 18px;
-            font-weight: bold;
-            background: rgba(0, 0, 0, 0.5);
-            padding: 5px 10px;
-            border-radius: 4px;
-        }
-
-        /* Profile/You Tab */
-        .profile-container {
-            padding: 20px;
-        }
-
-        .profile-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
-
-        .profile-avatar {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background-color: #444;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
-
-        .profile-name {
-            font-size: 18px;
-            margin-left: 15px;
-        }
-
-        /* Search View Overlay */
-        #search-view {
-            position: fixed;
-            top: 0;
-            left: 0;
+        .short-slide video {
             width: 100%;
             height: 100%;
-            background-color: #0d0d0d;
-            z-index: 200;
-            display: none;
+            object-fit: cover;
+        }
+
+        /* Profile (You) Tab */
+        #you-view {
             padding: 20px;
+            text-align: center;
+        }
+        #profile-pic-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #333;
+        }
+        #profile-pic-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        #search-view.active {
-            display: block;
+        /* Video Detail View */
+        .detail-view {
+            padding: 15px;
         }
-
-        .search-bar-container {
+        .detail-view video {
+            width: 100%;
+            max-height: 250px;
+            background: #000;
+        }
+        .detail-actions {
             display: flex;
-            align-items: center;
-            gap: 10px;
+            gap: 15px;
+            padding: 10px 0;
         }
 
-        #search-input {
-            flex-grow: 1;
-            padding: 10px;
-            border-radius: 4px;
-            border: 1px solid #333;
-            background-color: #1c1c1c;
-            color: #fff;
-        }
-
-        /* Bottom Nav */
+        /* Navigation Bar */
         nav {
             position: fixed;
             bottom: 0;
             width: 100%;
             display: flex;
             justify-content: space-around;
-            background-color: #121212;
+            background: #181818;
             padding: 10px 0;
-            border-top: 1px solid #222;
+            border-top: 1px solid #332;
         }
-
         nav button {
             background: none;
             border: none;
-            color: #888;
+            color: white;
             font-size: 14px;
             cursor: pointer;
-        }
-
-        nav button.active {
-            color: #fff;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">App</div>
-        <div class="header-icons">
-            <button onclick="toggleSearch(true)">🔍</button>
-            <button>🔔</button>
-        </div>
-    </header>
-
     <!-- Home Tab -->
-    <div id="tab-home" class="tab-content active">
-        <div class="video-card">
-            <div class="video-thumbnail">Video 1 Thumbnail</div>
-            <div class="video-info">
-                <div class="video-title">Video Title 1</div>
+    <div id="home-view" class="tab-view active">
+        <div id="home-feed">
+            <div class="video-card" onclick="openDetail('Video 1', 'https://www.w3schools.com/html/mov_bbb.mp4', 'Description for 1', 'Nice video!')">
+                <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted></video>
+                <div class="video-info"><h3>Big Buck Bunny</h3></div>
             </div>
-        </div>
-        <div class="video-card">
-            <div class="video-thumbnail">Video 2 Thumbnail</div>
-            <div class="video-info">
-                <div class="video-title">Video Title 2</div>
+            <div class="video-card" onclick="openDetail('Video 2', 'https://www.w3schools.com/html/movie.mp4', 'Description for 2', 'Great quality!')">
+                <video src="https://www.w3schools.com/html/movie.mp4" muted></video>
+                <div class="video-info"><h3>Sample Video</h3></div>
             </div>
         </div>
     </div>
 
     <!-- Shorts Tab -->
-    <div id="tab-shorts" class="tab-content">
-        <div class="shorts-container">
+    <div id="shorts-view" class="tab-view">
+        <div id="shorts-feed">
             <div class="short-slide">
-                <div class="short-title">Short Title 1</div>
+                <video src="https://www.w3schools.com/html/mov_bbb.mp4" controls loop></video>
             </div>
             <div class="short-slide">
-                <div class="short-title">Short Title 2</div>
+                <video src="https://www.w3schools.com/html/movie.mp4" controls loop></video>
             </div>
         </div>
     </div>
 
-    <!-- You Tab -->
-    <div id="tab-you" class="tab-content">
-        <div class="profile-container">
-            <div class="profile-header">
-                <div style="display:flex; align-items: center;">
-                    <div class="profile-avatar" id="user-avatar">?</div>
-                    <div class="profile-name" id="user-name">User</div>
-                </div>
-                <button onclick="switchProfile()">Switch Profile</button>
-            </div>
+    <!-- You (Profile) Tab -->
+    <div id="you-view" class="tab-view">
+        <div id="profile-pic-container">
+            <img id="profile-img" src="https://via.placeholder.com/150" alt="Profile">
+        </div>
+        <input type="file" id="profile-upload" accept="image/*">
+        <h2 style="margin-top:20px;">User Account</h2>
+    </div>
+
+    <!-- Video Detail View -->
+    <div id="video-detail-view" class="detail-view">
+        <button onclick="closeDetail()">Back</button>
+        <video id="detail-player" controls></video>
+        <h2 id="detail-title">Video Title</h2>
+        <div class="detail-actions">
+            <button onclick="alert('Liked!')">Like</button>
+            <button onclick="alert('Shared!')">Share</button>
+        </div>
+        <p id="detail-desc">Description goes here.</p>
+        <div style="margin-top: 20px;">
+            <h3>Comments</h3>
+            <p id="detail-comments">Loading comments...</p>
         </div>
     </div>
 
-    <!-- Search Overlay -->
-    <div id="search-view">
-        <div class="search-bar-container">
-            <button onclick="toggleSearch(false)">←</button>
-            <input type="text" id="search-input" placeholder="Search..." autofocus>
-        </div>
-    </div>
-
-    <!-- Bottom Nav -->
+    <!-- Bottom Navigation -->
     <nav>
-        <button class="active" onclick="switchTab('home')">Home</button>
-        <button onclick="switchTab('shorts')">Shorts</button>
-        <button onclick="switchTab('you')">You</button>
+        <button onclick="switchTab('home-view')">Home</button>
+        <button onclick="switchTab('shorts-view')">Shorts</button>
+        <button onclick="switchTab('you-view')">You</button>
     </nav>
 
     <script>
+        // Tab Navigation
         function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
-
-            document.getElementById('tab-' + tabId).classList.add('active');
-            event.currentTarget.classList.add('active');
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.remove('active'));
+            document.getElementById('video-detail-view').classList.remove('active');
+            document.getElementById(tabId).classList.add('active');
         }
 
-        function toggleSearch(show) {
-            const searchView = document.getElementById('search-view');
-            if (show) {
-                searchView.classList.add('active');
-                document.getElementById('search-input').focus();
-            } else {
-                searchView.classList.remove('active');
+        // Open/Close Video Detail
+        function openDetail(title, videoSrc, desc, comment) {
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.remove('active'));
+            
+            const detailView = document.getElementById('video-detail-view');
+            detailView.classList.add('active');
+            
+            const player = document.getElementById('detail-player');
+            player.src = videoSrc;
+            player.play();
+            
+            document.getElementById('detail-title').innerText = title;
+            document.getElementById('detail-desc').innerText = desc;
+            document.getElementById('detail-comments').innerText = comment;
+
+            setupMediaSession(title);
+        }
+
+        function closeDetail() {
+            document.getElementById('detail-player').pause();
+            document.getElementById('video-detail-view').classList.remove('active');
+            document.getElementById('home-view').classList.add('active');
+        }
+
+        // Profile Picture Upload
+        document.getElementById('profile-upload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-img').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
             }
-        }
+        });
 
-        let currentProfile = 0;
-        const profiles = [
-            { name: "User 1", avatar: "P1" },
-            { name: "User 2", avatar: "P2" }
-        ];
+        // Media Session API for Background Playback
+        function setupMediaSession(videoTitle) {
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: videoTitle,
+                    artist: 'Naviya YT',
+                    album: 'Naviya Videos'
+                });
 
-        function switchProfile() {
-            currentProfile = (currentProfile + 1) % profiles.length;
-            document.getElementById('user-name').innerText = profiles[currentProfile].name;
-            document.getElementById('user-avatar').innerText = profiles[currentProfile].avatar;
+                navigator.mediaSession.setActionHandler('play', function() {
+                    document.getElementById('detail-player').play();
+                });
+
+                navigator.mediaSession.setActionHandler('pause', function() {
+                    document.getElementById('detail-player').pause();
+                });
+            }
         }
     </script>
 </body>
 </html>
+
+මේ කෝඩ් එක ඔයාගේ ෆයිල් එකට දාලා බලන්න. ඕනම තැනක ප්‍රශ්නයක් ආවොත් කියන්න.
