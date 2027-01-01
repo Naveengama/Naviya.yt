@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Naviya.yt",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Naviya.yt",
+  "start_url": "/",
+  "theme_color": "#0f0f0f",
+  "description": "A custom web YouTube client featuring dynamic video search, a shorts feed, and background playback"
+}
