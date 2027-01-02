@@ -1,1010 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0f0f0f">
-<title>Naviya YT</title>
-<link rel="manifest" href=".manifest.json">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    background: #0f0f0f;
-    color: #f1f1f1;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
-    padding-bottom: 50px;
-  }
-
-  .topbar {
-    position: sticky; top: 0; z-index: 100;
-    background: #0f0f0f;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 9px 14px;
-    border-bottom: 1px solid #222;
-  }
-  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: -0.5px; }
-  .brand-name-red { color: #ff0000; }
-  .brand-logo-red {
-    background: #ff0000;
-    width: 30px; height: 21px;
-    border-radius: 6px;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .brand-logo-red .brand-tri {
-    width: 0; height: 0;
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-    border-left: 9px solid #ffffff;
-    margin-left: 2px;
-  }
-  .top-actions { display: flex; align-items: center; gap: 16px; }
-  .icon-btn { background: none; border: none; color: #fff; font-size: 19px; cursor: pointer; }
-
-  .search-bar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-    background: #0f0f0f; padding: 9px 12px;
-    display: none; align-items: center; gap: 10px;
-    border-bottom: 1px solid #272727;
-  }
-  .search-bar.active { display: flex; }
-  .search-bar input {
-    flex: 1; background: #222; border: none; border-radius: 20px;
-    padding: 8px 14px; color: #fff; font-size: 14px; outline: none;
-  }
-
-  .chips {
-    display: flex; gap: 7px; overflow-x: auto; padding: 8px 12px;
-    scrollbar-width: none; background: #0f0f0f;
-  }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip {
-    background: #272727; color: #f1f1f1; border: none;
-    padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 500;
-    white-space: nowrap; cursor: pointer;
-  }
-  .chip.active { background: #f1f1f1; color: #0f0f0f; }
-
-  .view { display: none; }
-  .view.active { display: block; }
-
-  #home-feed, #related-feed {
-    padding: 0 10px;
-  }
-  .video-card { margin-bottom: 14px; cursor: pointer; }
-  .thumb-wrap {
-    position: relative; width: 100%; aspect-ratio: 16/9;
-    background: #1a1a1a; overflow: hidden; border-radius: 9px;
-  }
-  .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .card-tri-badge {
-    position: absolute; right: 8px; bottom: 8px;
-    width: 30px; height: 30px; border-radius: 50%;
-    background: rgba(15, 15, 15, 0.82);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .tri-icon {
-    width: 0; height: 0;
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-    border-left: 9px solid #ffffff;
-    margin-left: 2px;
-  }
-  .pause-bars {
-    display: inline-flex; gap: 3px; height: 11px; align-items: center;
-  }
-  .pause-bars span {
-    width: 3px; height: 11px; background: #ffffff; display: block;
-  }
-  .video-meta { display: flex; gap: 10px; padding: 8px 2px 0; }
-  .avatar {
-    width: 32px; height: 32px; border-radius: 50%; background: #333;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 13px; flex-shrink: 0; color: #fff;
-  }
-  .meta-text { flex: 1; overflow: hidden; }
-  .video-title {
-    font-size: 13.5px; font-weight: 500; line-height: 1.28;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .video-sub { font-size: 11.5px; color: #aaa; margin-top: 3px; }
-
-  #view-shorts {
-    position: fixed; top: 0; left: 0; right: 0; bottom: 46px;
-    background: #000; overflow-y: scroll; scroll-snap-type: y mandatory;
-    z-index: 90;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  #view-shorts::-webkit-scrollbar { display: none; }
-  .short-item {
-    position: relative; width: 100%; height: calc(100dvh - 46px);
-    scroll-snap-align: start; scroll-snap-stop: always;
-    background: #000; display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-  }
-  .short-frame-holder {
-    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-    background: #000;
-  }
-  .short-item iframe {
-    width: 100%; height: 100%; border: none; object-fit: cover;
-  }
-  .short-item img.short-poster {
-    width: 100%; height: 100%; object-fit: cover; opacity: 0.72;
-  }
-  .short-bottom-grad {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
-    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0) 100%);
-    pointer-events: none; z-index: 4;
-  }
-  .short-overlay {
-    position: absolute; bottom: 20px; left: 12px; right: 64px;
-    pointer-events: none; text-shadow: 0 1px 4px rgba(0,0,0,0.95); z-index: 6;
-  }
-  .short-channel {
-    font-weight: 700; font-size: 13.5px; margin-bottom: 5px;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  }
-  .sub-pill {
-    background: #fff; color: #000; padding: 2px 9px; border-radius: 12px;
-    font-size: 10.5px; font-weight: 600;
-  }
-  .short-desc {
-    font-size: 12.5px; line-height: 1.32; color: #f8f8f8;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .short-actions {
-    position: absolute; right: 10px; bottom: 78px;
-    display: flex; flex-direction: column; gap: 15px; align-items: center; z-index: 6;
-  }
-  .short-act-btn {
-    background: none; border: none;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    font-size: 10.5px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.95);
-    cursor: pointer;
-  }
-  .short-act-btn span.ico { font-size: 22px; }
-  .short-act-btn.liked span.ico { color: #ff0000; }
-
-  #shorts-comment-modal {
-    position: fixed; left: 0; right: 0; bottom: 46px; height: 55dvh;
-    background: #181818; border-top-left-radius: 14px; border-top-right-radius: 14px;
-    z-index: 220; display: none; flex-direction: column; border-top: 1px solid #333;
-  }
-  #shorts-comment-modal.active { display: flex; }
-  .comment-head {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 14px; border-bottom: 1px solid #2a2a2a; font-size: 13.5px; font-weight: 600;
-  }
-  .comment-list { flex: 1; overflow-y: auto; padding: 10px 14px; font-size: 12.5px; }
-  .comment-item { padding: 6px 0; border-bottom: 1px solid #242424; color: #ddd; }
-  .comment-form {
-    display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid #2a2a2a; background: #121212;
-  }
-  .comment-form input {
-    flex: 1; background: #262626; border: none; border-radius: 16px;
-    padding: 7px 12px; color: #fff; font-size: 13px; outline: none;
-  }
-  .comment-form button {
-    background: #ff0000; color: #fff; border: none; border-radius: 16px;
-    padding: 0 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
-  }
-
-  .profile-header { display: flex; align-items: center; gap: 14px; padding: 16px 14px; }
-  .profile-pic {
-    width: 62px; height: 62px; border-radius: 50%; background: #272727;
-    display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700;
-  }
-  .profile-name { font-size: 20px; font-weight: 700; }
-  .profile-handle { font-size: 12.5px; color: #aaa; margin-top: 2px; }
-  .profile-btns { display: flex; gap: 10px; padding: 0 14px 12px; }
-  .p-btn {
-    flex: 1; background: #272727; color: #fff; border: none;
-    padding: 8px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer;
-  }
-  .section-head {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 14px 8px; font-size: 16px; font-weight: 700;
-  }
-  .history-row {
-    display: flex; gap: 10px; overflow-x: auto; padding: 0 14px 14px;
-    scrollbar-width: none;
-  }
-  .history-row::-webkit-scrollbar { display: none; }
-  .history-card { width: 135px; flex-shrink: 0; cursor: pointer; }
-  .history-card img { width: 100%; aspect-ratio: 16/9; border-radius: 7px; object-fit: cover; }
-  .h-title {
-    font-size: 11.5px; margin-top: 4px; line-height: 1.25;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .playlist-item {
-    display: flex; align-items: center; gap: 12px; padding: 9px 14px;
-    border-bottom: 1px solid #1a1a1a;
-  }
-  .pl-thumb {
-    width: 58px; height: 38px; background: #272727; border-radius: 6px;
-    display: flex; align-items: center; justify-content: center; font-size: 16px;
-  }
-
-  #player-modal {
-    position: fixed; inset: 0; z-index: 300; background: #0f0f0f;
-    display: none; flex-direction: column; overflow-y: auto;
-  }
-  #player-modal.active { display: flex; }
-  .player-top-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 12px; background: #000;
-  }
-  #player-frame-wrap { width: 100%; aspect-ratio: 16/9; background: #000; position: sticky; top: 0; z-index: 10; }
-  #player-frame-wrap iframe { width: 100%; height: 100%; border: none; }
-  .player-info { padding: 11px 12px; }
-  .player-title { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
-  .player-channel-row {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-top: 10px; padding-bottom: 10px; border-bottom: 1px solid #222;
-  }
-  .player-actions { display: flex; gap: 8px; overflow-x: auto; padding: 9px 0; scrollbar-width: none; align-items: center; }
-  .act-pill {
-    background: #272727; color: #fff; border: none; padding: 7px 13px;
-    border-radius: 18px; font-size: 12.5px; white-space: nowrap;
-    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-  }
-
-  #mini-player {
-    position: fixed; bottom: 46px; left: 0; right: 0; z-index: 250;
-    background: #212121; display: none; align-items: center;
-    padding: 6px 12px; gap: 12px; border-top: 1px solid #333;
-  }
-  #mini-player.active { display: flex; }
-  .mini-meta { flex: 1; overflow: hidden; cursor: pointer; }
-  .mini-title { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mini-channel { font-size: 11px; color: #aaa; }
-
-  nav.bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 150;
-    background: #0f0f0f; border-top: 1px solid #222;
-    display: flex; align-items: center; justify-content: space-around;
-  }
-  .nav-btn {
-    background: none; border: none; color: #aaa;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    font-size: 9px; cursor: pointer; flex: 1;
-  }
-  .nav-btn .ico { font-size: 16px; display: flex; align-items: center; justify-content: center; height: 18px; }
-  .nav-btn .ico .tri-icon {
-    border-top: 4px solid transparent;
-    border-bottom: 4px solid transparent;
-    border-left: 7px solid currentColor;
-  }
-  .nav-btn.active { color: #fff; font-weight: 600; }
-
-  .msg { text-align: center; padding: 26px 16px; color: #aaa; font-size: 13px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Platform Media Downloader UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 720px;
+      margin: auto;
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2c2c2c;
+      color: #fff;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #e53935;
+      font-weight: bold;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    input[type="url"] {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #141414;
+      color: #fff;
+    }
+    button.download-btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #00c853;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .box {
+      background: #161616;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #252525;
+      color: #fff;
+      border: 1px solid #444;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <h2 id="platform-title">YouTube Downloader</h2>
 
-<header class="topbar" id="main-header">
-  <div class="brand" onclick="refreshPersonalizedHome()" style="cursor:pointer;">
-    <span class="brand-logo-red"><span class="brand-tri"></span></span>
-    <span class="brand-name-red">Naviya YT</span>
-  </div>
-  <div class="top-actions">
-    <button class="icon-btn" onclick="refreshPersonalizedHome()" title="Refresh feed">↻</button>
-    <button class="icon-btn" onclick="openSearch()">🔍</button>
-  </div>
-</header>
-
-<div class="search-bar" id="search-bar">
-  <button class="icon-btn" onclick="closeSearch()">←</button>
-  <input type="text" id="search-input" placeholder="Search Naviya YT..." onkeypress="if(event.key==='Enter') runSearch()">
-  <button class="icon-btn" onclick="runSearch()">🔍</button>
-</div>
-
-<main id="view-home" class="view active">
-  <div class="chips">
-    <button class="chip active" onclick="selectChip(this, 'AUTO_FOR_YOU')">For You</button>
-    <button class="chip" onclick="selectChip(this, 'sinhala songs mix')">Mixes</button>
-    <button class="chip" onclick="selectChip(this, 'new songs music')">Music</button>
-    <button class="chip" onclick="selectChip(this, 'free fire gameplay')">Gaming</button>
-    <button class="chip" onclick="selectChip(this, 'action movies full')">Movies</button>
-    <button class="chip" onclick="selectChip(this, 'sci fi fantasy')">Science fiction</button>
-  </div>
-  <div id="home-feed"></div>
-  <div id="home-loader" class="msg" style="display:none;">Loading more videos...</div>
-</main>
-
-<section id="view-shorts" class="view"></section>
-
-<div id="shorts-comment-modal">
-  <div class="comment-head">
-    <span>Comments</span>
-    <button class="icon-btn" onclick="closeShortComments()">✕</button>
-  </div>
-  <div class="comment-list" id="short-comment-list"></div>
-  <div class="comment-form">
-    <input type="text" id="short-comment-input" placeholder="Add a comment..." onkeypress="if(event.key==='Enter') addShortComment()">
-    <button onclick="addShortComment()">Post</button>
-  </div>
-</div>
-
-<section id="view-you" class="view">
-  <div class="profile-header">
-    <div class="profile-pic">N</div>
-    <div>
-      <div class="profile-name">Naviya songs</div>
-      <div class="profile-handle">@Navi-yt-v5z</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setPlatform('YouTube', this)">YouTube</button>
+      <button class="tab-btn" onclick="setPlatform('Instagram', this)">Instagram</button>
+      <button class="tab-btn" onclick="setPlatform('Facebook', this)">Facebook</button>
+      <button class="tab-btn" onclick="setPlatform('TikTok', this)">TikTok</button>
     </div>
-  </div>
-  <div class="profile-btns">
-    <button class="p-btn" onclick="switchTab('home'); refreshPersonalizedHome();">View videos</button>
-    <button class="p-btn" onclick="clearHistory()">Clear history</button>
-  </div>
 
-  <div class="section-head">
-    <span>History</span>
-    <span style="font-size:12px; color:#aaa;">Recent</span>
-  </div>
-  <div class="history-row" id="history-row"></div>
-
-  <div class="section-head"><span>Playlists</span></div>
-  <div class="playlist-item" onclick="switchTab('home'); loadHomeVideos('sinhala songs playlist', true);">
-    <div class="pl-thumb"><span class="tri-icon"></span></div>
-    <div>
-      <div style="font-size:14px; font-weight:500;">Liked videos</div>
-      <div style="font-size:11.5px; color:#aaa;">Private</div>
+    <div class="input-row">
+      <input id="media-url" type="url" placeholder="YouTube ලින්ක් එක මෙතන paste කරන්න..." />
+      <button class="download-btn" onclick="loadMedia()">Download</button>
     </div>
-  </div>
-  <div class="playlist-item" onclick="switchTab('home'); loadHomeVideos('english songs chill', true);">
-    <div class="pl-thumb"><span class="tri-icon"></span></div>
-    <div>
-      <div style="font-size:14px; font-weight:500;">English manoparaval</div>
-      <div style="font-size:11.5px; color:#aaa;">Playlist</div>
-    </div>
-  </div>
-  <div class="playlist-item" onclick="switchTab('home'); loadHomeVideos('sinhala funny videos', true);">
-    <div class="pl-thumb"><span class="tri-icon"></span></div>
-    <div>
-      <div style="font-size:14px; font-weight:500;">Athal</div>
-      <div style="font-size:11.5px; color:#aaa;">Playlist</div>
-    </div>
-  </div>
-</section>
 
-<div id="player-modal">
-  <div class="player-top-bar">
-    <button class="icon-btn" onclick="minimizePlayer()">⌄</button>
-    <span style="font-size:12.5px; color:#aaa;">Naviya YT</span>
-    <button class="icon-btn" onclick="stopPlayer()">✕</button>
-  </div>
-  <div id="player-frame-wrap"></div>
-  <div class="player-info">
-    <div class="player-title" id="modal-title"></div>
-    <div class="player-channel-row">
-      <div style="font-size:13.5px; font-weight:600;" id="modal-channel"></div>
-      <span class="sub-pill">Subscribe</span>
-    </div>
-    <div class="player-actions">
-      <button class="act-pill" id="toggle-play-btn" onclick="togglePlayState()">
-        <span id="play-state-symbol"><span class="pause-bars"><span></span><span></span></span></span>
-        <span id="play-state-label">Playing</span>
-      </button>
-      <button class="act-pill" onclick="minimizePlayer()">
-        <span class="tri-icon"></span>
-        <span>Background</span>
-      </button>
-      <button class="act-pill" onclick="playNextVideo()">Next</button>
-      <button class="act-pill" onclick="shareCurrent()">Share</button>
-    </div>
-  </div>
-  <div id="related-feed"></div>
-</div>
+    <div id="result-area" class="box" style="display: none;">
+      <div id="preview-box">වීඩියෝ preview එක මෙහි පෙන්වයි.</div>
 
-<div id="mini-player">
-  <div class="mini-meta" onclick="restorePlayer()">
-    <div class="mini-title" id="mini-title"></div>
-    <div class="mini-channel" id="mini-channel"></div>
-  </div>
-  <button class="icon-btn" onclick="togglePlayState()" id="mini-toggle-btn">
-    <span class="pause-bars"><span></span><span></span></span>
-  </button>
-  <button class="icon-btn" onclick="playNextVideo()">⏭</button>
-  <button class="icon-btn" onclick="stopPlayer()">✕</button>
-</div>
-
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-    <span class="ico">🏠</span><span>Home</span>
-  </button>
-  <button class="nav-btn" data-tab="shorts" onclick="switchTab('shorts')">
-    <span class="ico"><span class="tri-icon"></span></span><span>Shorts</span>
-  </button>
-  <button class="nav-btn" data-tab="you" onclick="switchTab('you')">
-    <span class="ico">👤</span><span>You</span>
-  </button>
-</nav>
-
-<script>
-const API_KEY = "AIzaSyDMuFPu_ecXwx1-dnshIJgFmkSnfLIcmJc";
-
-let currentVideo = null;
-let isPlaying = false;
-let loadedVideos = [];
-let currentTab = 'home';
-let watchHistory = JSON.parse(localStorage.getItem("naviya_yt_history") || "[]");
-let seenVideoIds = new Set(JSON.parse(localStorage.getItem("naviya_yt_seen_ids") || "[]"));
-let userInterests = JSON.parse(localStorage.getItem("naviya_yt_interests") || "{}");
-
-let homeState = {
-  mode: "AUTO_FOR_YOU",
-  query: "trending sri lanka",
-  nextPageToken: "",
-  loading: false,
-  refreshSalt: 0
-};
-
-let shortsState = {
-  queries: ["sri lanka gaming funny shorts #shorts", "sinhala shorts viral", "free fire shorts sri lanka", "funny shorts trending"],
-  qIndex: 0,
-  nextPageToken: "",
-  loading: false,
-  loaded: false
-};
-
-let shortsObserver = null;
-let activeShortCommentsId = null;
-let shortCommentsMap = JSON.parse(localStorage.getItem("naviya_shorts_comments") || "{}");
-let shortLikesSet = new Set(JSON.parse(localStorage.getItem("naviya_shorts_likes") || "[]"));
-
-function saveInterests() {
-  localStorage.setItem("naviya_yt_interests", JSON.stringify(userInterests));
-}
-
-function saveSeenIds() {
-  const arr = [...seenVideoIds].slice(-300);
-  seenVideoIds = new Set(arr);
-  localStorage.setItem("naviya_yt_seen_ids", JSON.stringify(arr));
-}
-
-function recordUserInterest(text, weight = 1) {
-  if (!text) return;
-  const clean = text.toLowerCase().replace(/[^a-z0-9\u0D80-\u0DFF\s]/gi, " ");
-  const stopWords = new Set(["the", "and", "for", "with", "from", "this", "that", "video", "videos", "official", "full", "new", "yt", "shorts"]);
-  const tokens = clean.split(/\s+/).filter(w => w.length >= 3 && !stopWords.has(w));
-  tokens.slice(0, 8).forEach(word => {
-    userInterests[word] = Math.min(50, (userInterests[word] || 0) + weight);
-  });
-  saveInterests();
-}
-
-function buildPersonalizedQuery(salt = 0) {
-  const topWords = Object.entries(userInterests)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 4)
-    .map(([w]) => w);
-
-  const recentTitles = watchHistory
-    .slice(0, 3)
-    .map(v => (v.title || "").split(/\s+/).slice(0, 2).join(" "))
-    .filter(Boolean);
-
-  const pool = [
-    ...(topWords.length ? [topWords.join(" ") + " sinhala"] : []),
-    ...(recentTitles.length ? [recentTitles[salt % recentTitles.length]] : []),
-    "sinhala trending songs gaming",
-    "sri lanka funny comedy entertainment",
-    "new sinhala music tech videos"
-  ];
-
-  return pool[salt % pool.length];
-}
-
-function refreshPersonalizedHome() {
-  homeState.refreshSalt += 1;
-  switchTab("home");
-  if (homeState.mode === "AUTO_FOR_YOU") {
-    loadHomeVideos(buildPersonalizedQuery(homeState.refreshSalt), true, "AUTO_FOR_YOU");
-  } else {
-    loadHomeVideos(homeState.query, true, homeState.mode);
-  }
-}
-
-function switchTab(tab) {
-  currentTab = tab;
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
-  const target = document.getElementById('view-' + tab);
-  if (target) target.classList.add('active');
-
-  const btn = document.querySelector('.nav-btn[data-tab="' + tab + '"]');
-  if (btn) btn.classList.add('active');
-
-  document.getElementById('main-header').style.display = (tab === 'shorts') ? 'none' : 'flex';
-
-  if (tab !== 'shorts') {
-    closeShortComments();
-    document.querySelectorAll('.short-frame-holder').forEach(h => {
-      if (h.dataset.poster) h.innerHTML = `<img class="short-poster" src="${h.dataset.poster}" alt="">`;
-    });
-  }
-
-  if (tab === 'shorts' && !shortsState.loaded) {
-    loadShortsVideos(true);
-  }
-  if (tab === 'you') {
-    renderHistory();
-  }
-}
-
-function openSearch() {
-  document.getElementById("search-bar").classList.add("active");
-  document.getElementById("search-input").focus();
-}
-function closeSearch() {
-  document.getElementById("search-bar").classList.remove("active");
-}
-function runSearch() {
-  const q = document.getElementById("search-input").value.trim();
-  if (!q) return;
-  recordUserInterest(q, 3);
-  closeSearch();
-  switchTab("home");
-  loadHomeVideos(q, true, "CUSTOM");
-}
-function selectChip(el, query) {
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-  el.classList.add("active");
-  if (query === "AUTO_FOR_YOU") {
-    homeState.refreshSalt += 1;
-    loadHomeVideos(buildPersonalizedQuery(homeState.refreshSalt), true, "AUTO_FOR_YOU");
-  } else {
-    recordUserInterest(query, 2);
-    loadHomeVideos(query, true, "CHIP");
-  }
-}
-
-function escapeHtml(s) {
-  return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-
-function addToHistory(video) {
-  seenVideoIds.add(video.id);
-  saveSeenIds();
-  recordUserInterest(`${video.title} ${video.channel}`, 2);
-  watchHistory = [video, ...watchHistory.filter(v => v.id !== video.id)].slice(0, 20);
-  localStorage.setItem("naviya_yt_history", JSON.stringify(watchHistory));
-  renderHistory();
-}
-function clearHistory() {
-  watchHistory = [];
-  seenVideoIds.clear();
-  userInterests = {};
-  localStorage.removeItem("naviya_yt_history");
-  localStorage.removeItem("naviya_yt_seen_ids");
-  localStorage.removeItem("naviya_yt_interests");
-  renderHistory();
-}
-function renderHistory() {
-  const row = document.getElementById("history-row");
-  if (!row) return;
-  if (watchHistory.length === 0) {
-    row.innerHTML = `<p style="color:#888; font-size:12.5px;">No history yet.</p>`;
-    return;
-  }
-  row.innerHTML = watchHistory.map(v => `
-    <div class="history-card" onclick="openVideo('${v.id}', '${escapeHtml(v.title)}', '${escapeHtml(v.channel)}', '${v.thumbnail}')">
-      <img src="${v.thumbnail}" alt="">
-      <div class="h-title">${escapeHtml(v.title)}</div>
-    </div>
-  `).join("");
-}
-
-function syncPlayUI() {
-  const sym = document.getElementById("play-state-symbol");
-  const lbl = document.getElementById("play-state-label");
-  const miniBtn = document.getElementById("mini-toggle-btn");
-  if (isPlaying) {
-    if (sym) sym.innerHTML = `<span class="pause-bars"><span></span><span></span></span>`;
-    if (lbl) lbl.textContent = "Playing";
-    if (miniBtn) miniBtn.innerHTML = `<span class="pause-bars"><span></span><span></span></span>`;
-    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing";
-  } else {
-    if (sym) sym.innerHTML = `<span class="tri-icon"></span>`;
-    if (lbl) lbl.textContent = "Play";
-    if (miniBtn) miniBtn.innerHTML = `<span class="tri-icon"></span>`;
-    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "paused";
-  }
-}
-
-function sendYTCommand(func) {
-  const iframe = document.querySelector("#player-frame-wrap iframe");
-  if (iframe && iframe.contentWindow) {
-    iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: [] }), "*");
-  }
-}
-
-function togglePlayState() {
-  if (!currentVideo) return;
-  if (isPlaying) {
-    sendYTCommand("pauseVideo");
-    isPlaying = false;
-  } else {
-    sendYTCommand("playVideo");
-    isPlaying = true;
-  }
-  syncPlayUI();
-}
-
-function setupMediaSession(video) {
-  if (!("mediaSession" in navigator) || !video) return;
-  navigator.mediaSession.metadata = new MediaMetadata({
-    title: video.title,
-    artist: video.channel,
-    album: "Naviya YT",
-    artwork: [{ src: video.thumbnail, sizes: "480x360", type: "image/jpeg" }]
-  });
-  navigator.mediaSession.setActionHandler('play', () => {
-    sendYTCommand("playVideo");
-    isPlaying = true;
-    syncPlayUI();
-  });
-  navigator.mediaSession.setActionHandler('pause', () => {
-    sendYTCommand("pauseVideo");
-    isPlaying = false;
-    syncPlayUI();
-  });
-  navigator.mediaSession.setActionHandler('nexttrack', () => playNextVideo());
-  navigator.mediaSession.setActionHandler('previoustrack', () => playPrevVideo());
-  navigator.mediaSession.setActionHandler('stop', () => stopPlayer());
-}
-
-window.addEventListener("message", (event) => {
-  if (typeof event.data !== "string") return;
-  try {
-    const data = JSON.parse(event.data);
-    if (data.event === "infoDelivery" && data.info && typeof data.info.playerState === "number") {
-      // 1 = playing, 2 = paused, 0 = ended
-      if (data.info.playerState === 1) {
-        isPlaying = true;
-        syncPlayUI();
-      } else if (data.info.playerState === 2) {
-        isPlaying = false;
-        syncPlayUI();
-      } else if (data.info.playerState === 0) {
-        playNextVideo();
-      }
-    }
-  } catch (_) {}
-});
-
-function openVideo(id, title, channel, thumbnail) {
-  currentVideo = { id, title, channel, thumbnail };
-  isPlaying = true;
-  addToHistory(currentVideo);
-
-  document.getElementById("modal-title").textContent = title;
-  document.getElementById("modal-channel").textContent = channel;
-  const originParam = (window.location.origin && window.location.origin.startsWith("http"))
-    ? `&origin=${encodeURIComponent(window.location.origin)}`
-    : "";
-  document.getElementById("player-frame-wrap").innerHTML =
-    `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&enablejsapi=1&rel=0&playsinline=1${originParam}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-
-  document.getElementById("player-modal").classList.add("active");
-  document.getElementById("mini-player").classList.remove("active");
-  document.getElementById("player-modal").scrollTop = 0;
-  syncPlayUI();
-  setupMediaSession(currentVideo);
-
-  loadRelatedVideos(title);
-}
-
-function playNextVideo() {
-  if (!loadedVideos.length) return;
-  const idx = loadedVideos.findIndex(v => currentVideo && v.id === currentVideo.id);
-  const next = loadedVideos[(idx + 1) % loadedVideos.length];
-  if (next) openVideo(next.id, next.title, next.channel, next.thumbnail);
-}
-function playPrevVideo() {
-  if (!loadedVideos.length) return;
-  const idx = loadedVideos.findIndex(v => currentVideo && v.id === currentVideo.id);
-  const prev = loadedVideos[(idx - 1 + loadedVideos.length) % loadedVideos.length];
-  if (prev) openVideo(prev.id, prev.title, prev.channel, prev.thumbnail);
-}
-function shareCurrent() {
-  if (!currentVideo) return;
-  const url = `https://youtu.be/${currentVideo.id}`;
-  if (navigator.share) navigator.share({ title: currentVideo.title, url });
-  else prompt("Copy video link:", url);
-}
-function minimizePlayer() {
-  if (!currentVideo) return;
-  document.getElementById("mini-title").textContent = currentVideo.title;
-  document.getElementById("mini-channel").textContent = currentVideo.channel;
-  document.getElementById("player-modal").classList.remove("active");
-  document.getElementById("mini-player").classList.add("active");
-  syncPlayUI();
-}
-function restorePlayer() {
-  if (!currentVideo) return;
-  document.getElementById("player-modal").classList.add("active");
-  document.getElementById("mini-player").classList.remove("active");
-  syncPlayUI();
-}
-function stopPlayer() {
-  currentVideo = null;
-  isPlaying = false;
-  document.getElementById("player-frame-wrap").innerHTML = "";
-  document.getElementById("player-modal").classList.remove("active");
-  document.getElementById("mini-player").classList.remove("active");
-  if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "none";
-}
-
-// Keep mini-player visible when user switches away / minimizes view
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && currentVideo) {
-    document.getElementById("player-modal").classList.remove("active");
-    document.getElementById("mini-player").classList.add("active");
-  }
-});
-
-function scoreVideoForUser(video) {
-  let score = Math.random() * 2;
-  const hay = `${video.title} ${video.channel}`.toLowerCase();
-  Object.entries(userInterests).forEach(([word, weight]) => {
-    if (hay.includes(word)) score += weight * 0.4;
-  });
-  if (seenVideoIds.has(video.id)) score -= 20;
-  return score;
-}
-
-function renderVideoCards(items, container) {
-  const html = items.map(v => `
-    <div class="video-card" onclick="openVideo('${v.id}', '${escapeHtml(v.title)}', '${escapeHtml(v.channel)}', '${v.thumbnail}')">
-      <div class="thumb-wrap">
-        <img src="${v.thumbnail}" loading="lazy" alt="">
-        <div class="card-tri-badge"><span class="tri-icon"></span></div>
+      <div style="margin-top: 14px;">
+        <label for="quality-select">Quality තෝරන්න: </label>
+        <select id="quality-select">
+          <option value="max">Highest Available Quality (උපරිම)</option>
+          <option value="1080p">1080p</option>
+          <option value="720p">720p</option>
+          <option value="480p">480p</option>
+        </select>
       </div>
-      <div class="video-meta">
-        <div class="avatar">${escapeHtml((v.channel || 'N').charAt(0).toUpperCase())}</div>
-        <div class="meta-text">
-          <div class="video-title">${escapeHtml(v.title)}</div>
-          <div class="video-sub">${escapeHtml(v.channel)}</div>
-        </div>
-      </div>
+
+      <p id="status-msg" style="margin-top: 10px; color: #ffca28;"></p>
     </div>
-  `).join("");
-  container.insertAdjacentHTML("beforeend", html);
-}
+  </div>
 
-async function fetchYT(query, extra = "") {
-  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=15&q=${encodeURIComponent(query)}&key=${API_KEY}${extra}`;
-  const res = await fetch(url);
-  return await res.json();
-}
+  <script>
+    let currentPlatform = "YouTube";
 
-async function loadHomeVideos(query, reset = false, mode = null) {
-  const container = document.getElementById("home-feed");
-  const loader = document.getElementById("home-loader");
-  if (homeState.loading) return;
-  if (!reset && !homeState.nextPageToken) return;
-
-  if (reset) {
-    if (mode) homeState.mode = mode;
-    homeState.query = query;
-    homeState.nextPageToken = "";
-    container.innerHTML = "";
-    loadedVideos = [];
-  }
-
-  homeState.loading = true;
-  loader.style.display = "block";
-  try {
-    const token = homeState.nextPageToken ? `&pageToken=${homeState.nextPageToken}` : "";
-    const data = await fetchYT(homeState.query, `&videoDuration=medium${token}`);
-    homeState.nextPageToken = data.nextPageToken || "";
-
-    let items = (data.items || [])
-      .filter(i => i.id && i.id.videoId && !/#shorts/i.test(i.snippet.title))
-      .map(i => ({
-        id: i.id.videoId,
-        title: i.snippet.title,
-        channel: i.snippet.channelTitle,
-        thumbnail: (i.snippet.thumbnails.high && i.snippet.thumbnails.high.url) || i.snippet.thumbnails.medium.url
-      }));
-
-    const unseen = items.filter(v => !seenVideoIds.has(v.id));
-    if (unseen.length >= 3) {
-      items = unseen;
+    function setPlatform(platform, btn) {
+      currentPlatform = platform;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("platform-title").textContent = platform + " Downloader";
+      document.getElementById("media-url").placeholder = platform + " ලින්ක් එක මෙතන paste කරන්න...";
     }
 
-    items.sort((a, b) => scoreVideoForUser(b) - scoreVideoForUser(a));
+    async function loadMedia() {
+      const url = document.getElementById("media-url").value.trim();
+      const resultArea = document.getElementById("result-area");
+      const previewBox = document.getElementById("preview-box");
+      const statusMsg = document.getElementById("status-msg");
 
-    const existingIds = new Set(loadedVideos.map(v => v.id));
-    const uniqueNewItems = items.filter(v => !existingIds.has(v.id));
-
-    loadedVideos = [...loadedVideos, ...uniqueNewItems];
-    renderVideoCards(uniqueNewItems, container);
-  } catch (e) {
-    container.innerHTML += `<div class="msg">Failed to load videos. Check internet or API key.</div>`;
-  } finally {
-    homeState.loading = false;
-    loader.style.display = "none";
-  }
-}
-
-window.addEventListener("scroll", () => {
-  if (currentTab !== "home") return;
-  if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 400) {
-    loadHomeVideos(homeState.query, false);
-  }
-});
-
-function toggleShortLike(btn, vidId) {
-  const ico = btn.querySelector(".ico");
-  const lbl = btn.querySelector("span:last-child");
-  if (shortLikesSet.has(vidId)) {
-    shortLikesSet.delete(vidId);
-    btn.classList.remove("liked");
-    ico.textContent = "🤍";
-    lbl.textContent = "Like";
-  } else {
-    shortLikesSet.add(vidId);
-    btn.classList.add("liked");
-    ico.textContent = "❤️";
-    lbl.textContent = "Liked";
-  }
-  localStorage.setItem("naviya_shorts_likes", JSON.stringify([...shortLikesSet]));
-}
-
-function openShortComments(vidId) {
-  activeShortCommentsId = vidId;
-  renderShortComments();
-  document.getElementById("shorts-comment-modal").classList.add("active");
-}
-function closeShortComments() {
-  activeShortCommentsId = null;
-  document.getElementById("shorts-comment-modal").classList.remove("active");
-}
-function renderShortComments() {
-  const list = document.getElementById("short-comment-list");
-  const items = shortCommentsMap[activeShortCommentsId] || [];
-  list.innerHTML = items.length
-    ? items.map(c => `<div class="comment-item">${escapeHtml(c)}</div>`).join("")
-    : `<div style="color:#888; padding:16px 0; text-align:center;">No comments yet. Be the first!</div>`;
-}
-function addShortComment() {
-  if (!activeShortCommentsId) return;
-  const input = document.getElementById("short-comment-input");
-  const text = input.value.trim();
-  if (!text) return;
-  if (!shortCommentsMap[activeShortCommentsId]) shortCommentsMap[activeShortCommentsId] = [];
-  shortCommentsMap[activeShortCommentsId].unshift(text);
-  localStorage.setItem("naviya_shorts_comments", JSON.stringify(shortCommentsMap));
-  input.value = "";
-  renderShortComments();
-}
-function shareShort(vidId, title) {
-  const url = `https://youtu.be/${vidId}`;
-  if (navigator.share) navigator.share({ title, url });
-  else prompt("Copy Short link:", url);
-}
-
-function attachShortsObserver() {
-  const container = document.getElementById("view-shorts");
-  if (shortsObserver) shortsObserver.disconnect();
-  shortsObserver = new IntersectionObserver((entries) => {
-    if (currentTab !== 'shorts') return;
-    entries.forEach(entry => {
-      const holder = entry.target.querySelector('.short-frame-holder');
-      const vidId = entry.target.dataset.id;
-      if (entry.isIntersecting) {
-        holder.innerHTML = `<iframe src="https://www.youtube.com/embed/${vidId}?autoplay=1&rel=0&playsinline=1&loop=1&playlist=${vidId}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-      } else {
-        holder.innerHTML = `<img class="short-poster" src="${holder.dataset.poster}" alt="">`;
+      if (!url) {
+        alert("කරුණාකර link එකක් paste කරන්න.");
+        return;
       }
-    });
-  }, { root: container, threshold: 0.65 });
 
-  container.querySelectorAll('.short-item').forEach(el => shortsObserver.observe(el));
-}
-
-async function loadShortsVideos(reset = false) {
-  const container = document.getElementById("view-shorts");
-  if (shortsState.loading) return;
-
-  if (reset) {
-    shortsState.qIndex = 0;
-    shortsState.nextPageToken = "";
-    container.innerHTML = `<div class="msg" style="padding-top:40vh;">Loading Shorts...</div>`;
-  }
-
-  shortsState.loading = true;
-  try {
-    const query = shortsState.queries[shortsState.qIndex % shortsState.queries.length];
-    const token = shortsState.nextPageToken ? `&pageToken=${shortsState.nextPageToken}` : "";
-    const data = await fetchYT(query, `&videoDuration=short${token}`);
-
-    if (data.nextPageToken) {
-      shortsState.nextPageToken = data.nextPageToken;
-    } else {
-      shortsState.nextPageToken = "";
-      shortsState.qIndex = (shortsState.qIndex + 1) % shortsState.queries.length;
+      resultArea.style.display = "block";
+      previewBox.innerHTML = "<strong>Selected Platform:</strong> " + currentPlatform + "<br><strong>Link:</strong> " + url;
+      statusMsg.textContent = "සැබෑ download ක්‍රියාවලිය සඳහා authorized/backend API එකක් සම්බන්ධ කළ යුතුයි.";
     }
-
-    const items = (data.items || [])
-      .filter(i => i.id && i.id.videoId)
-      .map(i => ({
-        id: i.id.videoId,
-        desc: i.snippet.description || i.snippet.title,
-        channel: i.snippet.channelTitle,
-        thumbnail: (i.snippet.thumbnails.high && i.snippet.thumbnails.high.url) || i.snippet.thumbnails.medium.url
-      }));
-
-    if (reset) container.innerHTML = "";
-
-    const html = items.map(v => {
-      const liked = shortLikesSet.has(v.id);
-      return `
-        <div class="short-item" data-id="${v.id}">
-          <div class="short-frame-holder" data-poster="${v.thumbnail}">
-            <img class="short-poster" src="${v.thumbnail}" alt="">
-          </div>
-          <div class="short-bottom-grad"></div>
-          <div class="short-overlay">
-            <div class="short-channel">@${escapeHtml(v.channel)} <span class="sub-pill">Subscribe</span></div>
-            <div class="short-desc">${escapeHtml(v.desc)}</div>
-          </div>
-          <div class="short-actions">
-            <button class="short-act-btn ${liked ? 'liked' : ''}" onclick="toggleShortLike(this, '${v.id}')">
-              <span class="ico">${liked ? '❤️' : '🤍'}</span>
-              <span>${liked ? 'Liked' : 'Like'}</span>
-            </button>
-            <button class="short-act-btn" onclick="openShortComments('${v.id}')">
-              <span class="ico">💬</span>
-              <span>Comment</span>
-            </button>
-            <button class="short-act-btn" onclick="shareShort('${v.id}', '${escapeHtml(v.desc)}')">
-              <span class="ico">↗</span>
-              <span>Share</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    container.insertAdjacentHTML("beforeend", html);
-    attachShortsObserver();
-    shortsState.loaded = true;
-  } catch (e) {
-    if (reset) container.innerHTML = `<div class="msg">Failed to load Shorts.</div>`;
-  } finally {
-    shortsState.loading = false;
-  }
-}
-
-document.getElementById("view-shorts").addEventListener("scroll", function () {
-  if (currentTab !== "shorts") return;
-  if (this.scrollTop + this.clientHeight >= this.scrollHeight - (this.clientHeight * 1.5)) {
-    loadShortsVideos(false);
-  }
-});
-
-async function loadRelatedVideos(title) {
-  const container = document.getElementById("related-feed");
-  container.innerHTML = "";
-  const data = await fetchYT(title.split(" ").slice(0, 3).join(" "), "&videoDuration=medium");
-  const items = (data.items || [])
-    .filter(i => i.id && i.id.videoId && (!currentVideo || i.id.videoId !== currentVideo.id))
-    .map(i => ({
-      id: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle,
-      thumbnail: (i.snippet.thumbnails.high && i.snippet.thumbnails.high.url) || i.snippet.thumbnails.medium.url
-    }));
-  renderVideoCards(items, container);
-}
-
-loadHomeVideos(buildPersonalizedQuery(0), true, "AUTO_FOR_YOU");
-</script>
+  </script>
 </body>
 </html>
