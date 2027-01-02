@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -17,9 +18,9 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            ytbg: '#0f0f0f',
+            ytbg: '#0F0F0F',
             ytsurface: '#181818',
-            ytcard: '#1f1f1f',
+            ytcard: '#212121',
             ythybrid: '#272727',
             ytborder: '#303030',
             ytred: '#FF0000',
@@ -30,7 +31,15 @@
     };
   </script>
   <style>
-    /* Hide horizontal scrollbar on category strip while keeping swipe/scroll functional */
+    /* Base Dark Theme */
+    body {
+      background-color: #0F0F0F;
+      color: #f1f1f1;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Hide scrollbar while preserving touch/wheel scrolling */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -38,29 +47,29 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    body {
-      background-color: #0f0f0f;
-      color: #f1f1f1;
-      overflow-x: hidden;
-    }
+
+    /* Skeleton pulse animation */
     @keyframes skeletonPulse {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 0.9; }
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.85; }
     }
     .skeleton-pulse {
-      animation: skeletonPulse 1.4s ease-in-out infinite;
+      animation: skeletonPulse 1.35s ease-in-out infinite;
     }
+
+    /* Voice search mic pulse */
     @keyframes micPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.45); }
-      50% { box-shadow: 0 0 0 8px rgba(255, 0, 0, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.55); }
+      50% { box-shadow: 0 0 0 9px rgba(255, 0, 0, 0); }
     }
     .mic-listening {
-      animation: micPulse 1.3s ease-in-out infinite;
+      animation: micPulse 1.25s ease-in-out infinite;
       background-color: #FF0000 !important;
       color: #ffffff !important;
       border-color: #FF0000 !important;
     }
-    /* TikTok-style vertical scroll snap feed for Shorts */
+
+    /* TikTok-style vertical scroll snap Shorts feed */
     .shorts-snap-container {
       scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
@@ -78,28 +87,29 @@
       max-width: 100%;
       width: auto;
     }
-    /* Apple dock-inspired translucent dark capsule with glossy glass icon tiles */
+
+    /* Apple-style dark frosted glass dock with glossy glass icon tiles */
     .glass-dock-shell {
-      background: linear-gradient(180deg, rgba(44, 14, 16, 0.72), rgba(14, 12, 13, 0.88));
-      backdrop-filter: blur(26px) saturate(195%);
-      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      background: linear-gradient(180deg, rgba(44, 14, 16, 0.76), rgba(14, 12, 13, 0.90));
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
+      border-radius: 28px;
       box-shadow:
-        inset 0 1px 0.75px rgba(255, 255, 255, 0.28),
-        inset 0 -1px 1.5px rgba(0, 0, 0, 0.65),
-        0 14px 32px rgba(0, 0, 0, 0.68);
+        inset 0 1px 0.75px rgba(255, 255, 255, 0.3),
+        inset 0 -1px 1.5px rgba(0, 0, 0, 0.7),
+        0 14px 36px rgba(0, 0, 0, 0.75);
     }
     .apple-glass-tile {
       position: relative;
       border-radius: 16px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.14), rgba(120, 22, 26, 0.22) 52%, rgba(18, 18, 20, 0.52));
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.13), rgba(120, 22, 26, 0.2) 52%, rgba(18, 18, 20, 0.54));
+      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow:
-        inset 0 1px 0.75px rgba(255, 255, 255, 0.28),
+        inset 0 1px 0.75px rgba(255, 255, 255, 0.26),
         0 4px 12px rgba(0, 0, 0, 0.35);
       overflow: hidden;
-      transition: transform 0.32s cubic-bezier(0.2, 1.28, 0.34, 1), border-color 0.22s ease, box-shadow 0.25s ease, background 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.2, 1.28, 0.34, 1), border-color 0.22s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
     .apple-glass-tile::before {
       content: '';
@@ -109,18 +119,18 @@
       pointer-events: none;
     }
     .apple-glass-tile-active {
-      background: linear-gradient(165deg, rgba(255, 0, 0, 0.34), rgba(165, 14, 18, 0.28) 55%, rgba(24, 14, 16, 0.62));
-      border-color: rgba(255, 72, 72, 0.65);
+      background: linear-gradient(165deg, rgba(255, 0, 0, 0.35), rgba(165, 14, 18, 0.28) 55%, rgba(24, 14, 16, 0.64));
+      border-color: rgba(255, 72, 72, 0.7);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.42),
-        0 0 18px rgba(255, 0, 0, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.44),
+        0 0 18px rgba(255, 0, 0, 0.34),
         0 6px 14px rgba(0, 0, 0, 0.45);
       transform: translateY(-2px);
     }
     .liquid-glass-pill {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
+      top: 6px;
+      bottom: 6px;
       left: 0;
       border-radius: 18px;
       background:
@@ -128,24 +138,24 @@
         linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 0, 0, 0.18));
       backdrop-filter: blur(18px) saturate(190%);
       -webkit-backdrop-filter: blur(18px) saturate(190%);
-      border: 1px solid rgba(255, 90, 90, 0.38);
+      border: 1px solid rgba(255, 90, 90, 0.42);
       box-shadow:
-        inset 0 1px 1.2px rgba(255, 255, 255, 0.36),
-        0 4px 14px rgba(255, 0, 0, 0.22);
-      transition: transform 0.38s cubic-bezier(0.2, 1.28, 0.34, 1), width 0.32s cubic-bezier(0.2, 1.28, 0.34, 1), opacity 0.22s ease;
+        inset 0 1px 1.2px rgba(255, 255, 255, 0.38),
+        0 4px 14px rgba(255, 0, 0, 0.25);
+      transition: transform 0.36s cubic-bezier(0.2, 1.28, 0.34, 1), width 0.32s cubic-bezier(0.2, 1.28, 0.34, 1), opacity 0.22s ease;
       pointer-events: none;
     }
   </style>
 </head>
-<body class="bg-ytbg text-neutral-100 min-h-screen flex flex-col pb-20 sm:pb-8 selection:bg-ytred selection:text-white">
-  <!-- Sticky Top Navigation Bar -->
+<body class="bg-ytbg text-neutral-100 min-h-screen flex flex-col pb-24 selection:bg-ytred selection:text-white">
+  <!-- Sticky Top Header -->
   <header class="sticky top-0 z-40 bg-ytbg/95 backdrop-blur-md border-b border-ytborder/70 px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
-    <!-- Left: Red Naviya YT Logo -->
-    <div class="flex items-center gap-2 shrink-0">
+    <!-- Left: Naviya YT Brand Logo (#FF0000 Red) -->
+    <div class="flex items-center shrink-0">
       <button
         id="homeLogoBtn"
         type="button"
-        title="Naviya YT Home / මුල් පිටුව"
+        title="Naviya YT Home"
         class="flex items-center gap-2 py-1.5 px-2 rounded-xl hover:bg-ythybrid transition cursor-pointer focus:outline-none"
       >
         <span class="inline-flex items-center justify-center w-8 h-6 rounded-md bg-ytred text-white shadow-sm">
@@ -153,20 +163,20 @@
             <path d="M8 5v14l11-7z" />
           </svg>
         </span>
-        <span class="text-lg sm:text-xl font-bold tracking-tight text-ytred select-none">
+        <span class="text-lg sm:text-xl font-bold tracking-tight text-ytred select-none whitespace-nowrap">
           Naviya YT
         </span>
       </button>
     </div>
 
-    <!-- Center: Search Bar with Instant Filter + API Search + Voice Mic -->
+    <!-- Center: Search Bar + Voice Search Mic Button -->
     <div class="flex-1 max-w-2xl flex items-center gap-2">
       <form id="searchForm" class="flex-1 flex items-center">
-        <div class="flex w-full items-center bg-ytsurface border border-ytborder rounded-full overflow-hidden focus-within:border-blue-500 transition">
+        <div class="flex w-full items-center bg-ytcard border border-ytborder rounded-full overflow-hidden focus-within:border-blue-500 transition">
           <input
             id="searchInput"
             type="search"
-            placeholder="Search videos / වීඩියෝ සොයන්න..."
+            placeholder="Search Naviya YT..."
             autocomplete="off"
             aria-label="Search videos"
             class="w-full bg-transparent px-4 py-2 text-sm sm:text-base text-white placeholder-neutral-400 focus:outline-none"
@@ -196,11 +206,11 @@
       <button
         id="voiceSearchBtn"
         type="button"
-        title="Voice Search / හඬින් සොයන්න"
+        title="Voice Search (Sinhala / English)"
         aria-label="Voice Search"
-        class="w-10 h-10 rounded-full bg-ytsurface hover:bg-ythybrid border border-ytborder flex items-center justify-center text-neutral-200 transition shrink-0 cursor-pointer"
+        class="w-10 h-10 rounded-full bg-ytcard hover:bg-ythybrid border border-ytborder flex items-center justify-center text-neutral-200 transition shrink-0 cursor-pointer"
       >
-        <svg id="micIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8" />
         </svg>
@@ -208,12 +218,12 @@
     </div>
 
     <!-- Right: For You / Interest Preferences Button -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+    <div class="flex items-center shrink-0">
       <button
         id="interestDrawerBtn"
         type="button"
-        title="For You & Preferences / ඔබේ රුචිකත්වය"
-        class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs sm:text-sm font-medium text-neutral-200 border border-ytborder/80 transition cursor-pointer"
+        title="For You Preferences"
+        class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs sm:text-sm font-medium text-neutral-200 border border-ytborder transition cursor-pointer"
       >
         <svg class="w-4 h-4 text-ytred" fill="currentColor" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -223,134 +233,124 @@
     </div>
   </header>
 
-  <!-- Category Filter Tabs Bar -->
+  <!-- Category Filter Tabs Bar (Chips) -->
   <nav
-    aria-label="Category tabs"
-    class="sticky top-16 z-30 bg-ytbg/95 backdrop-blur-md border-b border-ytborder/50 px-3 sm:px-6 py-2.5"
+    id="categoryNavBar"
+    aria-label="Category filters"
+    class="sticky top-16 z-30 bg-ytbg/95 backdrop-blur-md border-b border-ytborder/60 px-3 sm:px-6 py-2.5"
   >
-    <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-      <!-- Category tabs rendered by JS -->
-    </div>
+    <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
   </nav>
 
-  <!-- Status & Feed Info Strip -->
-  <div id="statusBanner" class="px-3 sm:px-6 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-neutral-400">
-    <div id="feedSummary" class="flex items-center gap-2 flex-wrap">
-      <span>Home Feed • Tailored to your interests</span>
-    </div>
-    <div id="apiModeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ytsurface border border-ytborder text-xs text-neutral-300">
+  <!-- Subtle Feed Info Strip -->
+  <div id="statusStrip" class="px-3 sm:px-6 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
+    <div id="feedSummary">All • Personalized Home Feed</div>
+    <div id="feedBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ytsurface border border-ytborder text-[11px] text-neutral-300">
       <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span>Smart Feed Active</span>
+      <span>Live Feed Ready</span>
     </div>
   </div>
 
-  <!-- Main Video Grid Container -->
-  <main id="standardMainView" class="flex-1 px-3 sm:px-6 py-4 transition-opacity duration-200">
-    <!-- Subscriptions Strip (Visible when Subscriptions tab is active) -->
-    <section id="subscriptionsPanel" class="hidden mb-6 p-4 rounded-2xl bg-ytsurface border border-ytborder/80">
-      <div class="flex items-center justify-between gap-2 mb-3">
+  <!-- Standard Main View (Home / Categories / Subscriptions / Library) -->
+  <main id="standardMainView" class="flex-1 px-3 sm:px-6 py-3">
+    <!-- Subscriptions Panel -->
+    <section id="subscriptionsPanel" class="hidden mb-5 p-4 rounded-2xl bg-ytsurface border border-ytborder/80">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">Subscriptions / දායකත්වයන්</h2>
-          <p class="text-xs text-neutral-400">Tap a subscribed channel to filter its videos or subscribe from any video player.</p>
+          <h2 class="text-sm sm:text-base font-bold text-white">Subscriptions</h2>
+          <p class="text-xs text-neutral-400">Filter videos by channels you follow.</p>
         </div>
         <button
           id="clearSubFilterBtn"
           type="button"
           class="hidden px-3 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs font-medium text-neutral-200 transition cursor-pointer"
         >
-          All Subscribed
+          All Channels
         </button>
       </div>
-      <div id="subscriptionsChips" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="subscriptionsChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
-    <!-- Library Summary Strip (Visible when Library tab is active) -->
-    <section id="libraryPanel" class="hidden mb-6 p-4 rounded-2xl bg-ytsurface border border-ytborder/80">
+    <!-- Library Panel -->
+    <section id="libraryPanel" class="hidden mb-5 p-4 rounded-2xl bg-ytsurface border border-ytborder/80">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">Library / ඔබේ එකතුව</h2>
-          <p class="text-xs text-neutral-400">Saved videos, recently watched history, and subscribed channels stored in your browser.</p>
+          <h2 class="text-sm sm:text-base font-bold text-white">Your Library</h2>
+          <p class="text-xs text-neutral-400">Watch history, liked videos, and saved Watch Later items.</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button
-            id="libFilterSavedBtn"
-            type="button"
-            class="px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-semibold transition cursor-pointer"
-          >
-            Saved & Watched
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-lib-tab="history" type="button" class="lib-tab-btn px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-semibold transition cursor-pointer">
+            Watch History
           </button>
-          <button
-            id="libFilterSubsBtn"
-            type="button"
-            class="px-3.5 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs font-medium text-neutral-200 transition cursor-pointer"
-          >
-            Channels
+          <button data-lib-tab="liked" type="button" class="lib-tab-btn px-3.5 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-neutral-200 text-xs font-medium transition cursor-pointer">
+            Liked Videos
+          </button>
+          <button data-lib-tab="saved" type="button" class="lib-tab-btn px-3.5 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-neutral-200 text-xs font-medium transition cursor-pointer">
+            Watch Later
+          </button>
+          <button id="clearLibraryHistoryBtn" type="button" class="px-3 py-1.5 rounded-full bg-red-950/60 hover:bg-red-900/80 border border-red-700/40 text-red-200 text-xs font-medium transition cursor-pointer">
+            Clear History
           </button>
         </div>
       </div>
     </section>
 
+    <!-- Responsive Video Grid -->
     <div
       id="videoGrid"
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-7"
-    >
-      <!-- Video cards rendered immediately -->
-    </div>
-
-    <!-- Skeleton Grid for Infinite Scroll Append -->
-    <div
-      id="skeletonGrid"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-7 mt-5 hidden"
     ></div>
 
-    <!-- Empty State Fallback -->
+    <!-- Loading Skeleton Grid -->
+    <div
+      id="skeletonGrid"
+      class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-7 mt-5"
+    ></div>
+
+    <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-14 px-4 max-w-md mx-auto">
-      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-ythybrid flex items-center justify-center text-neutral-300">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-ytcard flex items-center justify-center text-neutral-400">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
         </svg>
       </div>
-      <h2 class="text-lg font-semibold text-white mb-1">No matching videos</h2>
-      <p class="text-sm text-neutral-400 mb-5">Try another search or return to Home to browse videos.</p>
+      <h2 id="emptyStateTitle" class="text-lg font-semibold text-white mb-1">No videos found</h2>
+      <p id="emptyStateDesc" class="text-sm text-neutral-400 mb-5">Try another search or switch back to Home.</p>
       <button
         id="resetFeedBtn"
         type="button"
         class="px-4 py-2 rounded-full bg-ytred hover:bg-ytredhover text-white text-sm font-medium transition cursor-pointer"
       >
-        Back to Home / මුල් පිටුවට
+        Go to Home
       </button>
     </div>
 
-    <!-- Infinite Scroll Sentinel -->
-    <div id="scrollSentinel" class="h-20 flex flex-col items-center justify-center mt-6 gap-2">
-      <div id="autoLoadIndicator" class="hidden items-center gap-2 px-4 py-2 rounded-full bg-ytsurface border border-ytborder text-xs sm:text-sm text-neutral-300">
+    <!-- Infinite Scroll Auto-Load Sentinel (No manual button) -->
+    <div id="scrollSentinel" class="h-20 flex items-center justify-center mt-6">
+      <div id="autoLoadIndicator" class="hidden items-center gap-2 px-4 py-2 rounded-full bg-ytcard border border-ytborder text-xs sm:text-sm text-neutral-300">
         <span class="w-3.5 h-3.5 rounded-full border-2 border-ytred border-t-transparent animate-spin"></span>
-        <span>Auto-loading more videos...</span>
+        <span>Loading more videos...</span>
       </div>
     </div>
   </main>
 
-  <!-- TikTok-Style Full-Height Vertical Shorts Feed View -->
+  <!-- TikTok-Style 9:16 Vertical Auto-Play Shorts Feed -->
   <section
     id="shortsFeedView"
-    aria-label="Naviya YT Shorts Vertical Feed"
-    class="hidden fixed inset-x-0 top-16 bottom-16 z-30 bg-black flex flex-col items-center justify-center overflow-hidden"
+    aria-label="Naviya YT Shorts Feed"
+    class="hidden fixed inset-x-0 top-16 bottom-20 z-30 bg-black flex flex-col items-center justify-center overflow-hidden"
   >
-    <!-- Vertical Scroll-Snap Stage -->
     <div
       id="shortsSnapContainer"
       class="shorts-snap-container w-full h-full flex flex-col items-center"
-    >
-      <!-- Shorts slides rendered dynamically -->
-    </div>
+    ></div>
 
-    <!-- Desktop / Tablet Previous & Next Controls -->
+    <!-- Desktop Prev/Next Quick Navigation Buttons -->
     <div class="hidden md:flex flex-col gap-3 fixed right-6 top-1/2 -translate-y-1/2 z-40">
       <button
         id="shortsPrevBtn"
         type="button"
         aria-label="Previous Short"
-        title="Previous Short / පෙර Short"
         class="w-11 h-11 rounded-full bg-neutral-900/90 hover:bg-neutral-800 border border-white/15 text-white flex items-center justify-center shadow-lg transition cursor-pointer"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -361,7 +361,6 @@
         id="shortsNextBtn"
         type="button"
         aria-label="Next Short"
-        title="Next Short / ඊළඟ Short"
         class="w-11 h-11 rounded-full bg-neutral-900/90 hover:bg-neutral-800 border border-white/15 text-white flex items-center justify-center shadow-lg transition cursor-pointer"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -370,18 +369,18 @@
       </button>
     </div>
 
-    <!-- Shorts Comments Drawer -->
+    <!-- Shorts Slide-Up Comments Drawer -->
     <div
       id="shortsCommentsDrawer"
       role="dialog"
       aria-modal="true"
-      aria-label="Short Comments"
-      class="hidden fixed inset-x-0 bottom-16 z-50 flex justify-center px-2 sm:px-6 pointer-events-none"
+      aria-label="Shorts Comments"
+      class="hidden fixed inset-x-0 bottom-20 z-50 flex justify-center px-2 sm:px-6 pointer-events-none"
     >
-      <div class="w-full max-w-md bg-ytsurface border border-ytborder rounded-t-2xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-[62vh]">
+      <div class="w-full max-w-md bg-ytsurface border border-ytborder rounded-t-2xl shadow-2xl overflow-hidden pointer-events-auto flex flex-col max-h-[60vh]">
         <div class="flex items-center justify-between px-4 py-3 border-b border-ytborder bg-ytcard">
           <div class="flex items-center gap-2">
-            <span id="shortsCommentDrawerTitle" class="text-sm font-bold text-white">Comments / අදහස්</span>
+            <span class="text-sm font-bold text-white">Comments</span>
             <span id="shortsCommentDrawerCount" class="text-xs px-2 py-0.5 rounded-full bg-ythybrid text-neutral-300">0</span>
           </div>
           <button
@@ -396,21 +395,19 @@
           </button>
         </div>
 
-        <div id="shortsCommentsList" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
-          <!-- Comments rendered by JS -->
-        </div>
+        <div id="shortsCommentsList" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm"></div>
 
         <form id="shortsCommentForm" class="p-3 border-t border-ytborder bg-ytbg flex items-center gap-2">
           <input
             id="shortsCommentInput"
             type="text"
-            placeholder="Add a comment / අදහසක් ලියන්න..."
+            placeholder="Add a comment..."
             autocomplete="off"
-            class="flex-1 bg-ytsurface border border-ytborder rounded-full px-3.5 py-2 text-xs sm:text-sm text-white placeholder-neutral-400 focus:outline-none focus:border-ytred"
+            class="flex-1 bg-ytcard border border-ytborder rounded-full px-3.5 py-2 text-xs sm:text-sm text-white placeholder-neutral-400 focus:outline-none focus:border-ytred"
           />
           <button
             type="submit"
-            class="px-3.5 py-2 rounded-full bg-ytred hover:bg-ytredhover text-white text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0"
+            class="px-4 py-2 rounded-full bg-ytred hover:bg-ytredhover text-white text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0"
           >
             Post
           </button>
@@ -429,7 +426,6 @@
   >
     <div class="min-h-screen px-2 sm:px-6 py-4 sm:py-6 flex items-start justify-center">
       <div class="w-full max-w-6xl bg-ytbg border border-ytborder rounded-2xl overflow-hidden shadow-2xl">
-        <!-- Player Top Bar -->
         <div class="flex items-center justify-between px-4 py-3 bg-ytsurface border-b border-ytborder">
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center justify-center w-6 h-4 rounded bg-ytred text-white">
@@ -443,7 +439,7 @@
           <button
             id="closePlayerBtn"
             type="button"
-            aria-label="Close video player"
+            aria-label="Close player"
             class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs sm:text-sm font-medium text-neutral-200 transition cursor-pointer"
           >
             <span>Close</span>
@@ -453,22 +449,21 @@
           </button>
         </div>
 
-        <!-- Player Main & Related Layout -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-0 lg:gap-6 p-3 sm:p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6 p-3 sm:p-5">
           <div class="lg:col-span-2">
             <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-ytborder/70">
               <iframe
                 id="ytIframe"
                 class="w-full h-full"
                 src=""
-                title="Naviya YT Video Player"
+                title="Naviya YT Player"
                 frameborder="0"
+                referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen
               ></iframe>
             </div>
 
-            <!-- Video Details & Like/Save Actions -->
             <div class="mt-4">
               <h1 id="playerTitle" class="text-lg sm:text-xl font-bold text-white leading-snug"></h1>
               <div class="mt-3 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-ytborder">
@@ -487,7 +482,7 @@
                   <button
                     id="subscribeChannelBtn"
                     type="button"
-                    class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-ytred hover:bg-ytredhover text-xs sm:text-sm font-semibold text-white transition cursor-pointer"
+                    class="px-4 py-2 rounded-full bg-ytred hover:bg-ytredhover text-xs sm:text-sm font-semibold text-white transition cursor-pointer"
                   >
                     <span id="subscribeBtnLabel">Subscribe</span>
                   </button>
@@ -499,7 +494,7 @@
                     <svg class="w-4 h-4 text-ytred" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     </svg>
-                    <span id="likeBtnLabel">Like & Prefer</span>
+                    <span id="likeBtnLabel">Like</span>
                   </button>
                   <button
                     id="saveVideoBtn"
@@ -511,32 +506,29 @@
                     </svg>
                     <span id="saveBtnLabel">Save</span>
                   </button>
-                  <a
-                    id="watchOnYtBtn"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs sm:text-sm font-medium text-neutral-100 border border-ytborder transition"
+                  <button
+                    id="shareVideoBtn"
+                    type="button"
+                    class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs sm:text-sm font-medium text-neutral-100 border border-ytborder transition cursor-pointer"
                   >
-                    <span>YouTube</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
                     </svg>
-                  </a>
+                    <span>Share</span>
+                  </button>
                 </div>
               </div>
 
-              <div class="mt-3 p-3.5 rounded-xl bg-ytsurface border border-ytborder/70 text-xs sm:text-sm text-neutral-300 whitespace-pre-line leading-relaxed">
+              <div class="mt-3 p-3.5 rounded-xl bg-ytcard border border-ytborder/70 text-xs sm:text-sm text-neutral-300 whitespace-pre-line leading-relaxed">
                 <span id="playerCategoryTag" class="inline-block mb-2 px-2.5 py-0.5 rounded-full bg-ythybrid text-xs font-medium text-neutral-200"></span>
                 <p id="playerDescription"></p>
               </div>
             </div>
           </div>
 
-          <!-- Related / Up Next Videos -->
-          <div class="mt-6 lg:mt-0">
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-neutral-400 mb-3">
-              Related Videos / ඊළඟ වීඩියෝ
+          <div class="mt-4 lg:mt-0">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">
+              Related Videos
             </h2>
             <div id="upNextList" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
           </div>
@@ -545,7 +537,7 @@
     </div>
   </div>
 
-  <!-- Watch & Interest Preferences Modal -->
+  <!-- For You Preferences Modal -->
   <div
     id="interestModal"
     role="dialog"
@@ -556,7 +548,7 @@
     <div class="w-full max-w-lg bg-ytbg border border-ytborder rounded-2xl overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-5 py-4 bg-ytsurface border-b border-ytborder">
         <h2 id="interestModalTitle" class="text-base sm:text-lg font-bold text-white">
-          For You • රුචිකත්ව සැකසුම්
+          For You • Personalization
         </h2>
         <button
           id="closeInterestBtn"
@@ -570,45 +562,45 @@
       </div>
       <div class="p-5 space-y-4 text-sm">
         <p class="text-neutral-300 leading-relaxed">
-          Naviya YT tracks watched videos, searches, and liked topics in your browser so Home highlights what you enjoy while keeping Shorts inside the Shorts tab.
+          Naviya YT remembers your watched, liked, and searched categories locally in your browser to prioritize what you love while rotating unseen videos on every refresh.
         </p>
 
         <div class="grid grid-cols-3 gap-3 text-center">
-          <div class="p-3 rounded-xl bg-ytsurface border border-ytborder">
+          <div class="p-3 rounded-xl bg-ytcard border border-ytborder">
             <div id="statWatchedCount" class="text-lg font-bold text-white">0</div>
             <div class="text-xs text-neutral-400">Watched</div>
           </div>
-          <div class="p-3 rounded-xl bg-ytsurface border border-ytborder">
+          <div class="p-3 rounded-xl bg-ytcard border border-ytborder">
             <div id="statSavedCount" class="text-lg font-bold text-white">0</div>
             <div class="text-xs text-neutral-400">Saved</div>
           </div>
-          <div class="p-3 rounded-xl bg-ytsurface border border-ytborder">
-            <div id="statTopInterest" class="text-base font-bold text-ytred truncate">Home</div>
+          <div class="p-3 rounded-xl bg-ytcard border border-ytborder">
+            <div id="statTopInterest" class="text-base font-bold text-ytred truncate">All</div>
             <div class="text-xs text-neutral-400">Top Topic</div>
           </div>
         </div>
 
         <div>
           <div class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">
-            Interest Scores
+            Category Scores
           </div>
           <div id="interestBreakdown" class="flex flex-wrap gap-2"></div>
         </div>
 
         <div class="flex items-center justify-between pt-3 border-t border-ytborder gap-3">
           <button
-            id="clearHistoryBtn"
+            id="resetAllPrefsBtn"
             type="button"
             class="px-3.5 py-2 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs font-medium text-neutral-200 transition cursor-pointer"
           >
-            Reset History
+            Reset All Data
           </button>
           <button
             id="shuffleFreshBtn"
             type="button"
             class="px-3.5 py-2 rounded-full bg-ytred hover:bg-ytredhover text-xs font-semibold text-white transition cursor-pointer"
           >
-            Refresh Mix
+            Fresh Shuffle
           </button>
         </div>
       </div>
@@ -620,23 +612,22 @@
     id="toastMessage"
     role="status"
     aria-live="polite"
-    class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-ytsurface/95 border border-ytborder text-xs sm:text-sm font-medium text-white shadow-xl backdrop-blur-md"
+    class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-ytcard/95 border border-ytborder text-xs sm:text-sm font-medium text-white shadow-2xl backdrop-blur-md whitespace-nowrap"
   ></div>
 
-  <!-- YouTube-Style Liquid Glass Bottom Navigation Bar -->
+  <!-- Apple-Style Dark Frosted Glass Bottom Navigation Dock -->
   <nav
     id="bottomNavBar"
     aria-label="Primary bottom navigation"
-    class="fixed bottom-2 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none"
+    class="fixed bottom-2.5 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none"
   >
-    <div id="bottomNavTrack" class="glass-dock-shell pointer-events-auto relative max-w-xl mx-auto grid grid-cols-4 gap-2 p-2">
+    <div id="bottomNavTrack" class="glass-dock-shell pointer-events-auto relative max-w-md mx-auto grid grid-cols-4 gap-2 p-2">
       <div id="liquidGlassIndicator" class="liquid-glass-pill opacity-0" aria-hidden="true"></div>
 
       <button
-        id="bottomTabHome"
         data-bottom-tab="Home"
         type="button"
-        class="bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-1.5 px-2 text-neutral-300 cursor-pointer"
+        class="bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-2 px-2 text-neutral-300 cursor-pointer"
       >
         <svg class="w-5 h-5 transition-transform duration-200" fill="currentColor" viewBox="0 0 24 24">
           <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
@@ -645,10 +636,9 @@
       </button>
 
       <button
-        id="bottomTabShorts"
         data-bottom-tab="Shorts"
         type="button"
-        class="bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-1.5 px-2 text-neutral-300 cursor-pointer"
+        class="bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-2 px-2 text-neutral-300 cursor-pointer"
       >
         <svg class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -657,22 +647,20 @@
       </button>
 
       <button
-        id="bottomTabSubscriptions"
         data-bottom-tab="Subscriptions"
         type="button"
-        class="bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-1.5 px-2 text-neutral-300 cursor-pointer"
+        class="bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-2 px-2 text-neutral-300 cursor-pointer"
       >
         <svg class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14-4H5m14 8H5m14 4H5" />
         </svg>
-        <span class="text-[11px] font-medium leading-none">Subscriptions</span>
+        <span class="text-[11px] font-medium leading-none">Subs</span>
       </button>
 
       <button
-        id="bottomTabLibrary"
         data-bottom-tab="Library"
         type="button"
-        class="bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-1.5 px-2 text-neutral-300 cursor-pointer"
+        class="bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-2 px-2 text-neutral-300 cursor-pointer"
       >
         <svg class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
@@ -686,267 +674,112 @@
     (function () {
       'use strict';
 
-      // Client-side YouTube Data API v3 key (never rendered into DOM text/inputs)
+      // Embedded YouTube Data API v3 key (never displayed in DOM)
       const YT_API_KEY = 'AIzaSyAgd_o-KKFwpsxFa8maAm6brbmU68a7Ito';
       const YT_SEARCH_ENDPOINT = 'https://www.googleapis.com/youtube/v3/search';
       const YT_VIDEOS_ENDPOINT = 'https://www.googleapis.com/youtube/v3/videos';
 
       const STORAGE_KEYS = {
-        WATCHED: 'naviya_yt_watched_v2',
-        SAVED: 'naviya_yt_saved_v2',
-        INTERESTS: 'naviya_yt_interests_v2',
-        SEARCHES: 'naviya_yt_searches_v2',
-        VISIT_SEED: 'naviya_yt_visit_seed_v2',
+        SEEN_HOME: 'naviya_yt_seen_home_v2',
+        SEEN_SHORTS: 'naviya_yt_seen_shorts_v2',
+        HISTORY: 'naviya_yt_history_v2',
+        LIKED_VIDEOS: 'naviya_yt_liked_videos_v2',
+        SAVED_VIDEOS: 'naviya_yt_saved_videos_v2',
         SUBSCRIPTIONS: 'naviya_yt_subscriptions_v2',
-        SHORT_LIKES: 'naviya_yt_short_likes_v1',
-        SHORT_COMMENTS: 'naviya_yt_short_comments_v1',
+        INTERESTS: 'naviya_yt_interests_v2',
+        KEYWORDS: 'naviya_yt_keywords_v2',
+        SHORT_COMMENTS: 'naviya_yt_short_comments_v2',
+        SEARCHES: 'naviya_yt_searches_v2',
       };
 
+      const MAX_SEEN_IDS = 500;
       const CATEGORY_TABS = [
-        { id: 'Home', label: 'Home', query: 'trending full video documentary music tech science travel' },
-        { id: 'Shorts', label: 'Shorts', query: '#shorts quick highlight short clip' },
-        { id: 'Music', label: 'Music', query: 'live music acoustic hits songs' },
-        { id: 'Gaming', label: 'Gaming', query: 'gameplay walkthrough gaming highlights' },
-        { id: 'Tech', label: 'Tech', query: 'technology coding gadgets review' },
-        { id: 'Education', label: 'Education', query: 'science learning tutorial explained' },
-        { id: 'Movies', label: 'Movies', query: 'film cinema animation trailer breakdown' },
-        { id: 'Live', label: 'Live', query: 'live stream music chill radio session' },
+        { id: 'All', label: 'All', queries: ['popular full documentary tech music', 'trending science travel cinema', 'best acoustic live concert gaming', 'world news highlights sports'] },
+        { id: 'Music', label: 'Music', queries: ['official music video live acoustic', 'top songs concert performance', 'chill instrumental session'] },
+        { id: 'Gaming', label: 'Gaming', queries: ['gameplay walkthrough 4k', 'esports highlights gaming review', 'open world game adventure'] },
+        { id: 'Tech', label: 'Tech', queries: ['technology review coding tutorial', 'smartphone hardware breakdown', 'ai software engineering'] },
+        { id: 'Education', label: 'Education', queries: ['science documentary explained', 'space physics history learning', 'nature 4k educational'] },
+        { id: 'Movies', label: 'Movies', queries: ['short film 4k animation cinema', 'movie trailer breakdown', 'cinematography storytelling'] },
+        { id: 'Live', label: 'Live', queries: ['live music session radio mix', 'lofi chill beats live stream', 'live studio performance'] },
+        { id: 'Sports', label: 'Sports', queries: ['cricket football highlights match', 'sports top moments full game', 'athletics championship'] },
+        { id: 'News', label: 'News', queries: ['world news update report', 'science technology news briefing', 'global headlines summary'] },
       ];
 
-      // Rich curated catalog across all categories & Shorts so the feed is always full immediately
-      const CURATED_CATALOG = [
-        {
-          id: 'aqz-KE-bpKQ',
-          title: 'Big Buck Bunny 60fps 4K — Open Animation Feature',
-          channel: 'Blender Foundation',
-          category: 'Movies',
-          viewsText: '18.4M views',
-          publishedText: '3 years ago',
-          durationText: '10:34',
-          durationSeconds: 634,
-          isShort: false,
-          description: 'Classic 3D animated short movie with forest creatures, humor, and smooth 60fps rendering.',
-        },
-        {
-          id: 'ysz5S6PUM-U',
-          title: 'Modern Web Development & UI Engineering Guide',
-          channel: 'DevCraft Studio',
-          category: 'Tech',
-          viewsText: '420K views',
-          publishedText: '2 weeks ago',
-          durationText: '14:20',
-          durationSeconds: 860,
-          isShort: false,
-          description: 'Practical breakdown of responsive layouts, smooth state management, and clean browser performance.',
-        },
-        {
-          id: 'LXb3EKWsInQ',
-          title: 'Costa Rica in 4K 60fps HDR — Rainforest & Pacific Coast',
-          channel: 'Jacob + Katie Schwarz',
-          category: 'Education',
-          viewsText: '82M views',
-          publishedText: '5 years ago',
-          durationText: '05:13',
-          durationSeconds: 313,
-          isShort: false,
-          description: 'High-definition nature exploration covering tropical biodiversity, waterfalls, and coastal ecosystems.',
-        },
-        {
-          id: '5qap5aO4i9A',
-          title: 'Chill Focus Beats & Ambient Study Session — Live Mix',
-          channel: 'ChillWave Lab',
-          category: 'Live',
-          viewsText: '9.1M views',
-          publishedText: '4 months ago',
-          durationText: '48:12',
-          durationSeconds: 2892,
-          isShort: false,
-          description: 'Relaxing instrumental beats for studying, coding, and calm late-night focus.',
-        },
-        {
-          id: 'ScMzIvxBSi4',
-          title: 'How Rockets & Orbital Mechanics Reach Space',
-          channel: 'Cosmos Lab',
-          category: 'Education',
-          viewsText: '1.9M views',
-          publishedText: '1 month ago',
-          durationText: '18:05',
-          durationSeconds: 1085,
-          isShort: false,
-          description: 'Clear visual explanation of thrust, staging, gravity turns, and orbital velocity.',
-        },
-        {
-          id: 'tgbNymZ7vqY',
-          title: 'Classic Arcade Speedrun & Game Mechanics Breakdown',
-          channel: 'PixelForge Arcade',
-          category: 'Gaming',
-          viewsText: '2.4M views',
-          publishedText: '6 months ago',
-          durationText: '16:42',
-          durationSeconds: 1002,
-          isShort: false,
-          description: 'Exploring frame-accurate movement, level pacing, and high-score strategies in retro games.',
-        },
-        {
-          id: '3JZ_D3ELwOQ',
-          title: 'Acoustic Guitar & Vocal Session in Studio Loft',
-          channel: 'Soundroom Sessions',
-          category: 'Music',
-          viewsText: '640K views',
-          publishedText: '2 months ago',
-          durationText: '07:51',
-          durationSeconds: 471,
-          isShort: false,
-          description: 'Warm unplugged acoustic session recorded live with natural room dynamics.',
-        },
-        {
-          id: '9bZkp7q19f0',
-          title: 'High-Energy Stage Performance & Rhythm Choreography',
-          channel: 'StagePulse',
-          category: 'Music',
-          viewsText: '15.2M views',
-          publishedText: '1 year ago',
-          durationText: '04:12',
-          durationSeconds: 252,
-          isShort: false,
-          description: 'Upbeat music performance featuring synchronized stage choreography and vibrant lighting.',
-        },
-        {
-          id: 'M7lc1UVf-VE',
-          title: 'YouTube Embedded Player & Media Architecture Overview',
-          channel: 'YouTube Developers',
-          category: 'Tech',
-          viewsText: '1.1M views',
-          publishedText: '8 months ago',
-          durationText: '06:18',
-          durationSeconds: 378,
-          isShort: false,
-          description: 'Overview of embedding video players, responsive containers, and playback controls.',
-        },
-        {
-          id: '1La4QzGeaaQ',
-          title: 'Mountain Trail Documentary & High-Altitude Cinematography',
-          channel: 'Trailbound',
-          category: 'Movies',
-          viewsText: '1.2M views',
-          publishedText: '3 weeks ago',
-          durationText: '11:28',
-          durationSeconds: 688,
-          isShort: false,
-          description: 'Scenic journey across mountain ridges at sunrise with sweeping landscape shots.',
-        },
-        {
-          id: 'VYOjWnS4cMY',
-          title: 'Visual Storytelling, Color Grading & Motion Design',
-          channel: 'Gridline Studio',
-          category: 'Movies',
-          viewsText: '780K views',
-          publishedText: '5 weeks ago',
-          durationText: '09:14',
-          durationSeconds: 554,
-          isShort: false,
-          description: 'How framing, rhythm, and color contrast shape emotional impact in visual media.',
-        },
-        {
-          id: '2Vv-BfVoq4g',
-          title: 'Live Acoustic Melodies & Evening Concert Highlights',
-          channel: 'LiveStage Hub',
-          category: 'Live',
-          viewsText: '3.6M views',
-          publishedText: '3 months ago',
-          durationText: '22:40',
-          durationSeconds: 1360,
-          isShort: false,
-          description: 'Full-length live performance set with crowd energy and rich instrument arrangements.',
-        },
-        // Dedicated Short videos for the Shorts tab
-        {
-          id: 'jNQXAC9IVRw',
-          title: 'First Zoo Elephant Clip #shorts',
-          channel: 'jawed',
-          category: 'Shorts',
-          viewsText: '320M views',
-          publishedText: '19 years ago',
-          durationText: '0:19',
-          durationSeconds: 19,
-          isShort: true,
-          baseLikes: 428000,
-          soundTitle: 'Original Sound • Elephant Enclosure',
-          description: 'Classic short clip at the elephant enclosure.',
-        },
-        {
-          id: 'dQw4w9WgXcQ',
-          title: 'Quick Rhythm Hook & Throwback Clip #shorts',
-          channel: 'RhythmVault',
-          category: 'Shorts',
-          viewsText: '4.8M views',
-          publishedText: '2 weeks ago',
-          durationText: '0:35',
-          durationSeconds: 35,
-          isShort: true,
-          baseLikes: 192400,
-          soundTitle: 'Retro Synth Hook • RhythmVault',
-          description: 'Fast-paced short clip curated for the Shorts tab.',
-        },
-        {
-          id: 'aqz-KE-bpKQ',
-          title: 'Forest Bunny Sneak Moment #shorts',
-          channel: 'Blender Foundation',
-          category: 'Shorts',
-          viewsText: '2.1M views',
-          publishedText: '1 month ago',
-          durationText: '0:28',
-          durationSeconds: 28,
-          isShort: true,
-          baseLikes: 84500,
-          soundTitle: 'Meadow Breeze • Blender Audio',
-          description: 'Punchy animated short highlight from the forest.',
-        },
-        {
-          id: 'LXb3EKWsInQ',
-          title: 'Rainforest Waterfall Mist in 4K #shorts',
-          channel: 'Jacob + Katie Schwarz',
-          category: 'Shorts',
-          viewsText: '6.3M views',
-          publishedText: '3 weeks ago',
-          durationText: '0:42',
-          durationSeconds: 42,
-          isShort: true,
-          baseLikes: 265000,
-          soundTitle: 'Tropical Cascade • Nature 4K',
-          description: 'Vertical highlight of crystal-clear rainforest waterfalls.',
-        },
+      const SHORTS_QUERIES = [
+        'funny viral moment #shorts',
+        'amazing science trick #shorts',
+        'music guitar solo #shorts',
+        'cute animals nature #shorts',
+        'gaming clutch moment #shorts',
+        'quick tech hack #shorts',
+        'sports unbelievable skill #shorts',
+        'travel view 4k #shorts',
+      ];
+
+      // Rich fallback catalog for instant load and offline/quota resilience
+      const FALLBACK_HOME_VIDEOS = [
+        { id: 'aqz-KE-bpKQ', title: 'Big Buck Bunny 60fps 4K — Open Animation Feature', channel: 'Blender Foundation', category: 'Movies', viewsText: '18.4M views', publishedText: '3 years ago', durationText: '10:34', durationSeconds: 634, isShort: false, description: 'Classic 3D animated short movie with smooth 60fps rendering and vibrant forest scenes.' },
+        { id: 'ysz5S6PUM-U', title: 'Modern Web Engineering & Responsive UI Architecture', channel: 'DevCraft Studio', category: 'Tech', viewsText: '420K views', publishedText: '2 weeks ago', durationText: '14:20', durationSeconds: 860, isShort: false, description: 'Practical guide to building fast, dark-mode responsive web applications.' },
+        { id: 'LXb3EKWsInQ', title: 'Costa Rica in 4K 60fps HDR — Rainforest & Coastline', channel: 'Jacob + Katie Schwarz', category: 'Education', viewsText: '82M views', publishedText: '5 years ago', durationText: '05:13', durationSeconds: 313, isShort: false, description: 'Ultra-HD exploration of tropical wildlife, waterfalls, and Pacific coast.' },
+        { id: '5qap5aO4i9A', title: 'Chill Focus Beats & Ambient Study Session Mix', channel: 'ChillWave Lab', category: 'Live', viewsText: '9.1M views', publishedText: '4 months ago', durationText: '48:12', durationSeconds: 2892, isShort: false, description: 'Relaxing instrumental beats for studying, coding, and calm late-night focus.' },
+        { id: 'ScMzIvxBSi4', title: 'How Orbital Rockets Reach Space — Visual Science', channel: 'Cosmos Lab', category: 'Education', viewsText: '1.9M views', publishedText: '1 month ago', durationText: '18:05', durationSeconds: 1085, isShort: false, description: 'Visual breakdown of propulsion, staging, and orbital velocity.' },
+        { id: 'tgbNymZ7vqY', title: 'Classic Arcade Speedrun & Level Design Breakdown', channel: 'PixelForge Arcade', category: 'Gaming', viewsText: '2.4M views', publishedText: '6 months ago', durationText: '16:42', durationSeconds: 1002, isShort: false, description: 'Frame-accurate gameplay mechanics and high-score strategies.' },
+        { id: '3JZ_D3ELwOQ', title: 'Acoustic Guitar & Vocal Session in Studio Loft', channel: 'Soundroom Sessions', category: 'Music', viewsText: '640K views', publishedText: '2 months ago', durationText: '07:51', durationSeconds: 471, isShort: false, description: 'Warm unplugged acoustic session recorded live.' },
+        { id: '9bZkp7q19f0', title: 'High-Energy Stage Performance & Rhythm Choreography', channel: 'StagePulse', category: 'Music', viewsText: '15.2M views', publishedText: '1 year ago', durationText: '04:12', durationSeconds: 252, isShort: false, description: 'Upbeat music performance featuring synchronized choreography.' },
+        { id: 'M7lc1UVf-VE', title: 'YouTube Embedded Player & Media Architecture Guide', channel: 'YouTube Developers', category: 'Tech', viewsText: '1.1M views', publishedText: '8 months ago', durationText: '06:18', durationSeconds: 378, isShort: false, description: 'Overview of embedding video players, events, and playback APIs.' },
+        { id: '1La4QzGeaaQ', title: 'Mountain Trail Documentary — High-Altitude Sunrise', channel: 'Trailbound', category: 'Movies', viewsText: '1.2M views', publishedText: '3 weeks ago', durationText: '11:28', durationSeconds: 688, isShort: false, description: 'Scenic cinematography across mountain ridges at dawn.' },
+        { id: 'VYOjWnS4cMY', title: 'Visual Storytelling, Color Grading & Motion Design', channel: 'Gridline Studio', category: 'Movies', viewsText: '780K views', publishedText: '5 weeks ago', durationText: '09:14', durationSeconds: 554, isShort: false, description: 'How framing and contrast shape emotional impact in cinema.' },
+        { id: '2Vv-BfVoq4g', title: 'Live Acoustic Melodies & Evening Concert Highlights', channel: 'LiveStage Hub', category: 'Live', viewsText: '3.6M views', publishedText: '3 months ago', durationText: '22:40', durationSeconds: 1360, isShort: false, description: 'Full-length live performance set with crowd energy.' },
+        { id: 'EngW7tLk6R8', title: 'Global Championship Match Highlights & Analysis', channel: 'Arena Sports', category: 'Sports', viewsText: '2.8M views', publishedText: '4 days ago', durationText: '12:04', durationSeconds: 724, isShort: false, description: 'Key plays, tactical breakdowns, and final moments.' },
+        { id: 'aqz-KE-bpKQ', title: 'Weekly Tech & Science World News Briefing', channel: 'Global Pulse News', category: 'News', viewsText: '530K views', publishedText: '1 day ago', durationText: '08:45', durationSeconds: 525, isShort: false, description: 'Top headlines across global innovation, climate, and space.' },
+      ];
+
+      const FALLBACK_SHORTS_VIDEOS = [
+        { id: 'jNQXAC9IVRw', title: 'Me at the Zoo — Classic First Clip #shorts', channel: 'jawed', category: 'Shorts', viewsText: '320M views', publishedText: 'Classic', durationText: '0:19', durationSeconds: 19, isShort: true, baseLikes: 428000, description: 'Historic first video uploaded to YouTube.' },
+        { id: 'dQw4w9WgXcQ', title: 'Iconic Synth Hook Throwback #shorts', channel: 'RhythmVault', category: 'Shorts', viewsText: '4.8M views', publishedText: '2 weeks ago', durationText: '0:35', durationSeconds: 35, isShort: true, baseLikes: 192400, description: 'Instant rhythm throwback moment.' },
+        { id: 'LXb3EKWsInQ', title: 'Rainforest Waterfall Mist in 4K #shorts', channel: 'Jacob + Katie Schwarz', category: 'Shorts', viewsText: '6.3M views', publishedText: '3 weeks ago', durationText: '0:42', durationSeconds: 42, isShort: true, baseLikes: 265000, description: 'Crystal-clear rainforest waterfall highlight.' },
+        { id: 'aqz-KE-bpKQ', title: 'Forest Bunny Sneak Peek #shorts', channel: 'Blender Foundation', category: 'Shorts', viewsText: '2.1M views', publishedText: '1 month ago', durationText: '0:28', durationSeconds: 28, isShort: true, baseLikes: 84500, description: 'Animated forest highlight.' },
+        { id: 'ScMzIvxBSi4', title: 'Rocket Launch Ignition Moment #shorts', channel: 'Cosmos Lab', category: 'Shorts', viewsText: '1.4M views', publishedText: '5 days ago', durationText: '0:31', durationSeconds: 31, isShort: true, baseLikes: 74200, description: 'Liftoff thunder in vertical portrait view.' },
+        { id: '3JZ_D3ELwOQ', title: 'Unplugged Guitar Riff #shorts', channel: 'Soundroom Sessions', category: 'Shorts', viewsText: '890K views', publishedText: '1 week ago', durationText: '0:26', durationSeconds: 26, isShort: true, baseLikes: 51300, description: 'Smooth studio acoustic riff.' },
       ];
 
       const state = {
-        activeTab: 'Home',
-        activeBottomTab: 'Home',
+        activeBottomTab: 'Home', // Home | Shorts | Subscriptions | Library
+        activeCategory: 'All',
+        libraryTab: 'history', // history | liked | saved
         selectedChannel: '',
-        libraryMode: 'media',
         searchQuery: '',
-        videos: [],
-        seenKeys: new Set(),
-        nextPageToken: null,
-        apiFailed: false,
-        isLoading: false,
-        isListening: false,
-        batchIndex: 0,
-        visitSeed: 1,
-        watchedIds: [],
-        watchedVideos: [],
-        savedIds: [],
+        homeVideos: [],
+        homeRenderedIds: new Set(),
+        homePageToken: null,
+        shortsVideos: [],
+        shortsRenderedIds: new Set(),
+        shortsPageToken: null,
+        activeShortIndex: 0,
+        shortsMuted: false,
+        activeCommentVideoId: null,
+        isLoadingHome: false,
+        isLoadingShorts: false,
+        apiQuotaExceeded: false,
+        seenHomeIds: [],
+        seenShortsIds: [],
+        historyVideos: [],
+        likedVideos: [],
         savedVideos: [],
         subscriptions: [],
-        shortLikedIds: [],
-        shortCommentsMap: {},
-        activeShortIndex: 0,
-        activeCommentVideo: null,
         interests: {},
+        keywords: {},
         searches: [],
-        currentVideo: null,
-        observer: null,
-        shortsObserver: null,
+        homeQueryCursor: 0,
+        shortsQueryCursor: 0,
+        shortCommentsMap: {},
+        searchCache: new Map(),
+        debounceTimer: null,
+        currentPlayerVideo: null,
+        homeObserver: null,
+        shortsSlideObserver: null,
         recognition: null,
+        isListening: false,
       };
 
       const dom = {
@@ -955,21 +788,24 @@
         searchInput: document.getElementById('searchInput'),
         clearSearchBtn: document.getElementById('clearSearchBtn'),
         voiceSearchBtn: document.getElementById('voiceSearchBtn'),
-        micIcon: document.getElementById('micIcon'),
         interestDrawerBtn: document.getElementById('interestDrawerBtn'),
+        categoryNavBar: document.getElementById('categoryNavBar'),
         categoryChips: document.getElementById('categoryChips'),
+        statusStrip: document.getElementById('statusStrip'),
+        feedSummary: document.getElementById('feedSummary'),
+        feedBadge: document.getElementById('feedBadge'),
         standardMainView: document.getElementById('standardMainView'),
         subscriptionsPanel: document.getElementById('subscriptionsPanel'),
         subscriptionsChips: document.getElementById('subscriptionsChips'),
         clearSubFilterBtn: document.getElementById('clearSubFilterBtn'),
         libraryPanel: document.getElementById('libraryPanel'),
-        libFilterSavedBtn: document.getElementById('libFilterSavedBtn'),
-        libFilterSubsBtn: document.getElementById('libFilterSubsBtn'),
-        feedSummary: document.getElementById('feedSummary'),
-        apiModeBadge: document.getElementById('apiModeBadge'),
+        libTabButtons: Array.from(document.querySelectorAll('.lib-tab-btn')),
+        clearLibraryHistoryBtn: document.getElementById('clearLibraryHistoryBtn'),
         videoGrid: document.getElementById('videoGrid'),
         skeletonGrid: document.getElementById('skeletonGrid'),
         emptyState: document.getElementById('emptyState'),
+        emptyStateTitle: document.getElementById('emptyStateTitle'),
+        emptyStateDesc: document.getElementById('emptyStateDesc'),
         resetFeedBtn: document.getElementById('resetFeedBtn'),
         scrollSentinel: document.getElementById('scrollSentinel'),
         autoLoadIndicator: document.getElementById('autoLoadIndicator'),
@@ -978,7 +814,6 @@
         shortsPrevBtn: document.getElementById('shortsPrevBtn'),
         shortsNextBtn: document.getElementById('shortsNextBtn'),
         shortsCommentsDrawer: document.getElementById('shortsCommentsDrawer'),
-        shortsCommentDrawerTitle: document.getElementById('shortsCommentDrawerTitle'),
         shortsCommentDrawerCount: document.getElementById('shortsCommentDrawerCount'),
         shortsCommentsList: document.getElementById('shortsCommentsList'),
         shortsCommentForm: document.getElementById('shortsCommentForm'),
@@ -988,8 +823,8 @@
         closePlayerBtn: document.getElementById('closePlayerBtn'),
         ytIframe: document.getElementById('ytIframe'),
         playerTitle: document.getElementById('playerTitle'),
-        playerChannel: document.getElementById('playerChannel'),
         playerChannelAvatar: document.getElementById('playerChannelAvatar'),
+        playerChannel: document.getElementById('playerChannel'),
         playerMeta: document.getElementById('playerMeta'),
         playerCategoryTag: document.getElementById('playerCategoryTag'),
         playerDescription: document.getElementById('playerDescription'),
@@ -999,7 +834,7 @@
         likeBtnLabel: document.getElementById('likeBtnLabel'),
         saveVideoBtn: document.getElementById('saveVideoBtn'),
         saveBtnLabel: document.getElementById('saveBtnLabel'),
-        watchOnYtBtn: document.getElementById('watchOnYtBtn'),
+        shareVideoBtn: document.getElementById('shareVideoBtn'),
         upNextList: document.getElementById('upNextList'),
         interestModal: document.getElementById('interestModal'),
         closeInterestBtn: document.getElementById('closeInterestBtn'),
@@ -1007,7 +842,7 @@
         statSavedCount: document.getElementById('statSavedCount'),
         statTopInterest: document.getElementById('statTopInterest'),
         interestBreakdown: document.getElementById('interestBreakdown'),
-        clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+        resetAllPrefsBtn: document.getElementById('resetAllPrefsBtn'),
         shuffleFreshBtn: document.getElementById('shuffleFreshBtn'),
         toastMessage: document.getElementById('toastMessage'),
         bottomNavTrack: document.getElementById('bottomNavTrack'),
@@ -1015,12 +850,12 @@
         bottomNavButtons: Array.from(document.querySelectorAll('.bottom-nav-btn')),
       };
 
-      // --- Storage & Personalization ---
+      // --- LocalStorage Helpers ---
       function readJSON(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : fallback;
-        } catch (_err) {
+        } catch (_e) {
           return fallback;
         }
       }
@@ -1028,109 +863,154 @@
       function writeJSON(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
-        } catch (_err) {
-          // Ignore storage quota/restriction errors
+        } catch (_e) {
+          // Ignore quota errors gracefully
         }
       }
 
-      function loadUserState() {
-        const rawWatched = readJSON(STORAGE_KEYS.WATCHED, []);
-        if (Array.isArray(rawWatched) && rawWatched.length > 0 && typeof rawWatched[0] === 'object') {
-          state.watchedVideos = rawWatched;
-          state.watchedIds = rawWatched.map((v) => v.id).filter(Boolean);
-        } else {
-          state.watchedIds = Array.isArray(rawWatched) ? rawWatched : [];
-          state.watchedVideos = state.watchedIds
-            .map((id) => CURATED_CATALOG.find((v) => v.id === id))
-            .filter(Boolean);
-        }
-
-        const rawSaved = readJSON(STORAGE_KEYS.SAVED, []);
-        if (Array.isArray(rawSaved) && rawSaved.length > 0 && typeof rawSaved[0] === 'object') {
-          state.savedVideos = rawSaved;
-          state.savedIds = rawSaved.map((v) => v.id).filter(Boolean);
-        } else {
-          state.savedIds = Array.isArray(rawSaved) ? rawSaved : [];
-          state.savedVideos = state.savedIds
-            .map((id) => CURATED_CATALOG.find((v) => v.id === id))
-            .filter(Boolean);
-        }
-
-        const defaultSubs = ['Blender Foundation', 'Cosmos Lab', 'Soundroom Sessions'];
-        const storedSubs = readJSON(STORAGE_KEYS.SUBSCRIPTIONS, null);
-        state.subscriptions = Array.isArray(storedSubs) ? storedSubs : defaultSubs;
-        state.shortLikedIds = readJSON(STORAGE_KEYS.SHORT_LIKES, []);
+      function loadStateFromStorage() {
+        state.seenHomeIds = readJSON(STORAGE_KEYS.SEEN_HOME, []);
+        state.seenShortsIds = readJSON(STORAGE_KEYS.SEEN_SHORTS, []);
+        state.historyVideos = readJSON(STORAGE_KEYS.HISTORY, []);
+        state.likedVideos = readJSON(STORAGE_KEYS.LIKED_VIDEOS, []);
+        state.savedVideos = readJSON(STORAGE_KEYS.SAVED_VIDEOS, []);
+        state.subscriptions = readJSON(STORAGE_KEYS.SUBSCRIPTIONS, ['Blender Foundation', 'Cosmos Lab', 'Soundroom Sessions']);
+        state.interests = readJSON(STORAGE_KEYS.INTERESTS, {});
+        state.keywords = readJSON(STORAGE_KEYS.KEYWORDS, {});
+        state.searches = readJSON(STORAGE_KEYS.SEARCHES, []);
         state.shortCommentsMap = readJSON(STORAGE_KEYS.SHORT_COMMENTS, {
           jNQXAC9IVRw: [
-            { author: 'Kasun_LK', text: 'Classic moment! Still legendary.' },
-            { author: 'Nethmi', text: 'Naviya YT Shorts feels super smooth!' },
+            { author: 'Kasun_LK', text: 'Iconic video! Classic YouTube energy.' },
+            { author: 'Nethmi', text: 'Naviya YT Shorts plays so smoothly!' },
           ],
           dQw4w9WgXcQ: [
-            { author: 'Dilshan99', text: 'Instant beat drop right at the start!' },
+            { author: 'Dilshan', text: 'Instant throwback vibe!' },
           ],
         });
-
-        state.interests = readJSON(STORAGE_KEYS.INTERESTS, {});
-        state.searches = readJSON(STORAGE_KEYS.SEARCHES, []);
-        const prevSeed = Number(readJSON(STORAGE_KEYS.VISIT_SEED, 0)) || 0;
-        state.visitSeed = prevSeed + 1;
-        writeJSON(STORAGE_KEYS.VISIT_SEED, state.visitSeed);
       }
 
-      function recordInterest(category, points = 2) {
-        if (!category || category === 'Home') return;
-        state.interests[category] = (Number(state.interests[category]) || 0) + points;
+      function markSeen(type, ids) {
+        if (!ids || !ids.length) return;
+        if (type === 'home') {
+          let merged = [...new Set([...ids, ...state.seenHomeIds])];
+          if (merged.length > MAX_SEEN_IDS) merged = merged.slice(0, MAX_SEEN_IDS);
+          state.seenHomeIds = merged;
+          writeJSON(STORAGE_KEYS.SEEN_HOME, merged);
+        } else {
+          let merged = [...new Set([...ids, ...state.seenShortsIds])];
+          if (merged.length > MAX_SEEN_IDS) merged = merged.slice(0, MAX_SEEN_IDS);
+          state.seenShortsIds = merged;
+          writeJSON(STORAGE_KEYS.SEEN_SHORTS, merged);
+        }
+      }
+
+      function recordInterest(category, weight = 2) {
+        if (!category || category === 'All' || category === 'Shorts') return;
+        state.interests[category] = (Number(state.interests[category]) || 0) + weight;
         writeJSON(STORAGE_KEYS.INTERESTS, state.interests);
       }
 
-      function recordWatched(video) {
+      const STOP_WORDS = new Set(['the', 'and', 'for', 'with', 'this', 'that', 'from', 'your', 'about', 'video', 'official', 'full', 'live', 'shorts', 'short', 'how', 'best', 'new', 'top', '2025', '2026', '2027']);
+
+      function recordKeywordsFromText(text, weight = 1) {
+        if (!text) return;
+        const tokens = String(text)
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .split(/\s+/)
+          .filter((t) => t.length >= 4 && !STOP_WORDS.has(t));
+        tokens.slice(0, 5).forEach((tok) => {
+          state.keywords[tok] = (Number(state.keywords[tok]) || 0) + weight;
+        });
+        writeJSON(STORAGE_KEYS.KEYWORDS, state.keywords);
+      }
+
+      function recordSearchTerm(term) {
+        const clean = (term || '').trim();
+        if (!clean) return;
+        state.searches = [clean, ...state.searches.filter((s) => s.toLowerCase() !== clean.toLowerCase())].slice(0, 30);
+        writeJSON(STORAGE_KEYS.SEARCHES, state.searches);
+        recordKeywordsFromText(clean, 3);
+      }
+
+      function getTopKeywords(limit = 6) {
+        return Object.entries(state.keywords)
+          .filter(([, score]) => score > 0)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, limit)
+          .map(([word]) => word);
+      }
+
+      function buildEndlessQuery(isShorts = false) {
+        const pool = [];
+        const topTopic = getTopInterest();
+        const topKeywords = getTopKeywords(6);
+        const recentSearches = state.searches.slice(0, 5);
+
+        recentSearches.forEach((s) => pool.push(isShorts ? `${s} #shorts` : s));
+        topKeywords.forEach((k) => pool.push(isShorts ? `${k} #shorts` : `${k} full video`));
+
+        if (isShorts) {
+          SHORTS_QUERIES.forEach((q) => pool.push(q));
+          if (topTopic !== 'All') pool.unshift(`${topTopic} highlights #shorts`);
+          const idx = state.shortsQueryCursor % pool.length;
+          state.shortsQueryCursor += 1;
+          return pool[idx];
+        } else {
+          const catObj = CATEGORY_TABS.find((c) => c.id === state.activeCategory) || CATEGORY_TABS[0];
+          catObj.queries.forEach((q) => pool.push(q));
+          if (state.activeCategory === 'All' && topTopic !== 'All') {
+            pool.unshift(`${topTopic} full documentary highlights`);
+          }
+          const idx = state.homeQueryCursor % pool.length;
+          state.homeQueryCursor += 1;
+          return pool[idx];
+        }
+      }
+
+      function getTopInterest() {
+        const entries = Object.entries(state.interests).filter(([k, v]) => k !== 'All' && k !== 'Shorts' && v > 0);
+        if (!entries.length) return 'All';
+        entries.sort((a, b) => b[1] - a[1]);
+        return entries[0][0];
+      }
+
+      function addToHistory(video) {
         if (!video || !video.id) return;
-        const cleanCopy = {
-          id: video.id,
-          title: video.title,
-          channel: video.channel,
-          category: video.category,
-          viewsText: video.viewsText,
-          publishedText: video.publishedText,
-          durationText: video.durationText,
-          durationSeconds: video.durationSeconds,
-          isShort: Boolean(video.isShort),
-          description: video.description,
-        };
-        state.watchedVideos = [cleanCopy, ...state.watchedVideos.filter((v) => v.id !== video.id)].slice(0, 80);
-        state.watchedIds = state.watchedVideos.map((v) => v.id);
-        writeJSON(STORAGE_KEYS.WATCHED, state.watchedVideos);
+        state.historyVideos = [video, ...state.historyVideos.filter((v) => v.id !== video.id)].slice(0, 100);
+        writeJSON(STORAGE_KEYS.HISTORY, state.historyVideos);
         recordInterest(video.category, 3);
+        recordKeywordsFromText(video.title, 2);
+      }
+
+      function toggleLiked(video) {
+        if (!video || !video.id) return false;
+        const exists = state.likedVideos.some((v) => v.id === video.id);
+        if (exists) {
+          state.likedVideos = state.likedVideos.filter((v) => v.id !== video.id);
+        } else {
+          state.likedVideos = [video, ...state.likedVideos.filter((v) => v.id !== video.id)].slice(0, 100);
+          recordInterest(video.category, 4);
+          recordKeywordsFromText(video.title, 3);
+        }
+        writeJSON(STORAGE_KEYS.LIKED_VIDEOS, state.likedVideos);
+        return !exists;
       }
 
       function toggleSaved(video) {
         if (!video || !video.id) return false;
-        const exists = state.savedIds.includes(video.id);
+        const exists = state.savedVideos.some((v) => v.id === video.id);
         if (exists) {
           state.savedVideos = state.savedVideos.filter((v) => v.id !== video.id);
-          state.savedIds = state.savedVideos.map((v) => v.id);
         } else {
-          const cleanCopy = {
-            id: video.id,
-            title: video.title,
-            channel: video.channel,
-            category: video.category,
-            viewsText: video.viewsText,
-            publishedText: video.publishedText,
-            durationText: video.durationText,
-            durationSeconds: video.durationSeconds,
-            isShort: Boolean(video.isShort),
-            description: video.description,
-          };
-          state.savedVideos = [cleanCopy, ...state.savedVideos.filter((v) => v.id !== video.id)].slice(0, 80);
-          state.savedIds = state.savedVideos.map((v) => v.id);
+          state.savedVideos = [video, ...state.savedVideos.filter((v) => v.id !== video.id)].slice(0, 100);
         }
-        writeJSON(STORAGE_KEYS.SAVED, state.savedVideos);
+        writeJSON(STORAGE_KEYS.SAVED_VIDEOS, state.savedVideos);
         return !exists;
       }
 
-      function toggleSubscription(channelName) {
-        const clean = (channelName || '').trim();
+      function toggleSubscription(channel) {
+        const clean = (channel || '').trim();
         if (!clean) return false;
         const exists = state.subscriptions.includes(clean);
         if (exists) {
@@ -1144,28 +1024,7 @@
         return !exists;
       }
 
-      function recordSearch(term) {
-        const clean = (term || '').trim();
-        if (!clean) return;
-        state.searches = [clean, ...state.searches.filter((t) => t.toLowerCase() !== clean.toLowerCase())].slice(0, 12);
-        writeJSON(STORAGE_KEYS.SEARCHES, state.searches);
-
-        const lower = clean.toLowerCase();
-        CATEGORY_TABS.forEach((tab) => {
-          if (tab.id !== 'Home' && tab.id !== 'Shorts' && lower.includes(tab.id.toLowerCase())) {
-            recordInterest(tab.id, 2);
-          }
-        });
-      }
-
-      function getTopInterest() {
-        const entries = Object.entries(state.interests).filter(([k]) => k !== 'Home' && k !== 'Shorts');
-        if (!entries.length) return 'Home';
-        entries.sort((a, b) => b[1] - a[1]);
-        return entries[0][1] > 0 ? entries[0][0] : 'Home';
-      }
-
-      // --- Formatting & Helpers ---
+      // --- Utilities ---
       function escapeHtml(value) {
         return String(value || '')
           .replace(/&/g, '&amp;')
@@ -1176,19 +1035,42 @@
       }
 
       function showToast(text) {
-        if (!dom.toastMessage) return;
         dom.toastMessage.textContent = text;
         dom.toastMessage.classList.remove('hidden');
         clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => {
-          dom.toastMessage.classList.add('hidden');
-        }, 2800);
+        showToast._timer = setTimeout(() => dom.toastMessage.classList.add('hidden'), 2600);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const el = document.createElement('textarea');
+          el.value = text;
+          el.setAttribute('readonly', '');
+          el.style.position = 'fixed';
+          el.style.opacity = '0';
+          document.body.appendChild(el);
+          el.select();
+          document.execCommand('copy');
+          document.body.removeChild(el);
+          return true;
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      function shuffleArray(list) {
+        const copy = [...list];
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
       }
 
       function parseIsoDurationSeconds(iso) {
-        if (!iso || typeof iso !== 'string') return 480;
+        if (!iso || typeof iso !== 'string') return 360;
         const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-        if (!m) return 480;
+        if (!m) return 360;
         return (parseInt(m[1] || '0', 10) * 3600) + (parseInt(m[2] || '0', 10) * 60) + parseInt(m[3] || '0', 10);
       }
 
@@ -1230,359 +1112,47 @@
         return `${Math.floor(sec / 31536000)} years ago`;
       }
 
-      function getThumb(videoId) {
-        return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
+      function getThumb(id) {
+        return `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
       }
 
       function getFallbackThumb(title) {
-        const txt = encodeURIComponent((title || 'Naviya YT').slice(0, 24));
-        return `https://placehold.co/640x360/1f1f1f/f1f1f1?text=${txt}`;
+        return `https://placehold.co/640x360/212121/f1f1f1?text=${encodeURIComponent((title || 'Naviya YT').slice(0, 22))}`;
       }
 
       function isShortVideo(video) {
         if (!video) return false;
         if (video.isShort === true || video.category === 'Shorts') return true;
-        if (typeof video.durationSeconds === 'number' && video.durationSeconds > 0 && video.durationSeconds <= 60) {
-          return true;
-        }
-        const combinedText = `${video.title || ''} ${video.description || ''}`.toLowerCase();
-        if (combinedText.includes('#shorts') || combinedText.includes('#short')) return true;
-        return false;
+        if (typeof video.durationSeconds === 'number' && video.durationSeconds > 0 && video.durationSeconds <= 60) return true;
+        const text = `${video.title || ''} ${video.description || ''}`.toLowerCase();
+        return text.includes('#shorts') || text.includes('#short');
       }
 
-      function isShortsMode() {
-        return !state.searchQuery && (state.activeBottomTab === 'Shorts' || state.activeTab === 'Shorts');
-      }
-
-      function filterVideosForTab(list) {
-        if (state.searchQuery) return list;
-        if (isShortsMode()) {
-          return list.filter((v) => isShortVideo(v));
-        }
-        if (state.activeBottomTab === 'Subscriptions') {
-          const nonShorts = list.filter((v) => !isShortVideo(v));
-          if (state.selectedChannel) {
-            return nonShorts.filter((v) => v.channel === state.selectedChannel);
-          }
-          if (state.subscriptions.length > 0) {
-            const subMatches = nonShorts.filter((v) => state.subscriptions.includes(v.channel));
-            return subMatches.length > 0 ? subMatches : nonShorts;
-          }
-          return nonShorts;
-        }
-        if (state.activeBottomTab === 'Library') {
-          if (state.libraryMode === 'channels') {
-            return list.filter((v) => !isShortVideo(v) && state.subscriptions.includes(v.channel));
-          }
-          const combinedSavedWatched = [...state.savedVideos, ...state.watchedVideos];
-          const deduped = [];
-          const seen = new Set();
-          combinedSavedWatched.forEach((v) => {
-            if (v && v.id && !seen.has(v.id)) {
-              seen.add(v.id);
-              deduped.push(v);
-            }
-          });
-          return deduped.length > 0 ? deduped : list.filter((v) => !isShortVideo(v)).slice(0, 6);
-        }
-        // Strictly exclude short videos from Home and standard category feeds
-        return list.filter((v) => !isShortVideo(v));
-      }
-
-      // --- Bottom & Top Tabs Rendering ---
-      function positionLiquidGlassIndicator(activeBtn) {
-        if (!dom.liquidGlassIndicator || !dom.bottomNavTrack) return;
-        if (!activeBtn) {
-          dom.liquidGlassIndicator.style.opacity = '0';
-          return;
-        }
-        const trackRect = dom.bottomNavTrack.getBoundingClientRect();
-        const btnRect = activeBtn.getBoundingClientRect();
-        const width = Math.max(48, btnRect.width);
-        const offsetX = btnRect.left - trackRect.left;
-
-        dom.liquidGlassIndicator.style.width = `${width}px`;
-        dom.liquidGlassIndicator.style.transform = `translate3d(${offsetX}px, 0, 0)`;
-        dom.liquidGlassIndicator.style.opacity = '1';
-      }
-
-      function syncBottomNavUI() {
-        let activeButtonEl = null;
-
-        dom.bottomNavButtons.forEach((btn) => {
-          const tab = btn.getAttribute('data-bottom-tab');
-          const isActive = tab === state.activeBottomTab && !state.searchQuery;
-          const svg = btn.querySelector('svg');
-          const label = btn.querySelector('span');
-
-          if (isActive) {
-            activeButtonEl = btn;
-          }
-
-          btn.className = isActive
-            ? 'bottom-nav-btn apple-glass-tile apple-glass-tile-active relative z-10 flex flex-col items-center justify-center gap-1 py-1.5 px-2 text-ytred cursor-pointer'
-            : 'bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-1.5 px-2 text-neutral-300 hover:text-white cursor-pointer';
-
-          if (svg) {
-            svg.classList.toggle('text-ytred', isActive);
-            svg.classList.toggle('scale-110', isActive);
-          }
-          if (label) {
-            label.className = isActive
-              ? 'text-[11px] font-bold leading-none text-ytred transition-colors duration-200'
-              : 'text-[11px] font-medium leading-none text-neutral-300 transition-colors duration-200';
-          }
-        });
-
-        requestAnimationFrame(() => positionLiquidGlassIndicator(activeButtonEl));
-
-        const shortsActive = isShortsMode();
-        dom.shortsFeedView.classList.toggle('hidden', !shortsActive);
-        dom.standardMainView.classList.toggle('hidden', shortsActive);
-        if (!shortsActive) {
-          closeShortsComments();
-        }
-
-        dom.subscriptionsPanel.classList.toggle('hidden', shortsActive || state.activeBottomTab !== 'Subscriptions' || Boolean(state.searchQuery));
-        dom.libraryPanel.classList.toggle('hidden', shortsActive || state.activeBottomTab !== 'Library' || Boolean(state.searchQuery));
-      }
-
-      function renderSubscriptionsStrip() {
-        dom.subscriptionsChips.innerHTML = '';
-        if (!state.subscriptions.length) {
-          dom.subscriptionsChips.innerHTML = `<span class="text-xs text-neutral-400">No subscriptions yet. Open any video and tap Subscribe.</span>`;
-          dom.clearSubFilterBtn.classList.add('hidden');
-          return;
-        }
-
-        dom.clearSubFilterBtn.classList.toggle('hidden', !state.selectedChannel);
-
-        state.subscriptions.forEach((channel) => {
-          const active = state.selectedChannel === channel;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = active
-            ? 'flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ytred text-white text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0'
-            : 'flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-neutral-200 text-xs font-medium whitespace-nowrap transition cursor-pointer shrink-0';
-          btn.innerHTML = `
-            <span class="w-5 h-5 rounded-full bg-black/40 flex items-center justify-center text-[10px] font-bold">
-              ${escapeHtml(channel.charAt(0).toUpperCase())}
-            </span>
-            <span>${escapeHtml(channel)}</span>
-          `;
-          btn.addEventListener('click', () => {
-            state.selectedChannel = state.selectedChannel === channel ? '' : channel;
-            renderSubscriptionsStrip();
-            resetFeed();
-          });
-          dom.subscriptionsChips.appendChild(btn);
-        });
-      }
-
-      function selectBottomTab(tabName) {
-        state.searchQuery = '';
-        dom.searchInput.value = '';
-        dom.clearSearchBtn.classList.add('hidden');
-        state.activeBottomTab = tabName;
-        state.selectedChannel = '';
-
-        if (tabName === 'Shorts') {
-          state.activeTab = 'Shorts';
-          state.activeShortIndex = 0;
-        } else if (tabName === 'Home') {
-          state.activeTab = 'Home';
-        } else if (tabName === 'Subscriptions') {
-          state.activeTab = 'Home';
-          renderSubscriptionsStrip();
-        } else if (tabName === 'Library') {
-          state.activeTab = 'Home';
-          state.libraryMode = 'media';
-          dom.libFilterSavedBtn.className = 'px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-semibold transition cursor-pointer';
-          dom.libFilterSubsBtn.className = 'px-3.5 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs font-medium text-neutral-200 transition cursor-pointer';
-        }
-
-        syncBottomNavUI();
-        renderCategoryTabs();
-        resetFeed();
-      }
-
-      // --- Tabs Rendering ---
-      function renderCategoryTabs() {
-        dom.categoryChips.innerHTML = '';
-        CATEGORY_TABS.forEach((tab) => {
-          const active = state.activeTab === tab.id && !state.searchQuery && (state.activeBottomTab === 'Home' || state.activeBottomTab === 'Shorts');
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = tab.label;
-          btn.className = active
-            ? 'px-3.5 py-1.5 rounded-lg bg-white text-black text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer shrink-0'
-            : 'px-3.5 py-1.5 rounded-lg bg-ythybrid hover:bg-neutral-700 text-neutral-200 text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer shrink-0';
-
-          btn.addEventListener('click', () => {
-            state.searchQuery = '';
-            dom.searchInput.value = '';
-            dom.clearSearchBtn.classList.add('hidden');
-            state.activeTab = tab.id;
-            state.activeBottomTab = tab.id === 'Shorts' ? 'Shorts' : 'Home';
-            if (tab.id !== 'Home' && tab.id !== 'Shorts') {
-              recordInterest(tab.id, 2);
-            }
-            syncBottomNavUI();
-            renderCategoryTabs();
-            resetFeed();
-          });
-
-          dom.categoryChips.appendChild(btn);
-        });
-      }
-
-      // --- Ranking & Catalog Feed Builder ---
-      function rankVideos(list) {
-        const watchedSet = new Set(state.watchedIds);
-        const topTopic = getTopInterest();
-        const searchLower = (state.searchQuery || '').trim().toLowerCase();
-
-        return [...list].sort((a, b) => {
-          let scoreA = 0;
-          let scoreB = 0;
-
-          if (watchedSet.has(a.id)) scoreA -= 20;
-          if (watchedSet.has(b.id)) scoreB -= 20;
-
-          scoreA += (Number(state.interests[a.category]) || 0) * 3;
-          scoreB += (Number(state.interests[b.category]) || 0) * 3;
-
-          if (topTopic !== 'Home') {
-            if (a.category === topTopic) scoreA += 8;
-            if (b.category === topTopic) scoreB += 8;
-          }
-
-          if (!searchLower && state.searches.length > 0) {
-            const recentSearch = state.searches[0].toLowerCase();
-            if (`${a.title} ${a.channel} ${a.description}`.toLowerCase().includes(recentSearch)) scoreA += 5;
-            if (`${b.title} ${b.channel} ${b.description}`.toLowerCase().includes(recentSearch)) scoreB += 5;
-          }
-
-          if (searchLower) {
-            if (`${a.title} ${a.channel} ${a.category} ${a.description}`.toLowerCase().includes(searchLower)) scoreA += 15;
-            if (`${b.title} ${b.channel} ${b.category} ${a.description}`.toLowerCase().includes(searchLower)) scoreB += 15;
-          }
-
-          const rotA = ((a.id.charCodeAt(0) || 1) * 13 + state.visitSeed * 7 + state.batchIndex * 11) % 17;
-          const rotB = ((b.id.charCodeAt(0) || 1) * 13 + state.visitSeed * 7 + state.batchIndex * 11) % 17;
-          scoreA += rotA * 0.35;
-          scoreB += rotB * 0.35;
-
-          return scoreB - scoreA;
-        });
-      }
-
-      function buildCatalogBatch(count = 8) {
-        let pool = [...CURATED_CATALOG];
-
-        if (state.searchQuery) {
-          const q = state.searchQuery.toLowerCase();
-          const matches = pool.filter(
-            (v) =>
-              v.title.toLowerCase().includes(q) ||
-              v.channel.toLowerCase().includes(q) ||
-              v.category.toLowerCase().includes(q) ||
-              v.description.toLowerCase().includes(q)
-          );
-          if (matches.length > 0) pool = matches;
-        } else if (state.activeBottomTab === 'Shorts' || state.activeTab === 'Shorts') {
-          pool = pool.filter((v) => isShortVideo(v));
-        } else if (state.activeBottomTab === 'Subscriptions') {
-          pool = pool.filter((v) => !isShortVideo(v));
-          if (state.selectedChannel) {
-            pool = pool.filter((v) => v.channel === state.selectedChannel);
-          } else if (state.subscriptions.length > 0) {
-            const subPool = pool.filter((v) => state.subscriptions.includes(v.channel));
-            if (subPool.length > 0) pool = subPool;
-          }
-        } else if (state.activeBottomTab === 'Library') {
-          if (state.libraryMode === 'channels') {
-            pool = pool.filter((v) => !isShortVideo(v) && state.subscriptions.includes(v.channel));
-          } else {
-            const libPool = [...state.savedVideos, ...state.watchedVideos];
-            if (libPool.length > 0) pool = libPool;
-          }
-        } else {
-          pool = pool.filter((v) => !isShortVideo(v));
-          if (state.activeTab !== 'Home') {
-            const preferred = pool.filter((v) => v.category === state.activeTab);
-            const others = pool.filter((v) => v.category !== state.activeTab);
-            pool = [...preferred, ...others];
-          }
-        }
-
-        const filtered = filterVideosForTab(pool);
-        const ranked = rankVideos(filtered.length > 0 ? filtered : CURATED_CATALOG.filter((v) => !isShortVideo(v)));
-
-        const picked = [];
-        for (const item of ranked) {
-          if (picked.length >= count) break;
-          if (!state.seenKeys.has(item.id)) {
-            picked.push({ ...item, _key: item.id });
-          }
-        }
-
-        // If all base videos in this view were shown, generate rotated fresh entries so scroll continues smoothly
-        let guard = 0;
-        while (picked.length < count && ranked.length > 0 && guard < 40) {
-          const base = ranked[(state.visitSeed + state.batchIndex + guard) % ranked.length];
-          const uniqueKey = `${base.id}_v${state.visitSeed}_b${state.batchIndex}_g${guard}`;
-          if (!state.seenKeys.has(uniqueKey)) {
-            picked.push({
-              ...base,
-              _key: uniqueKey,
-              title: `${base.title} • Mix ${state.batchIndex + 1}`,
-            });
-          }
-          guard += 1;
-        }
-
-        return picked;
-      }
-
-      async function fetchLiveYouTubeBatch() {
-        if (!YT_API_KEY || state.apiFailed) return [];
-
-        const tabObj = CATEGORY_TABS.find((t) => t.id === state.activeTab) || CATEGORY_TABS[0];
-        const topTopic = getTopInterest();
-        let query = state.searchQuery || tabObj.query;
-
-        if (!state.searchQuery && state.activeTab === 'Home' && topTopic !== 'Home') {
-          query = `${topTopic} ${tabObj.query}`;
-        }
+      // --- API Fetching ---
+      async function fetchYouTubeVideos({ query, isShorts = false, pageToken = null, maxResults = 16 }) {
+        if (state.apiQuotaExceeded) return { items: [], nextPageToken: null, isLive: false };
 
         const params = new URLSearchParams({
           part: 'snippet',
           type: 'video',
-          maxResults: '12',
+          maxResults: String(maxResults),
           q: query,
           key: YT_API_KEY,
           videoEmbeddable: 'true',
+          videoSyndicated: 'true',
           safeSearch: 'moderate',
+          order: Math.random() > 0.45 ? 'relevance' : 'date',
+          videoDuration: isShorts ? 'short' : 'medium',
         });
-
-        if (state.activeTab === 'Shorts' && !state.searchQuery) {
-          params.set('videoDuration', 'short');
-        } else if (!state.searchQuery) {
-          // Request medium or long videos for Home and standard tabs so Shorts stay in the Shorts tab
-          params.set('videoDuration', 'medium');
-        }
-        if (state.nextPageToken) {
-          params.set('pageToken', state.nextPageToken);
-        }
+        if (pageToken) params.set('pageToken', pageToken);
 
         const resp = await fetch(`${YT_SEARCH_ENDPOINT}?${params.toString()}`);
         if (!resp.ok) {
+          if (resp.status === 403 || resp.status === 429) state.apiQuotaExceeded = true;
           throw new Error(`HTTP ${resp.status}`);
         }
 
         const data = await resp.json();
-        state.nextPageToken = data.nextPageToken || null;
         const items = Array.isArray(data.items) ? data.items : [];
         const ids = items.map((i) => i?.id?.videoId).filter(Boolean);
 
@@ -1596,13 +1166,14 @@
                 const iso = v?.contentDetails?.duration;
                 detailsMap[v.id] = {
                   viewsText: formatViews(v?.statistics?.viewCount),
+                  likeCount: Number(v?.statistics?.likeCount) || 0,
                   durationText: formatIsoDuration(iso),
                   durationSeconds: parseIsoDurationSeconds(iso),
                 };
               });
             }
           } catch (_e) {
-            // Keep snippet results if secondary details call fails
+            // Continue with snippet data
           }
         }
 
@@ -1611,45 +1182,191 @@
             const vid = item?.id?.videoId;
             const sn = item?.snippet;
             if (!vid || !sn) return null;
-            const st = detailsMap[vid] || {};
-            const durationSeconds = typeof st.durationSeconds === 'number' ? st.durationSeconds : 480;
-            const title = sn.title || 'Naviya YT Video';
-            const description = sn.description || 'Watch on Naviya YT.';
-            const shortFlag =
-              state.activeTab === 'Shorts' ||
+            const d = detailsMap[vid] || {};
+            const durationSeconds = typeof d.durationSeconds === 'number' ? d.durationSeconds : isShorts ? 40 : 420;
+            const shortDetected =
+              isShorts ||
               durationSeconds <= 60 ||
-              `${title} ${description}`.toLowerCase().includes('#shorts');
+              `${sn.title || ''} ${sn.description || ''}`.toLowerCase().includes('#shorts');
 
             return {
               id: vid,
-              _key: vid,
-              title,
+              title: sn.title || 'Naviya YT Video',
               channel: sn.channelTitle || 'Creator',
-              category: shortFlag ? 'Shorts' : state.activeTab === 'Home' ? (topTopic !== 'Home' ? topTopic : 'Home') : state.activeTab,
-              viewsText: st.viewsText || 'Trending',
+              category: shortDetected ? 'Shorts' : state.activeCategory === 'All' ? getTopInterest() : state.activeCategory,
+              viewsText: d.viewsText || 'Trending',
+              baseLikes: d.likeCount || Math.floor(15000 + Math.random() * 90000),
               publishedText: formatAge(sn.publishedAt),
-              durationText: st.durationText || '08:00',
+              durationText: d.durationText || (shortDetected ? '0:35' : '08:00'),
               durationSeconds,
-              isShort: shortFlag,
-              description,
+              isShort: shortDetected,
+              description: sn.description || 'Watch on Naviya YT.',
             };
           })
           .filter(Boolean);
 
-        return rankVideos(filterVideosForTab(mapped));
+        return { items: mapped, nextPageToken: data.nextPageToken || null, isLive: true };
       }
 
-      // --- Render Video Cards ---
+      // --- UI Navigation Sync ---
+      function positionGlassPill(activeBtn) {
+        if (!activeBtn) {
+          dom.liquidGlassIndicator.style.opacity = '0';
+          return;
+        }
+        const trackRect = dom.bottomNavTrack.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        dom.liquidGlassIndicator.style.width = `${btnRect.width}px`;
+        dom.liquidGlassIndicator.style.transform = `translate3d(${btnRect.left - trackRect.left}px, 0, 0)`;
+        dom.liquidGlassIndicator.style.opacity = '1';
+      }
+
+      function syncNavigationUI() {
+        let activeBtnEl = null;
+        dom.bottomNavButtons.forEach((btn) => {
+          const tab = btn.getAttribute('data-bottom-tab');
+          const isActive = tab === state.activeBottomTab;
+          const svg = btn.querySelector('svg');
+          const label = btn.querySelector('span');
+          if (isActive) activeBtnEl = btn;
+
+          btn.className = isActive
+            ? 'bottom-nav-btn apple-glass-tile apple-glass-tile-active relative z-10 flex flex-col items-center justify-center gap-1 py-2 px-2 text-ytred cursor-pointer'
+            : 'bottom-nav-btn apple-glass-tile relative z-10 flex flex-col items-center justify-center gap-1 py-2 px-2 text-neutral-300 hover:text-white cursor-pointer';
+
+          if (svg) svg.classList.toggle('scale-110', isActive);
+          if (label) label.className = isActive ? 'text-[11px] font-bold leading-none text-ytred' : 'text-[11px] font-medium leading-none text-neutral-300';
+        });
+
+        requestAnimationFrame(() => positionGlassPill(activeBtnEl));
+
+        const inShorts = state.activeBottomTab === 'Shorts' && !state.searchQuery;
+        dom.shortsFeedView.classList.toggle('hidden', !inShorts);
+        dom.standardMainView.classList.toggle('hidden', inShorts);
+        dom.categoryNavBar.classList.toggle('hidden', inShorts);
+        dom.statusStrip.classList.toggle('hidden', inShorts);
+
+        if (!inShorts) {
+          pauseAllShortsIframes();
+          closeShortsComments();
+        }
+
+        dom.subscriptionsPanel.classList.toggle('hidden', inShorts || state.activeBottomTab !== 'Subscriptions' || Boolean(state.searchQuery));
+        dom.libraryPanel.classList.toggle('hidden', inShorts || state.activeBottomTab !== 'Library' || Boolean(state.searchQuery));
+      }
+
+      function renderCategoryChips() {
+        dom.categoryChips.innerHTML = '';
+        CATEGORY_TABS.forEach((tab) => {
+          const active = state.activeCategory === tab.id && state.activeBottomTab === 'Home' && !state.searchQuery;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = tab.label;
+          btn.className = active
+            ? 'px-3.5 py-1.5 rounded-lg bg-white text-black text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer shrink-0'
+            : 'px-3.5 py-1.5 rounded-lg bg-ythybrid hover:bg-neutral-700 text-neutral-200 text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer shrink-0';
+
+          btn.addEventListener('click', () => {
+            state.searchQuery = '';
+            dom.searchInput.value = '';
+            dom.clearSearchBtn.classList.add('hidden');
+            state.activeBottomTab = 'Home';
+            state.activeCategory = tab.id;
+            if (tab.id !== 'All') recordInterest(tab.id, 2);
+            syncNavigationUI();
+            renderCategoryChips();
+            resetHomeFeed();
+          });
+
+          dom.categoryChips.appendChild(btn);
+        });
+      }
+
+      function renderSubscriptionsStrip() {
+        dom.subscriptionsChips.innerHTML = '';
+        if (!state.subscriptions.length) {
+          dom.subscriptionsChips.innerHTML = '<span class="text-xs text-neutral-400">No subscriptions yet. Open a video and tap Subscribe.</span>';
+          dom.clearSubFilterBtn.classList.add('hidden');
+          return;
+        }
+        dom.clearSubFilterBtn.classList.toggle('hidden', !state.selectedChannel);
+
+        state.subscriptions.forEach((channel) => {
+          const active = state.selectedChannel === channel;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ytred text-white text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0'
+            : 'flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-neutral-200 text-xs font-medium whitespace-nowrap transition cursor-pointer shrink-0';
+          btn.innerHTML = `
+            <span class="w-5 h-5 rounded-full bg-black/40 flex items-center justify-center text-[10px] font-bold">${escapeHtml(channel.charAt(0).toUpperCase())}</span>
+            <span>${escapeHtml(channel)}</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.selectedChannel = state.selectedChannel === channel ? '' : channel;
+            renderSubscriptionsStrip();
+            renderLocalTabView();
+          });
+          dom.subscriptionsChips.appendChild(btn);
+        });
+      }
+
+      function updateStatusStrip(isLive) {
+        if (state.searchQuery) {
+          dom.feedSummary.textContent = `Search: "${state.searchQuery}" • ${state.homeVideos.length} videos`;
+        } else if (state.activeBottomTab === 'Subscriptions') {
+          dom.feedSummary.textContent = state.selectedChannel ? `Subscriptions • ${state.selectedChannel}` : `Subscriptions • ${state.subscriptions.length} channels`;
+        } else if (state.activeBottomTab === 'Library') {
+          dom.feedSummary.textContent = `Library • ${state.libraryTab.toUpperCase()}`;
+        } else {
+          const top = getTopInterest();
+          dom.feedSummary.textContent = state.activeCategory !== 'All'
+            ? `${state.activeCategory} • ${state.homeVideos.length} videos`
+            : top !== 'All'
+              ? `All • Personalized for ${top} • ${state.homeVideos.length} videos`
+              : `All • Home Feed • ${state.homeVideos.length} videos`;
+        }
+
+        const dot = dom.feedBadge.querySelector('span:first-child');
+        const label = dom.feedBadge.querySelector('span:last-child');
+        if (isLive) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          label.textContent = 'YouTube Live API';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          label.textContent = 'Smart Curated Feed';
+        }
+      }
+
+      // --- Standard Home Feed Rendering ---
+      function renderSkeletons(count = 8) {
+        dom.skeletonGrid.innerHTML = '';
+        for (let i = 0; i < count; i += 1) {
+          const el = document.createElement('div');
+          el.className = 'flex flex-col gap-3 skeleton-pulse';
+          el.innerHTML = `
+            <div class="w-full aspect-video rounded-xl bg-ythybrid"></div>
+            <div class="flex gap-3">
+              <div class="w-9 h-9 rounded-full bg-ythybrid shrink-0"></div>
+              <div class="flex-1 space-y-2 py-0.5">
+                <div class="h-4 bg-ythybrid rounded w-11/12"></div>
+                <div class="h-3 bg-ythybrid rounded w-7/12"></div>
+              </div>
+            </div>
+          `;
+          dom.skeletonGrid.appendChild(el);
+        }
+      }
+
       function createVideoCard(video) {
-        const watched = state.watchedIds.includes(video.id);
-        const saved = state.savedIds.includes(video.id);
+        const isWatched = state.historyVideos.some((v) => v.id === video.id);
+        const isSaved = state.savedVideos.some((v) => v.id === video.id);
         const avatarLetter = (video.channel || 'N').trim().charAt(0).toUpperCase();
 
-        const article = document.createElement('article');
-        article.className = 'group flex flex-col gap-3 cursor-pointer';
-        article.tabIndex = 0;
-        article.innerHTML = `
-          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-ythybrid border border-ytborder/40">
+        const card = document.createElement('article');
+        card.className = 'group flex flex-col gap-3 cursor-pointer';
+        card.innerHTML = `
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-ytcard border border-ytborder/40">
             <img
               src="${escapeHtml(getThumb(video.id))}"
               alt="${escapeHtml(video.title)}"
@@ -1660,16 +1377,8 @@
             <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/85 text-[11px] font-semibold text-white">
               ${escapeHtml(video.durationText)}
             </span>
-            ${
-              watched
-                ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/75 text-[10px] font-medium text-neutral-200 border border-white/10">Watched</span>`
-                : ''
-            }
-            ${
-              saved
-                ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-ytred/90 text-[10px] font-semibold text-white">Saved</span>`
-                : ''
-            }
+            ${isWatched ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/75 text-[10px] font-medium text-neutral-200 border border-white/10">Watched</span>' : ''}
+            ${isSaved ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-ytred/90 text-[10px] font-semibold text-white">Saved</span>' : ''}
           </div>
           <div class="flex gap-3 items-start">
             <div class="w-9 h-9 rounded-full bg-gradient-to-br from-neutral-700 to-neutral-900 border border-ytborder flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5">
@@ -1679,568 +1388,543 @@
               <h3 class="text-sm sm:text-[15px] font-semibold text-white line-clamp-2 leading-snug group-hover:text-neutral-200 transition">
                 ${escapeHtml(video.title)}
               </h3>
-              <p class="text-xs text-neutral-400 mt-1 truncate">
-                ${escapeHtml(video.channel)}
-              </p>
-              <p class="text-xs text-neutral-400 mt-0.5 truncate">
-                ${escapeHtml(video.viewsText)} • ${escapeHtml(video.publishedText)}
-              </p>
+              <p class="text-xs text-neutral-400 mt-1 truncate">${escapeHtml(video.channel)}</p>
+              <p class="text-xs text-neutral-400 mt-0.5 truncate">${escapeHtml(video.viewsText)} • ${escapeHtml(video.publishedText)}</p>
             </div>
           </div>
         `;
-
-        const openHandler = () => openPlayer(video);
-        article.addEventListener('click', openHandler);
-        article.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openHandler();
-          }
-        });
-
-        return article;
+        card.addEventListener('click', () => openPlayer(video));
+        return card;
       }
 
-      function renderSkeletons(count = 8) {
-        dom.skeletonGrid.innerHTML = '';
-        for (let i = 0; i < count; i += 1) {
-          const item = document.createElement('div');
-          item.className = 'flex flex-col gap-3 skeleton-pulse';
-          item.innerHTML = `
-            <div class="w-full aspect-video rounded-xl bg-ythybrid"></div>
-            <div class="flex gap-3">
-              <div class="w-9 h-9 rounded-full bg-ythybrid shrink-0"></div>
-              <div class="flex-1 space-y-2 py-0.5">
-                <div class="h-4 bg-ythybrid rounded w-11/12"></div>
-                <div class="h-3 bg-ythybrid rounded w-7/12"></div>
-              </div>
-            </div>
-          `;
-          dom.skeletonGrid.appendChild(item);
+      function pickAntiRepeatHomeFallback(count = 8) {
+        let pool = FALLBACK_HOME_VIDEOS.filter((v) => !isShortVideo(v));
+        if (state.activeCategory !== 'All' && !state.searchQuery) {
+          const matching = pool.filter((v) => v.category === state.activeCategory);
+          if (matching.length > 0) pool = [...matching, ...pool.filter((v) => v.category !== state.activeCategory)];
         }
-      }
-
-      function updateHeaderStatus(isLive) {
-        const parts = [];
         if (state.searchQuery) {
-          parts.push(`Search: "${state.searchQuery}"`);
-        } else if (state.activeBottomTab === 'Shorts' || state.activeTab === 'Shorts') {
-          parts.push('Shorts • Short Videos');
-        } else if (state.activeBottomTab === 'Subscriptions') {
-          parts.push(state.selectedChannel ? `Subscriptions • ${state.selectedChannel}` : 'Subscriptions Feed');
-        } else if (state.activeBottomTab === 'Library') {
-          parts.push(state.libraryMode === 'channels' ? 'Library • Subscribed Channels' : 'Library • Saved & Watched');
-        } else if (state.activeTab !== 'Home') {
-          parts.push(`${state.activeTab} Tab`);
-        } else {
-          const top = getTopInterest();
-          parts.push(top !== 'Home' ? `Home • Preferred: ${top}` : 'Home • Personalized Feed');
+          const q = state.searchQuery.toLowerCase();
+          const matched = pool.filter((v) => `${v.title} ${v.channel} ${v.category} ${v.description}`.toLowerCase().includes(q));
+          if (matched.length > 0) pool = matched;
         }
-        parts.push(`${state.videos.length} videos`);
-        dom.feedSummary.textContent = parts.join(' • ');
 
-        const dot = dom.apiModeBadge.querySelector('span:first-child');
-        const text = dom.apiModeBadge.querySelector('span:last-child');
-        if (isLive) {
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-          text.textContent = 'YouTube Data + Smart Feed';
-        } else {
-          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          text.textContent = 'Curated Smart Feed';
+        const seenSet = new Set(state.seenHomeIds);
+        let unseen = shuffleArray(pool.filter((v) => !seenSet.has(v.id) && !state.homeRenderedIds.has(v.id)));
+        if (unseen.length < count) {
+          unseen = [...unseen, ...shuffleArray(pool.filter((v) => !state.homeRenderedIds.has(v.id)))];
         }
+        return unseen.slice(0, count);
       }
 
-      // --- Load & Append Videos Automatically ---
-      async function loadVideos(isInitial = false) {
-        if (state.isLoading) return;
-        state.isLoading = true;
+      async function loadHomeBatch(isInitial = false) {
+        if (state.isLoadingHome) return;
+        if (state.activeBottomTab !== 'Home' && !state.searchQuery) return;
+        state.isLoadingHome = true;
         dom.emptyState.classList.add('hidden');
 
         if (isInitial) {
           renderSkeletons(8);
           dom.skeletonGrid.classList.remove('hidden');
-        } else if (dom.autoLoadIndicator) {
+        } else {
           dom.autoLoadIndicator.classList.remove('hidden');
           dom.autoLoadIndicator.classList.add('inline-flex');
         }
 
-        // Start immediately with guaranteed curated videos so screen is never empty or delayed
-        let combined = buildCatalogBatch(isInitial ? 8 : 4);
-        let liveSucceeded = false;
+        let newItems = [];
+        let isLive = false;
 
         try {
-          const liveItems = await fetchLiveYouTubeBatch();
-          if (Array.isArray(liveItems) && liveItems.length > 0) {
-            liveSucceeded = true;
-            combined = [...liveItems, ...combined];
+          let q = state.searchQuery;
+          if (!q) {
+            q = buildEndlessQuery(false);
           }
-        } catch (_err) {
-          state.apiFailed = true;
-        }
 
-        const freshToAppend = [];
-        for (const vid of combined) {
-          const key = vid._key || vid.id;
-          if (!state.seenKeys.has(key)) {
-            state.seenKeys.add(key);
-            freshToAppend.push(vid);
-          }
-        }
-
-        if (freshToAppend.length === 0) {
-          const extra = buildCatalogBatch(4);
-          for (const vid of extra) {
-            const key = `${vid._key || vid.id}_extra_${state.batchIndex}`;
-            if (!state.seenKeys.has(key)) {
-              state.seenKeys.add(key);
-              freshToAppend.push({ ...vid, _key: key });
+          const cacheKey = `${q.toLowerCase()}::${state.homePageToken || 'first'}`;
+          if (state.searchQuery && state.searchCache.has(cacheKey)) {
+            newItems = state.searchCache.get(cacheKey);
+            isLive = true;
+          } else {
+            const res = await fetchYouTubeVideos({
+              query: q,
+              isShorts: false,
+              pageToken: state.homePageToken,
+              maxResults: 16,
+            });
+            // Rotate to a new personalized query automatically when pages end
+            state.homePageToken = res.nextPageToken || null;
+            if (!res.nextPageToken && !state.searchQuery) {
+              state.homePageToken = null;
+            }
+            isLive = res.isLive;
+            newItems = res.items.filter((v) => !isShortVideo(v));
+            if (state.searchQuery && newItems.length > 0) {
+              state.searchCache.set(cacheKey, newItems);
             }
           }
+        } catch (_e) {
+          isLive = false;
         }
 
-        state.batchIndex += 1;
-        state.videos.push(...freshToAppend);
+        // Anti-repeat filtering & shuffle
+        if (!state.searchQuery) {
+          const seenSet = new Set(state.seenHomeIds);
+          const unseenFirst = shuffleArray(newItems.filter((v) => !seenSet.has(v.id)));
+          const seenBackup = shuffleArray(newItems.filter((v) => seenSet.has(v.id)));
+          newItems = [...unseenFirst, ...seenBackup];
+        }
 
-        if (isShortsMode()) {
-          appendShortsSlides(freshToAppend);
-        } else {
-          freshToAppend.forEach((video) => {
-            dom.videoGrid.appendChild(createVideoCard(video));
-          });
+        if (newItems.length === 0) {
+          newItems = pickAntiRepeatHomeFallback(isInitial ? 12 : 6);
+        }
+
+        const uniqueToRender = [];
+        for (const v of newItems) {
+          if (!state.homeRenderedIds.has(v.id)) {
+            state.homeRenderedIds.add(v.id);
+            uniqueToRender.push(v);
+          }
+        }
+
+        if (uniqueToRender.length > 0) {
+          state.homeVideos.push(...uniqueToRender);
+          markSeen('home', uniqueToRender.map((v) => v.id));
+          uniqueToRender.forEach((v) => dom.videoGrid.appendChild(createVideoCard(v)));
         }
 
         dom.skeletonGrid.classList.add('hidden');
-        if (dom.autoLoadIndicator) {
-          dom.autoLoadIndicator.classList.add('hidden');
-          dom.autoLoadIndicator.classList.remove('inline-flex');
-        }
-        state.isLoading = false;
+        dom.autoLoadIndicator.classList.add('hidden');
+        dom.autoLoadIndicator.classList.remove('inline-flex');
+        state.isLoadingHome = false;
 
-        updateHeaderStatus(liveSucceeded);
-
-        if (state.videos.length === 0) {
+        if (state.homeVideos.length === 0) {
+          dom.emptyStateTitle.textContent = 'No matching videos';
+          dom.emptyStateDesc.textContent = 'Try another search query or switch back to All.';
           dom.emptyState.classList.remove('hidden');
         }
+        updateStatusStrip(isLive);
       }
 
-      // --- TikTok-Style Vertical Shorts Feed ---
-      function getShortLikeCount(video) {
-        const base = Number(video.baseLikes) || 24500;
-        const liked = state.shortLikedIds.includes(video.id);
-        return base + (liked ? 1 : 0);
+      function resetHomeFeed() {
+        state.homeVideos = [];
+        state.homeRenderedIds.clear();
+        state.homePageToken = null;
+        dom.videoGrid.innerHTML = '';
+        dom.emptyState.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        loadHomeBatch(true);
       }
 
-      function toggleShortLike(video) {
-        if (!video || !video.id) return false;
-        const exists = state.shortLikedIds.includes(video.id);
-        if (exists) {
-          state.shortLikedIds = state.shortLikedIds.filter((id) => id !== video.id);
-        } else {
-          state.shortLikedIds = [video.id, ...state.shortLikedIds];
-          recordInterest('Shorts', 2);
+      function renderLocalTabView() {
+        dom.videoGrid.innerHTML = '';
+        dom.skeletonGrid.classList.add('hidden');
+        dom.autoLoadIndicator.classList.add('hidden');
+
+        let list = [];
+        if (state.activeBottomTab === 'Subscriptions') {
+          const allLocal = [...state.historyVideos, ...FALLBACK_HOME_VIDEOS].filter((v) => !isShortVideo(v));
+          const deduped = [];
+          const seen = new Set();
+          allLocal.forEach((v) => {
+            if (v && v.id && !seen.has(v.id)) {
+              seen.add(v.id);
+              deduped.push(v);
+            }
+          });
+          list = state.selectedChannel
+            ? deduped.filter((v) => v.channel === state.selectedChannel)
+            : deduped.filter((v) => state.subscriptions.includes(v.channel));
+        } else if (state.activeBottomTab === 'Library') {
+          if (state.libraryTab === 'history') list = state.historyVideos;
+          else if (state.libraryTab === 'liked') list = state.likedVideos;
+          else list = state.savedVideos;
         }
-        writeJSON(STORAGE_KEYS.SHORT_LIKES, state.shortLikedIds);
-        return !exists;
+
+        if (list.length === 0) {
+          dom.emptyStateTitle.textContent = state.activeBottomTab === 'Library' ? 'Nothing here yet' : 'No videos for selected channels';
+          dom.emptyStateDesc.textContent = state.activeBottomTab === 'Library'
+            ? 'Videos you watch, like, or save will appear here.'
+            : 'Subscribe to channels from any video player to see them here.';
+          dom.emptyState.classList.remove('hidden');
+        } else {
+          dom.emptyState.classList.add('hidden');
+          list.forEach((v) => dom.videoGrid.appendChild(createVideoCard(v)));
+        }
+
+        updateStatusStrip(false);
       }
 
-      function getShortComments(videoId) {
-        return Array.isArray(state.shortCommentsMap[videoId]) ? state.shortCommentsMap[videoId] : [];
+      // --- TikTok-Style 9:16 Vertical Auto-Play Shorts ---
+      function buildEmbedUrl(videoId, { muted = false, loop = false } = {}) {
+        const params = new URLSearchParams({
+          autoplay: '1',
+          rel: '0',
+          modestbranding: '1',
+          playsinline: '1',
+          enablejsapi: '1',
+        });
+        if (muted) params.set('mute', '1');
+        if (loop) {
+          params.set('loop', '1');
+          params.set('playlist', videoId);
+        }
+        // Only append origin on valid HTTP/HTTPS origins to avoid Error 153 in sandboxed/file previews
+        if (window.location.protocol.startsWith('http') && window.location.hostname !== '') {
+          params.set('origin', window.location.origin);
+        }
+        return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
       }
 
-      function addShortComment(videoId, text) {
-        const clean = (text || '').trim();
-        if (!videoId || !clean) return;
-        const list = getShortComments(videoId);
-        const updated = [{ author: 'You', text: clean }, ...list];
-        state.shortCommentsMap[videoId] = updated;
-        writeJSON(STORAGE_KEYS.SHORT_COMMENTS, state.shortCommentsMap);
+      function buildShortEmbedUrl(videoId, muted = false) {
+        return buildEmbedUrl(videoId, { muted, loop: true });
       }
 
-      function renderShortsComments(video) {
-        if (!video) return;
-        const list = getShortComments(video.id);
-        dom.shortsCommentDrawerTitle.textContent = `Comments • ${video.channel}`;
+      function pauseAllShortsIframes() {
+        const iframes = dom.shortsSnapContainer.querySelectorAll('iframe.short-active-iframe');
+        iframes.forEach((frame) => {
+          try {
+            frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
+          } catch (_e) {
+            // ignore
+          }
+          frame.remove();
+        });
+      }
+
+      function activateShortSlide(index) {
+        const slides = Array.from(dom.shortsSnapContainer.querySelectorAll('.shorts-snap-slide'));
+        if (!slides[index]) return;
+        state.activeShortIndex = index;
+
+        slides.forEach((slide, i) => {
+          const mediaHost = slide.querySelector('.short-media-host');
+          if (!mediaHost) return;
+          const existingFrame = mediaHost.querySelector('iframe.short-active-iframe');
+
+          if (i === index) {
+            if (!existingFrame) {
+              const vid = slide.getAttribute('data-video-id');
+              const iframe = document.createElement('iframe');
+              iframe.className = 'short-active-iframe absolute inset-0 w-full h-full z-10';
+              iframe.src = buildShortEmbedUrl(vid, state.shortsMuted);
+              iframe.title = 'Naviya YT Short';
+              iframe.frameBorder = '0';
+              iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+              iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+              iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+              iframe.allowFullscreen = true;
+              mediaHost.appendChild(iframe);
+            }
+          } else if (existingFrame) {
+            existingFrame.remove();
+          }
+        });
+
+        // Preload more unseen Shorts automatically when nearing the end
+        if (index >= state.shortsVideos.length - 3) {
+          loadShortsBatch(false);
+        }
+      }
+
+      function createShortSlideElement(video, index) {
+        const slide = document.createElement('div');
+        slide.className = 'shorts-snap-slide relative w-full h-full shrink-0 flex items-center justify-center bg-black px-0 sm:px-4 py-0 sm:py-2';
+        slide.setAttribute('data-short-index', String(index));
+        slide.setAttribute('data-video-id', video.id);
+
+        const isLiked = state.likedVideos.some((v) => v.id === video.id);
+        const isSubbed = state.subscriptions.includes(video.channel);
+        const baseLikes = Number(video.baseLikes) || 45200;
+        const likeCount = isLiked ? baseLikes + 1 : baseLikes;
+        const commentsCount = (state.shortCommentsMap[video.id] || []).length;
+
+        slide.innerHTML = `
+          <div class="shorts-portrait-frame relative bg-neutral-950 sm:rounded-2xl overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center">
+            <div class="short-media-host relative w-full h-full">
+              <img
+                src="${escapeHtml(getThumb(video.id))}"
+                alt="${escapeHtml(video.title)}"
+                onerror="this.onerror=null;this.src='${escapeHtml(getFallbackThumb(video.title))}';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Subtle Bottom Gradient Overlay -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/90 via-black/45 to-transparent z-20"></div>
+
+            <!-- Top-Left Mute / Unmute Toggle -->
+            <button
+              type="button"
+              data-short-mute
+              title="Toggle Mute"
+              class="absolute top-3 left-3 z-30 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center cursor-pointer"
+            >
+              ${state.shortsMuted
+                ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>'
+                : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>'}
+            </button>
+
+            <!-- Bottom-Left Creator & Title Info -->
+            <div class="absolute left-3 right-16 bottom-4 z-30 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-ytred flex items-center justify-center text-xs font-bold text-white shrink-0">
+                  ${escapeHtml((video.channel || 'N').charAt(0).toUpperCase())}
+                </div>
+                <span class="text-xs sm:text-sm font-semibold text-white truncate max-w-[140px]">@${escapeHtml(video.channel.replace(/\s+/g, ''))}</span>
+                <button
+                  type="button"
+                  data-short-sub
+                  class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${isSubbed ? 'bg-white/20 text-white' : 'bg-ytred hover:bg-ytredhover text-white'}"
+                >
+                  ${isSubbed ? 'Subscribed' : 'Subscribe'}
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-white/95 font-medium line-clamp-2 leading-snug drop-shadow">
+                ${escapeHtml(video.title)}
+              </p>
+            </div>
+
+            <!-- Right-Side Action Rail -->
+            <div class="absolute right-2.5 bottom-5 z-30 flex flex-col items-center gap-4">
+              <button type="button" data-short-like class="flex flex-col items-center gap-1 cursor-pointer group">
+                <span class="w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md transition ${isLiked ? 'bg-ytred text-white' : 'bg-black/55 text-white group-hover:bg-white/20'}">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </span>
+                <span class="short-like-count text-[11px] font-semibold text-white drop-shadow">${formatCompactCount(likeCount)}</span>
+              </button>
+
+              <button type="button" data-short-comment class="flex flex-col items-center gap-1 cursor-pointer group">
+                <span class="w-11 h-11 rounded-full bg-black/55 group-hover:bg-white/20 backdrop-blur-md text-white flex items-center justify-center transition">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                  </svg>
+                </span>
+                <span class="short-comment-count text-[11px] font-semibold text-white drop-shadow">${commentsCount}</span>
+              </button>
+
+              <button type="button" data-short-share class="flex flex-col items-center gap-1 cursor-pointer group">
+                <span class="w-11 h-11 rounded-full bg-black/55 group-hover:bg-white/20 backdrop-blur-md text-white flex items-center justify-center transition">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                  </svg>
+                </span>
+                <span class="text-[11px] font-semibold text-white drop-shadow">Share</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Bind slide controls
+        const muteBtn = slide.querySelector('[data-short-mute]');
+        muteBtn.addEventListener('click', () => {
+          state.shortsMuted = !state.shortsMuted;
+          const activeFrame = slide.querySelector('iframe.short-active-iframe');
+          if (activeFrame) activeFrame.src = buildShortEmbedUrl(video.id, state.shortsMuted);
+          muteBtn.innerHTML = state.shortsMuted
+            ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>'
+            : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>';
+          showToast(state.shortsMuted ? 'Shorts muted' : 'Shorts sound unmuted');
+        });
+
+        const likeBtn = slide.querySelector('[data-short-like]');
+        const likeIconWrap = likeBtn.querySelector('span:first-child');
+        const likeCountEl = slide.querySelector('.short-like-count');
+        likeBtn.addEventListener('click', () => {
+          const likedNow = toggleLiked(video);
+          likeIconWrap.className = `w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md transition ${likedNow ? 'bg-ytred text-white' : 'bg-black/55 text-white group-hover:bg-white/20'}`;
+          likeCountEl.textContent = formatCompactCount(likedNow ? baseLikes + 1 : baseLikes);
+          showToast(likedNow ? 'Added to Liked Videos' : 'Removed from Liked Videos');
+        });
+
+        const subBtn = slide.querySelector('[data-short-sub]');
+        subBtn.addEventListener('click', () => {
+          const subNow = toggleSubscription(video.channel);
+          subBtn.textContent = subNow ? 'Subscribed' : 'Subscribe';
+          subBtn.className = `px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${subNow ? 'bg-white/20 text-white' : 'bg-ytred hover:bg-ytredhover text-white'}`;
+          showToast(subNow ? `Subscribed to ${video.channel}` : `Unsubscribed from ${video.channel}`);
+        });
+
+        slide.querySelector('[data-short-comment]').addEventListener('click', () => openShortsComments(video.id));
+        slide.querySelector('[data-short-share]').addEventListener('click', () => {
+          const link = `https://www.youtube.com/shorts/${video.id}`;
+          copyToClipboard(link);
+          showToast('Short link copied to clipboard!');
+        });
+
+        return slide;
+      }
+
+      function setupShortsObserver() {
+        if (state.shortsSlideObserver) state.shortsSlideObserver.disconnect();
+        if (!('IntersectionObserver' in window)) return;
+
+        state.shortsSlideObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+                const idx = parseInt(entry.target.getAttribute('data-short-index'), 10);
+                if (!Number.isNaN(idx)) activateShortSlide(idx);
+              }
+            });
+          },
+          { root: dom.shortsSnapContainer, threshold: 0.65 }
+        );
+
+        dom.shortsSnapContainer.querySelectorAll('.shorts-snap-slide').forEach((s) => state.shortsSlideObserver.observe(s));
+      }
+
+      async function loadShortsBatch(isInitial = false) {
+        if (state.isLoadingShorts) return;
+        state.isLoadingShorts = true;
+
+        let newItems = [];
+        try {
+          const q = buildEndlessQuery(true);
+          const res = await fetchYouTubeVideos({
+            query: q,
+            isShorts: true,
+            pageToken: state.shortsPageToken,
+            maxResults: 12,
+          });
+          // Rotate to a new personalized Shorts query when a page stream finishes
+          state.shortsPageToken = res.nextPageToken || null;
+          newItems = res.items;
+        } catch (_e) {
+          // Use fallback Shorts
+        }
+
+        const seenSet = new Set(state.seenShortsIds);
+        const unseenFirst = shuffleArray(newItems.filter((v) => !seenSet.has(v.id)));
+        const fallbackPool = shuffleArray(FALLBACK_SHORTS_VIDEOS);
+        const combined = [...unseenFirst, ...fallbackPool.filter((v) => !state.shortsRenderedIds.has(v.id))];
+
+        const appended = [];
+        for (const v of combined) {
+          if (!state.shortsRenderedIds.has(v.id)) {
+            state.shortsRenderedIds.add(v.id);
+            appended.push(v);
+          }
+          if (appended.length >= (isInitial ? 6 : 4)) break;
+        }
+
+        if (appended.length > 0) {
+          const startIdx = state.shortsVideos.length;
+          state.shortsVideos.push(...appended);
+          markSeen('shorts', appended.map((v) => v.id));
+
+          appended.forEach((v, offset) => {
+            const slide = createShortSlideElement(v, startIdx + offset);
+            dom.shortsSnapContainer.appendChild(slide);
+          });
+
+          setupShortsObserver();
+          if (isInitial) {
+            activateShortSlide(0);
+          }
+        }
+
+        state.isLoadingShorts = false;
+      }
+
+      function scrollToShort(index) {
+        const slides = dom.shortsSnapContainer.querySelectorAll('.shorts-snap-slide');
+        const clamped = Math.max(0, Math.min(index, slides.length - 1));
+        if (slides[clamped]) {
+          slides[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      // --- Shorts Comments Drawer ---
+      function renderShortsComments(videoId) {
+        const list = state.shortCommentsMap[videoId] || [];
         dom.shortsCommentDrawerCount.textContent = String(list.length);
         dom.shortsCommentsList.innerHTML = '';
 
         if (!list.length) {
-          dom.shortsCommentsList.innerHTML = `<p class="text-neutral-400 text-center py-6">No comments yet. Be the first to comment!</p>`;
+          dom.shortsCommentsList.innerHTML = '<p class="text-neutral-400 text-center py-6">No comments yet. Be the first to comment!</p>';
           return;
         }
 
         list.forEach((c) => {
-          const item = document.createElement('div');
-          item.className = 'p-2.5 rounded-xl bg-ytcard border border-ytborder/60';
-          item.innerHTML = `
-            <div class="text-xs font-semibold text-neutral-200">${escapeHtml(c.author || 'Viewer')}</div>
-            <div class="text-xs sm:text-sm text-neutral-300 mt-0.5 break-words">${escapeHtml(c.text)}</div>
+          const row = document.createElement('div');
+          row.className = 'flex items-start gap-2.5';
+          row.innerHTML = `
+            <div class="w-7 h-7 rounded-full bg-ytred/80 flex items-center justify-center text-xs font-bold text-white shrink-0">
+              ${escapeHtml((c.author || 'U').charAt(0).toUpperCase())}
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-neutral-300">@${escapeHtml(c.author || 'Viewer')}</div>
+              <p class="text-xs sm:text-sm text-white mt-0.5 leading-snug">${escapeHtml(c.text)}</p>
+            </div>
           `;
-          dom.shortsCommentsList.appendChild(item);
+          dom.shortsCommentsList.appendChild(row);
         });
       }
 
-      function openShortsComments(video) {
-        if (!video) return;
-        state.activeCommentVideo = video;
-        renderShortsComments(video);
+      function openShortsComments(videoId) {
+        state.activeCommentVideoId = videoId;
+        renderShortsComments(videoId);
         dom.shortsCommentsDrawer.classList.remove('hidden');
-        dom.shortsCommentInput.focus();
       }
 
       function closeShortsComments() {
         dom.shortsCommentsDrawer.classList.add('hidden');
-        state.activeCommentVideo = null;
-      }
-
-      function syncActiveShortSlide(index) {
-        const slides = Array.from(dom.shortsSnapContainer.querySelectorAll('.shorts-snap-slide'));
-        if (!slides.length) return;
-        const clamped = Math.max(0, Math.min(slides.length - 1, index));
-        state.activeShortIndex = clamped;
-
-        slides.forEach((slide, idx) => {
-          const iframe = slide.querySelector('iframe[data-short-id]');
-          const shortId = iframe ? iframe.getAttribute('data-short-id') : '';
-          if (idx === clamped) {
-            const desiredSrc = `https://www.youtube.com/embed/${encodeURIComponent(shortId)}?autoplay=1&mute=0&loop=1&playlist=${encodeURIComponent(shortId)}&playsinline=1&rel=0&modestbranding=1`;
-            if (iframe && iframe.getAttribute('src') !== desiredSrc) {
-              iframe.setAttribute('src', desiredSrc);
-            }
-            const vidObj = state.videos[idx];
-            if (vidObj) recordWatched(vidObj);
-            if (state.activeCommentVideo && vidObj && state.activeCommentVideo.id !== vidObj.id) {
-              closeShortsComments();
-            }
-          } else if (iframe && iframe.getAttribute('src')) {
-            iframe.setAttribute('src', '');
-          }
-        });
-
-        // Preload more shorts automatically when reaching near the end
-        if (clamped >= slides.length - 2 && !state.isLoading) {
-          loadVideos(false);
-        }
-      }
-
-      function scrollToShortIndex(index) {
-        const slides = Array.from(dom.shortsSnapContainer.querySelectorAll('.shorts-snap-slide'));
-        if (!slides.length) return;
-        const clamped = Math.max(0, Math.min(slides.length - 1, index));
-        slides[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
-        syncActiveShortSlide(clamped);
-      }
-
-      function updateShortSlideActionUI(slideEl, video) {
-        if (!slideEl || !video) return;
-        const liked = state.shortLikedIds.includes(video.id);
-        const subbed = state.subscriptions.includes(video.channel);
-        const commentCount = getShortComments(video.id).length;
-
-        const likeBtn = slideEl.querySelector('[data-action="like-short"]');
-        const likeCountEl = slideEl.querySelector('[data-short-like-count]');
-        const commentCountEl = slideEl.querySelector('[data-short-comment-count]');
-        const subBtn = slideEl.querySelector('[data-action="sub-short"]');
-
-        if (likeBtn) {
-          likeBtn.classList.toggle('text-ytred', liked);
-          likeBtn.classList.toggle('text-white', !liked);
-        }
-        if (likeCountEl) {
-          likeCountEl.textContent = formatCompactCount(getShortLikeCount(video));
-        }
-        if (commentCountEl) {
-          commentCountEl.textContent = formatCompactCount(commentCount);
-        }
-        if (subBtn) {
-          subBtn.textContent = subbed ? 'Subscribed' : 'Subscribe';
-          subBtn.className = subbed
-            ? 'px-3 py-1 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur-md border border-white/25 transition cursor-pointer'
-            : 'px-3 py-1 rounded-full bg-ytred hover:bg-ytredhover text-white text-xs font-semibold shadow-md transition cursor-pointer';
-        }
-      }
-
-      function appendShortsSlides(videosToAdd) {
-        const startIdx = dom.shortsSnapContainer.querySelectorAll('.shorts-snap-slide').length;
-
-        videosToAdd.forEach((video, offset) => {
-          const slideIndex = startIdx + offset;
-          const slide = document.createElement('div');
-          slide.className = 'shorts-snap-slide relative w-full h-full flex items-center justify-center shrink-0 px-2 sm:px-4 py-1.5 sm:py-2.5';
-          slide.setAttribute('data-short-index', String(slideIndex));
-
-          const liked = state.shortLikedIds.includes(video.id);
-          const subbed = state.subscriptions.includes(video.channel);
-          const commentCount = getShortComments(video.id).length;
-          const soundLabel = video.soundTitle || `Original Sound • ${video.channel}`;
-
-          slide.innerHTML = `
-            <div class="shorts-portrait-frame relative bg-neutral-950 rounded-2xl overflow-hidden border border-white/15 shadow-2xl flex items-center justify-center">
-              <iframe
-                data-short-id="${escapeHtml(video.id)}"
-                src=""
-                title="${escapeHtml(video.title)}"
-                class="w-full h-full object-cover"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
-
-              <!-- Bottom Gradient Overlay with Title, Channel, Subscribe & Sound -->
-              <div class="pointer-events-none absolute inset-x-0 bottom-0 pt-24 pb-4 px-4 pr-16 bg-gradient-to-t from-black/90 via-black/45 to-transparent flex flex-col justify-end">
-                <div class="flex items-center gap-2 mb-2 pointer-events-auto">
-                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-ytred to-amber-500 flex items-center justify-center text-xs font-bold text-white shrink-0">
-                    ${escapeHtml((video.channel || 'N').charAt(0).toUpperCase())}
-                  </div>
-                  <span class="text-sm font-bold text-white truncate max-w-[150px]">
-                    ${escapeHtml(video.channel)}
-                  </span>
-                  <button
-                    data-action="sub-short"
-                    type="button"
-                    class="${subbed
-                      ? 'px-3 py-1 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur-md border border-white/25 transition cursor-pointer'
-                      : 'px-3 py-1 rounded-full bg-ytred hover:bg-ytredhover text-white text-xs font-semibold shadow-md transition cursor-pointer'}"
-                  >
-                    ${subbed ? 'Subscribed' : 'Subscribe'}
-                  </button>
-                </div>
-
-                <h3 class="text-sm font-semibold text-white line-clamp-2 leading-snug mb-1.5">
-                  ${escapeHtml(video.title)}
-                </h3>
-
-                <div class="flex items-center gap-1.5 text-xs text-neutral-300 truncate">
-                  <svg class="w-3.5 h-3.5 text-ytred shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
-                  </svg>
-                  <span class="truncate">${escapeHtml(soundLabel)}</span>
-                </div>
-              </div>
-
-              <!-- Right-Side TikTok Action Rail -->
-              <div class="absolute right-2.5 bottom-6 z-20 flex flex-col items-center gap-4">
-                <button
-                  data-action="like-short"
-                  type="button"
-                  aria-label="Like Short"
-                  class="flex flex-col items-center gap-1 ${liked ? 'text-ytred' : 'text-white'} hover:scale-105 transition cursor-pointer"
-                >
-                  <span class="w-11 h-11 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-lg">
-                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                    </svg>
-                  </span>
-                  <span data-short-like-count class="text-[11px] font-semibold drop-shadow">
-                    ${escapeHtml(formatCompactCount(getShortLikeCount(video)))}
-                  </span>
-                </button>
-
-                <button
-                  data-action="comment-short"
-                  type="button"
-                  aria-label="Comments"
-                  class="flex flex-col items-center gap-1 text-white hover:scale-105 transition cursor-pointer"
-                >
-                  <span class="w-11 h-11 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-lg">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
-                    </svg>
-                  </span>
-                  <span data-short-comment-count class="text-[11px] font-semibold drop-shadow">
-                    ${escapeHtml(formatCompactCount(commentCount))}
-                  </span>
-                </button>
-
-                <button
-                  data-action="share-short"
-                  type="button"
-                  aria-label="Share Short"
-                  class="flex flex-col items-center gap-1 text-white hover:scale-105 transition cursor-pointer"
-                >
-                  <span class="w-11 h-11 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center shadow-lg">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                    </svg>
-                  </span>
-                  <span class="text-[11px] font-semibold drop-shadow">Share</span>
-                </button>
-              </div>
-            </div>
-          `;
-
-          const likeBtn = slide.querySelector('[data-action="like-short"]');
-          const commentBtn = slide.querySelector('[data-action="comment-short"]');
-          const shareBtn = slide.querySelector('[data-action="share-short"]');
-          const subBtn = slide.querySelector('[data-action="sub-short"]');
-
-          if (likeBtn) {
-            likeBtn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              const isLiked = toggleShortLike(video);
-              updateShortSlideActionUI(slide, video);
-              showToast(isLiked ? 'Liked Short!' : 'Removed Short like');
-            });
-          }
-
-          if (commentBtn) {
-            commentBtn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              openShortsComments(video);
-            });
-          }
-
-          if (shareBtn) {
-            shareBtn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              const shareUrl = `https://www.youtube.com/shorts/${encodeURIComponent(video.id)}`;
-              try {
-                const tempInput = document.createElement('input');
-                tempInput.value = shareUrl;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                showToast('Short link copied to clipboard!');
-              } catch (_err) {
-                showToast(shareUrl);
-              }
-            });
-          }
-
-          if (subBtn) {
-            subBtn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              const nowSub = toggleSubscription(video.channel);
-              updateShortSlideActionUI(slide, video);
-              showToast(nowSub ? `Subscribed to ${video.channel}` : `Unsubscribed from ${video.channel}`);
-            });
-          }
-
-          dom.shortsSnapContainer.appendChild(slide);
-        });
-
-        setupShortsSnapObserver();
-        syncActiveShortSlide(state.activeShortIndex);
-      }
-
-      // --- Boot ---
-      function init() {
-        loadUserState();
-        syncBottomNavUI();
-        renderSubscriptionsStrip();
-        renderCategoryTabs();
-        initVoiceSearch();
-        bindEvents();
-        setupInfiniteScroll();
-        loadVideos(true);
-        window.addEventListener('resize', () => {
-          const activeBtn = dom.bottomNavButtons.find(
-            (btn) => btn.getAttribute('data-bottom-tab') === state.activeBottomTab && !state.searchQuery
-          );
-          positionLiquidGlassIndicator(activeBtn || null);
-        });
-      }
-
-      function resetFeed() {
-        state.videos = [];
-        state.seenKeys.clear();
-        state.nextPageToken = null;
-        state.batchIndex = 0;
-        state.activeShortIndex = 0;
-        dom.videoGrid.innerHTML = '';
-        dom.shortsSnapContainer.innerHTML = '';
-        loadVideos(true);
-      }
-
-      function onScrollCheck() {
-        if (state.isLoading || state.videos.length === 0) return;
-        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 460;
-        if (nearBottom) {
-          loadVideos(false);
-        }
-      }
-
-      function setupInfiniteScroll() {
-        if (state.observer) {
-          state.observer.disconnect();
-        }
-        if ('IntersectionObserver' in window && dom.scrollSentinel) {
-          state.observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting && !state.isLoading && state.videos.length > 0) {
-                  loadVideos(false);
-                }
-              });
-            },
-            { rootMargin: '420px 0px' }
-          );
-          state.observer.observe(dom.scrollSentinel);
-        }
-        window.addEventListener('scroll', onScrollCheck, { passive: true });
+        state.activeCommentVideoId = null;
       }
 
       // --- Video Player Modal ---
-      function updatePlayerActionButtons(video) {
-        if (!video) return;
-        const isSaved = state.savedIds.includes(video.id);
-        const isSub = state.subscriptions.includes(video.channel);
+      function syncPlayerButtons(video) {
+        const isSubbed = state.subscriptions.includes(video.channel);
+        const isLiked = state.likedVideos.some((v) => v.id === video.id);
+        const isSaved = state.savedVideos.some((v) => v.id === video.id);
+
+        dom.subscribeBtnLabel.textContent = isSubbed ? 'Subscribed' : 'Subscribe';
+        dom.subscribeChannelBtn.className = isSubbed
+          ? 'px-4 py-2 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-white transition cursor-pointer'
+          : 'px-4 py-2 rounded-full bg-ytred hover:bg-ytredhover text-xs sm:text-sm font-semibold text-white transition cursor-pointer';
+
+        dom.likeBtnLabel.textContent = isLiked ? 'Liked' : 'Like';
         dom.saveBtnLabel.textContent = isSaved ? 'Saved' : 'Save';
-        dom.likeBtnLabel.textContent = `Prefer ${video.category || 'Topic'}`;
-        dom.subscribeBtnLabel.textContent = isSub ? 'Subscribed' : 'Subscribe';
-        dom.subscribeChannelBtn.className = isSub
-          ? 'flex items-center gap-1.5 px-4 py-2 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs sm:text-sm font-semibold text-neutral-100 border border-ytborder transition cursor-pointer'
-          : 'flex items-center gap-1.5 px-4 py-2 rounded-full bg-ytred hover:bg-ytredhover text-xs sm:text-sm font-semibold text-white transition cursor-pointer';
-      }
-
-      function renderRelatedVideos(currentVideo) {
-        dom.upNextList.innerHTML = '';
-        const pool = state.videos.filter((v) => v.id !== currentVideo.id);
-        const list = (pool.length > 0 ? pool : CURATED_CATALOG.filter((v) => v.id !== currentVideo.id)).slice(0, 8);
-
-        list.forEach((vid) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'w-full flex gap-2.5 text-left p-2 rounded-xl hover:bg-ythybrid transition cursor-pointer group';
-          btn.innerHTML = `
-            <div class="relative w-32 aspect-video rounded-lg overflow-hidden bg-ytsurface shrink-0 border border-ytborder/40">
-              <img
-                src="${escapeHtml(getThumb(vid.id))}"
-                alt="${escapeHtml(vid.title)}"
-                onerror="this.onerror=null;this.src='${escapeHtml(getFallbackThumb(vid.title))}';"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-              />
-              <span class="absolute bottom-1 right-1 px-1 py-0.2 rounded bg-black/85 text-[10px] font-medium text-white">
-                ${escapeHtml(vid.durationText)}
-              </span>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">${escapeHtml(vid.title)}</div>
-              <div class="text-xs text-neutral-400 mt-1 truncate">${escapeHtml(vid.channel)}</div>
-              <div class="text-[11px] text-neutral-500 mt-0.5 truncate">${escapeHtml(vid.viewsText)}</div>
-            </div>
-          `;
-          btn.addEventListener('click', () => openPlayer(vid));
-          dom.upNextList.appendChild(btn);
-        });
       }
 
       function openPlayer(video) {
-        if (!video || !video.id) return;
-        state.currentVideo = video;
-        recordWatched(video);
+        state.currentPlayerVideo = video;
+        addToHistory(video);
 
+        dom.ytIframe.src = buildEmbedUrl(video.id, { muted: false, loop: false });
         dom.playerTitle.textContent = video.title;
         dom.playerChannel.textContent = video.channel;
-        dom.playerChannelAvatar.textContent = (video.channel || 'N').trim().charAt(0).toUpperCase();
+        dom.playerChannelAvatar.textContent = (video.channel || 'N').charAt(0).toUpperCase();
         dom.playerMeta.textContent = `${video.viewsText} • ${video.publishedText}`;
-        dom.playerCategoryTag.textContent = video.category || 'Home';
-        dom.playerDescription.textContent = video.description || '';
-        dom.watchOnYtBtn.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video.id)}`;
-        dom.ytIframe.src = `https://www.youtube.com/embed/${encodeURIComponent(video.id)}?autoplay=1&rel=0&modestbranding=1`;
+        dom.playerCategoryTag.textContent = video.category || 'Video';
+        dom.playerDescription.textContent = video.description || 'Enjoy watching on Naviya YT.';
+        syncPlayerButtons(video);
 
-        updatePlayerActionButtons(video);
-        renderRelatedVideos(video);
+        // Related videos list
+        dom.upNextList.innerHTML = '';
+        const related = shuffleArray([...state.homeVideos, ...FALLBACK_HOME_VIDEOS])
+          .filter((v) => v.id !== video.id && !isShortVideo(v))
+          .slice(0, 8);
+
+        related.forEach((rel) => {
+          const item = document.createElement('div');
+          item.className = 'flex gap-2.5 cursor-pointer group rounded-xl p-1.5 hover:bg-ytcard transition';
+          item.innerHTML = `
+            <div class="relative w-32 aspect-video rounded-lg overflow-hidden bg-ythybrid shrink-0">
+              <img src="${escapeHtml(getThumb(rel.id))}" alt="${escapeHtml(rel.title)}" onerror="this.onerror=null;this.src='${escapeHtml(getFallbackThumb(rel.title))}';" class="w-full h-full object-cover" />
+              <span class="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-[10px] font-semibold text-white">${escapeHtml(rel.durationText)}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h4 class="text-xs font-semibold text-white line-clamp-2 group-hover:text-neutral-200">${escapeHtml(rel.title)}</h4>
+              <p class="text-[11px] text-neutral-400 mt-1 truncate">${escapeHtml(rel.channel)}</p>
+              <p class="text-[11px] text-neutral-400 truncate">${escapeHtml(rel.viewsText)}</p>
+            </div>
+          `;
+          item.addEventListener('click', () => openPlayer(rel));
+          dom.upNextList.appendChild(item);
+        });
 
         dom.playerModal.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
@@ -2248,26 +1932,81 @@
 
       function closePlayer() {
         dom.playerModal.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
         dom.ytIframe.src = '';
-        state.currentVideo = null;
+        document.body.classList.remove('overflow-hidden');
+        state.currentPlayerVideo = null;
       }
 
-      // --- For You / Interest Modal ---
-      function openInterestModal() {
-        dom.statWatchedCount.textContent = String(state.watchedIds.length);
-        dom.statSavedCount.textContent = String(state.savedIds.length);
-        dom.statTopInterest.textContent = getTopInterest();
+      // --- Voice Search (Web Speech API) ---
+      function initVoiceSearch() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          dom.voiceSearchBtn.addEventListener('click', () => {
+            showToast('Voice search is not supported in this browser.');
+          });
+          return;
+        }
 
+        const recognition = new SpeechRecognition();
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        recognition.lang = navigator.language && navigator.language.startsWith('si') ? 'si-LK' : 'en-US';
+        state.recognition = recognition;
+
+        recognition.onstart = () => {
+          state.isListening = true;
+          dom.voiceSearchBtn.classList.add('mic-listening');
+          showToast('Listening... speak your search.');
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          dom.searchInput.value = transcript;
+          dom.clearSearchBtn.classList.remove('hidden');
+          state.searchQuery = transcript.trim();
+          state.activeBottomTab = 'Home';
+          syncNavigationUI();
+          resetHomeFeed();
+          showToast(`Searching: "${transcript}"`);
+        };
+
+        recognition.onerror = () => {
+          showToast('Voice search could not capture audio.');
+        };
+
+        recognition.onend = () => {
+          state.isListening = false;
+          dom.voiceSearchBtn.classList.remove('mic-listening');
+        };
+
+        dom.voiceSearchBtn.addEventListener('click', () => {
+          if (state.isListening) {
+            recognition.stop();
+          } else {
+            try {
+              recognition.start();
+            } catch (_e) {
+              showToast('Could not start voice search.');
+            }
+          }
+        });
+      }
+
+      // --- Interest Preferences Modal ---
+      function openInterestModal() {
+        dom.statWatchedCount.textContent = String(state.historyVideos.length);
+        dom.statSavedCount.textContent = String(state.savedVideos.length);
+        dom.statTopInterest.textContent = getTopInterest();
         dom.interestBreakdown.innerHTML = '';
+
         const entries = Object.entries(state.interests).sort((a, b) => b[1] - a[1]);
         if (!entries.length) {
-          dom.interestBreakdown.innerHTML = `<span class="text-xs text-neutral-400">Watch or like videos to personalize your Home feed.</span>`;
+          dom.interestBreakdown.innerHTML = '<span class="text-xs text-neutral-400">Watch or like videos to build your personalized profile.</span>';
         } else {
-          entries.forEach(([topic, score]) => {
+          entries.forEach(([cat, score]) => {
             const chip = document.createElement('span');
-            chip.className = 'px-3 py-1 rounded-full bg-ythybrid border border-ytborder text-xs text-neutral-200';
-            chip.textContent = `${topic}: ${score}`;
+            chip.className = 'px-2.5 py-1 rounded-full bg-ytcard border border-ytborder text-xs text-neutral-200';
+            chip.textContent = `${cat}: ${score} pts`;
             dom.interestBreakdown.appendChild(chip);
           });
         }
@@ -2275,271 +2014,239 @@
         dom.interestModal.classList.remove('hidden');
       }
 
-      function closeInterestModal() {
-        dom.interestModal.classList.add('hidden');
-      }
-
-      // --- Voice Search (Web Speech API) ---
-      function setMicListeningUI(listening) {
-        state.isListening = listening;
-        dom.voiceSearchBtn.classList.toggle('mic-listening', listening);
-        dom.voiceSearchBtn.setAttribute('aria-pressed', String(listening));
-        dom.voiceSearchBtn.title = listening
-          ? 'Listening... Tap to stop / සවන් දෙමින් පවතී...'
-          : 'Voice Search / හඬින් සොයන්න';
-      }
-
-      function initVoiceSearch() {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) {
-          dom.voiceSearchBtn.addEventListener('click', () => {
-            showToast('Voice search is not supported in this browser. Please type to search.');
-          });
-          return;
+      // --- Infinite Scroll Setup ---
+      function setupInfiniteScroll() {
+        if ('IntersectionObserver' in window) {
+          state.homeObserver = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting) && (state.activeBottomTab === 'Home' || state.searchQuery)) {
+                loadHomeBatch(false);
+              }
+            },
+            { rootMargin: '320px' }
+          );
+          state.homeObserver.observe(dom.scrollSentinel);
         }
 
-        const recognition = new SpeechRecognition();
-        recognition.continuous = false;
-        recognition.interimResults = true;
-        recognition.maxAlternatives = 1;
-        const langAttr = (document.documentElement.lang || '').toLowerCase();
-        recognition.lang = langAttr.startsWith('si') ? 'si-LK' : 'en-US';
-
-        recognition.onstart = () => {
-          setMicListeningUI(true);
-          showToast(`Listening (${recognition.lang})... Speak now`);
-        };
-
-        recognition.onresult = (event) => {
-          let transcript = '';
-          for (let i = event.resultIndex; i < event.results.length; i += 1) {
-            transcript += event.results[i][0].transcript;
-          }
-          const cleanText = transcript.trim();
-          if (cleanText) {
-            dom.searchInput.value = cleanText;
-            dom.clearSearchBtn.classList.remove('hidden');
-            state.searchQuery = cleanText;
-            resetFeed();
-          }
-        };
-
-        recognition.onerror = (event) => {
-          setMicListeningUI(false);
-          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-            showToast('Microphone permission blocked. Allow mic access or type in search.');
-          } else if (event.error === 'no-speech') {
-            showToast('No speech detected. Tap the mic and try again.');
-          } else {
-            showToast('Voice search unavailable right now. Please type to search.');
-          }
-        };
-
-        recognition.onend = () => {
-          setMicListeningUI(false);
-          const finalQuery = dom.searchInput.value.trim();
-          if (finalQuery) {
-            state.searchQuery = finalQuery;
-            recordSearch(finalQuery);
-            syncBottomNavUI();
-            renderCategoryTabs();
-            resetFeed();
-          }
-        };
-
-        state.recognition = recognition;
-
-        dom.voiceSearchBtn.addEventListener('click', () => {
-          try {
-            if (state.isListening) {
-              recognition.stop();
-            } else {
-              recognition.start();
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (state.activeBottomTab !== 'Home' && !state.searchQuery) return;
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
+              loadHomeBatch(false);
             }
-          } catch (_err) {
-            setMicListeningUI(false);
-            showToast('Could not start microphone. Please check browser mic permissions.');
-          }
-        });
+          },
+          { passive: true }
+        );
       }
 
-      // --- Event Bindings ---
+      // --- Bottom Tab Selection ---
+      function selectBottomTab(tabName) {
+        state.searchQuery = '';
+        dom.searchInput.value = '';
+        dom.clearSearchBtn.classList.add('hidden');
+        state.activeBottomTab = tabName;
+        state.selectedChannel = '';
+
+        syncNavigationUI();
+        renderCategoryChips();
+
+        if (tabName === 'Shorts') {
+          if (state.shortsVideos.length === 0) {
+            loadShortsBatch(true);
+          } else {
+            activateShortSlide(state.activeShortIndex);
+          }
+        } else if (tabName === 'Home') {
+          if (state.homeVideos.length === 0) {
+            loadHomeBatch(true);
+          } else {
+            dom.videoGrid.innerHTML = '';
+            dom.emptyState.classList.add('hidden');
+            state.homeVideos.forEach((v) => dom.videoGrid.appendChild(createVideoCard(v)));
+            updateStatusStrip(!state.apiQuotaExceeded);
+          }
+        } else if (tabName === 'Subscriptions') {
+          renderSubscriptionsStrip();
+          renderLocalTabView();
+        } else if (tabName === 'Library') {
+          renderLocalTabView();
+        }
+      }
+
+      // --- Event Listeners ---
       function bindEvents() {
         dom.homeLogoBtn.addEventListener('click', () => {
-          state.searchQuery = '';
-          dom.searchInput.value = '';
-          dom.clearSearchBtn.classList.add('hidden');
-          state.activeTab = 'Home';
-          state.activeBottomTab = 'Home';
-          state.selectedChannel = '';
-          state.visitSeed += 1;
-          writeJSON(STORAGE_KEYS.VISIT_SEED, state.visitSeed);
-          syncBottomNavUI();
-          renderCategoryTabs();
-          resetFeed();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          state.activeCategory = 'All';
+          selectBottomTab('Home');
         });
 
         dom.bottomNavButtons.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetTab = btn.getAttribute('data-bottom-tab');
-            if (targetTab) {
-              selectBottomTab(targetTab);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          });
+          btn.addEventListener('click', () => selectBottomTab(btn.getAttribute('data-bottom-tab')));
         });
 
-        dom.clearSubFilterBtn.addEventListener('click', () => {
-          state.selectedChannel = '';
-          renderSubscriptionsStrip();
-          resetFeed();
+        window.addEventListener('resize', () => {
+          const activeBtn = dom.bottomNavButtons.find((b) => b.getAttribute('data-bottom-tab') === state.activeBottomTab);
+          positionGlassPill(activeBtn);
         });
 
-        dom.shortsPrevBtn.addEventListener('click', () => {
-          scrollToShortIndex(state.activeShortIndex - 1);
-        });
-
-        dom.shortsNextBtn.addEventListener('click', () => {
-          scrollToShortIndex(state.activeShortIndex + 1);
-        });
-
-        dom.closeShortsCommentsBtn.addEventListener('click', closeShortsComments);
-
-        dom.shortsCommentForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const targetVideo = state.activeCommentVideo || state.videos[state.activeShortIndex];
-          const text = dom.shortsCommentInput.value.trim();
-          if (!targetVideo || !text) return;
-          addShortComment(targetVideo.id, text);
-          dom.shortsCommentInput.value = '';
-          renderShortsComments(targetVideo);
-          const slide = dom.shortsSnapContainer.querySelectorAll('.shorts-snap-slide')[state.activeShortIndex];
-          updateShortSlideActionUI(slide, targetVideo);
-          showToast('Comment posted!');
-        });
-
-        dom.libFilterSavedBtn.addEventListener('click', () => {
-          state.libraryMode = 'media';
-          dom.libFilterSavedBtn.className = 'px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-semibold transition cursor-pointer';
-          dom.libFilterSubsBtn.className = 'px-3.5 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs font-medium text-neutral-200 transition cursor-pointer';
-          resetFeed();
-        });
-
-        dom.libFilterSubsBtn.addEventListener('click', () => {
-          state.libraryMode = 'channels';
-          dom.libFilterSubsBtn.className = 'px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-semibold transition cursor-pointer';
-          dom.libFilterSavedBtn.className = 'px-3.5 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-xs font-medium text-neutral-200 transition cursor-pointer';
-          resetFeed();
-        });
-
+        // Fast Debounced Search
         dom.searchForm.addEventListener('submit', (e) => {
           e.preventDefault();
+          clearTimeout(state.debounceTimer);
           const term = dom.searchInput.value.trim();
           state.searchQuery = term;
+          if (term) recordSearchTerm(term);
           dom.clearSearchBtn.classList.toggle('hidden', !term);
-          if (term) recordSearch(term);
-          syncBottomNavUI();
-          renderCategoryTabs();
-          resetFeed();
+          if (term) state.activeBottomTab = 'Home';
+          syncNavigationUI();
+          renderCategoryChips();
+          resetHomeFeed();
         });
 
         dom.searchInput.addEventListener('input', () => {
           const val = dom.searchInput.value.trim();
           dom.clearSearchBtn.classList.toggle('hidden', !val);
           state.searchQuery = val;
-          syncBottomNavUI();
-          resetFeed();
+          clearTimeout(state.debounceTimer);
+          state.debounceTimer = setTimeout(() => {
+            if (val) {
+              recordSearchTerm(val);
+              state.activeBottomTab = 'Home';
+            }
+            syncNavigationUI();
+            resetHomeFeed();
+          }, 260);
         });
 
         dom.clearSearchBtn.addEventListener('click', () => {
           dom.searchInput.value = '';
           dom.clearSearchBtn.classList.add('hidden');
           state.searchQuery = '';
-          syncBottomNavUI();
-          renderCategoryTabs();
-          resetFeed();
+          syncNavigationUI();
+          renderCategoryChips();
+          resetHomeFeed();
+        });
+
+        dom.clearSubFilterBtn.addEventListener('click', () => {
+          state.selectedChannel = '';
+          renderSubscriptionsStrip();
+          renderLocalTabView();
+        });
+
+        dom.libTabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.libraryTab = btn.getAttribute('data-lib-tab');
+            dom.libTabButtons.forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'lib-tab-btn px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-semibold transition cursor-pointer'
+                : 'lib-tab-btn px-3.5 py-1.5 rounded-full bg-ythybrid hover:bg-neutral-700 text-neutral-200 text-xs font-medium transition cursor-pointer';
+            });
+            renderLocalTabView();
+          });
+        });
+
+        dom.clearLibraryHistoryBtn.addEventListener('click', () => {
+          state.historyVideos = [];
+          writeJSON(STORAGE_KEYS.HISTORY, []);
+          renderLocalTabView();
+          showToast('Watch history cleared.');
         });
 
         dom.resetFeedBtn.addEventListener('click', () => {
-          dom.searchInput.value = '';
-          dom.clearSearchBtn.classList.add('hidden');
-          state.searchQuery = '';
-          state.activeTab = 'Home';
-          state.activeBottomTab = 'Home';
-          state.selectedChannel = '';
-          syncBottomNavUI();
-          renderCategoryTabs();
-          resetFeed();
+          state.activeCategory = 'All';
+          selectBottomTab('Home');
         });
 
+        // Shorts Desktop Controls & Comments
+        dom.shortsPrevBtn.addEventListener('click', () => scrollToShort(state.activeShortIndex - 1));
+        dom.shortsNextBtn.addEventListener('click', () => scrollToShort(state.activeShortIndex + 1));
+        dom.closeShortsCommentsBtn.addEventListener('click', closeShortsComments);
+        dom.shortsCommentForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = dom.shortsCommentInput.value.trim();
+          const vid = state.activeCommentVideoId;
+          if (!text || !vid) return;
+          if (!Array.isArray(state.shortCommentsMap[vid])) state.shortCommentsMap[vid] = [];
+          state.shortCommentsMap[vid].unshift({ author: 'You', text });
+          writeJSON(STORAGE_KEYS.SHORT_COMMENTS, state.shortCommentsMap);
+          dom.shortsCommentInput.value = '';
+          renderShortsComments(vid);
+          const slideCountEl = dom.shortsSnapContainer.querySelector(`[data-video-id="${vid}"] .short-comment-count`);
+          if (slideCountEl) slideCountEl.textContent = String(state.shortCommentsMap[vid].length);
+          showToast('Comment posted!');
+        });
+
+        // Player Modal Actions
         dom.closePlayerBtn.addEventListener('click', closePlayer);
         dom.playerModal.addEventListener('click', (e) => {
           if (e.target === dom.playerModal) closePlayer();
         });
 
         dom.subscribeChannelBtn.addEventListener('click', () => {
-          if (!state.currentVideo || !state.currentVideo.channel) return;
-          const nowSub = toggleSubscription(state.currentVideo.channel);
-          updatePlayerActionButtons(state.currentVideo);
-          showToast(nowSub ? `Subscribed to ${state.currentVideo.channel}` : `Unsubscribed from ${state.currentVideo.channel}`);
+          if (!state.currentPlayerVideo) return;
+          const nowSub = toggleSubscription(state.currentPlayerVideo.channel);
+          syncPlayerButtons(state.currentPlayerVideo);
+          showToast(nowSub ? `Subscribed to ${state.currentPlayerVideo.channel}` : `Unsubscribed from ${state.currentPlayerVideo.channel}`);
         });
 
         dom.likeVideoBtn.addEventListener('click', () => {
-          if (!state.currentVideo) return;
-          const cat = state.currentVideo.category || 'Home';
-          recordInterest(cat, 4);
-          updatePlayerActionButtons(state.currentVideo);
-          showToast(`More ${cat} videos will be prioritized on Home.`);
+          if (!state.currentPlayerVideo) return;
+          const nowLiked = toggleLiked(state.currentPlayerVideo);
+          syncPlayerButtons(state.currentPlayerVideo);
+          showToast(nowLiked ? 'Added to Liked Videos' : 'Removed from Liked Videos');
         });
 
         dom.saveVideoBtn.addEventListener('click', () => {
-          if (!state.currentVideo) return;
-          const nowSaved = toggleSaved(state.currentVideo);
-          updatePlayerActionButtons(state.currentVideo);
-          showToast(nowSaved ? 'Saved video to your preferences.' : 'Removed from saved videos.');
+          if (!state.currentPlayerVideo) return;
+          const nowSaved = toggleSaved(state.currentPlayerVideo);
+          syncPlayerButtons(state.currentPlayerVideo);
+          showToast(nowSaved ? 'Saved to Watch Later' : 'Removed from Watch Later');
         });
 
+        dom.shareVideoBtn.addEventListener('click', () => {
+          if (!state.currentPlayerVideo) return;
+          copyToClipboard(`https://www.youtube.com/watch?v=${state.currentPlayerVideo.id}`);
+          showToast('Video link copied to clipboard!');
+        });
+
+        // Preferences Modal
         dom.interestDrawerBtn.addEventListener('click', openInterestModal);
-        dom.closeInterestBtn.addEventListener('click', closeInterestModal);
+        dom.closeInterestBtn.addEventListener('click', () => dom.interestModal.classList.add('hidden'));
         dom.interestModal.addEventListener('click', (e) => {
-          if (e.target === dom.interestModal) closeInterestModal();
+          if (e.target === dom.interestModal) dom.interestModal.classList.add('hidden');
         });
 
         dom.shuffleFreshBtn.addEventListener('click', () => {
-          state.visitSeed += 1;
-          writeJSON(STORAGE_KEYS.VISIT_SEED, state.visitSeed);
-          closeInterestModal();
-          resetFeed();
-          showToast('Refreshed video feed mix.');
+          dom.interestModal.classList.add('hidden');
+          resetHomeFeed();
+          showToast('Loaded fresh video mix!');
         });
 
-        dom.clearHistoryBtn.addEventListener('click', () => {
-          state.watchedIds = [];
-          state.savedIds = [];
-          state.interests = {};
-          state.searches = [];
-          writeJSON(STORAGE_KEYS.WATCHED, []);
-          writeJSON(STORAGE_KEYS.SAVED, []);
-          writeJSON(STORAGE_KEYS.INTERESTS, {});
-          writeJSON(STORAGE_KEYS.SEARCHES, []);
-          openInterestModal();
-          resetFeed();
-          showToast('Cleared watch & interest history.');
+        dom.resetAllPrefsBtn.addEventListener('click', () => {
+          Object.values(STORAGE_KEYS).forEach((k) => {
+            try { localStorage.removeItem(k); } catch (_e) {}
+          });
+          loadStateFromStorage();
+          dom.interestModal.classList.add('hidden');
+          resetHomeFeed();
+          showToast('All local preferences cleared.');
         });
 
+        // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             if (!dom.playerModal.classList.contains('hidden')) closePlayer();
-            if (!dom.interestModal.classList.contains('hidden')) closeInterestModal();
+            if (!dom.interestModal.classList.contains('hidden')) dom.interestModal.classList.add('hidden');
             if (!dom.shortsCommentsDrawer.classList.contains('hidden')) closeShortsComments();
-          } else if (isShortsMode() && dom.playerModal.classList.contains('hidden') && dom.shortsCommentsDrawer.classList.contains('hidden')) {
+          } else if (state.activeBottomTab === 'Shorts' && dom.playerModal.classList.contains('hidden') && dom.shortsCommentsDrawer.classList.contains('hidden')) {
             if (e.key === 'ArrowDown') {
               e.preventDefault();
-              scrollToShortIndex(state.activeShortIndex + 1);
+              scrollToShort(state.activeShortIndex + 1);
             } else if (e.key === 'ArrowUp') {
               e.preventDefault();
-              scrollToShortIndex(state.activeShortIndex - 1);
+              scrollToShort(state.activeShortIndex - 1);
             }
           }
         });
@@ -2547,14 +2254,14 @@
 
       // --- Boot ---
       function init() {
-        loadUserState();
-        syncBottomNavUI();
+        loadStateFromStorage();
+        syncNavigationUI();
+        renderCategoryChips();
         renderSubscriptionsStrip();
-        renderCategoryTabs();
         initVoiceSearch();
         bindEvents();
         setupInfiniteScroll();
-        loadVideos(true);
+        loadHomeBatch(true);
       }
 
       if (document.readyState === 'loading') {
